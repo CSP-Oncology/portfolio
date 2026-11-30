@@ -20,7 +20,7 @@ permalink: /sesh/science/cancer-game
   </div>
   <div class="next-link">
     <a class="sesh__btn accent" href="{{ '/sesh/science/cancer-cycle' | relative_url }}">← Back: Cancer cycle</a>
-    <a class="sesh__btn accent" href="{{ '/sesh/science' | relative_url }}">Next: Science →</a>
+    <a class="sesh__btn accent" href="{{ '/sesh/science/cell-game' | relative_url }}">Next: Cell game →</a>
   </div>
 </section>
 <script>
