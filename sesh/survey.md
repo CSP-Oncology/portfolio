@@ -51,21 +51,17 @@ permalink: /sesh/survey
     <label class="opt opt--other"><input type="checkbox" name="features" value="Other" id="feat-other"> <span>Other:</span>
       <input type="text" id="feat-other-text" name="features_other" aria-label="Other feature" disabled></label>
   </fieldset>
-  <h2 class="survey__section">We want to know more about YOU, survey taker! :)</h2>
+  <h2 class="survey__section">About you</h2>
   <div class="q">
-    <label class="q__label" for="motivation">What is your biggest motivation for working on something like cancer care?<span class="req" aria-hidden="true"> *</span></label>
-    <textarea id="motivation" name="motivation" rows="4" required></textarea>
+    <label class="q__label" for="motivation">What is your biggest motivation?<span class="req" aria-hidden="true"> *</span></label>
+    <textarea id="motivation" name="motivation" rows="3" required></textarea>
   </div>
   <div class="q">
-    <label class="q__label" for="passion">What are you passionate about, and how could it connect to Sesh's work?<span class="req" aria-hidden="true"> *</span></label>
-    <textarea id="passion" name="passion" rows="4" required></textarea>
+    <label class="q__label" for="passion">What are you passionate about?<span class="req" aria-hidden="true"> *</span></label>
+    <textarea id="passion" name="passion" rows="3" required></textarea>
   </div>
   <div class="q">
-    <label class="q__label" for="for_sesh">Is there anything you would want us to share with the Sesh team?<span class="req" aria-hidden="true"> *</span></label>
-    <textarea id="for_sesh" name="for_sesh" rows="4" required></textarea>
-  </div>
-  <div class="q">
-    <label class="q__label" for="notes">Are there any additional note or changes you would suggest to make our website better in the future?<span class="req" aria-hidden="true"> *</span></label>
+    <label class="q__label" for="notes">Are there any additional notes or changes you would suggest to make our website better in the future?<span class="req" aria-hidden="true"> *</span></label>
     <textarea id="notes" name="notes" rows="4" required></textarea>
   </div>
   <button type="submit" class="survey__submit">Submit</button>
