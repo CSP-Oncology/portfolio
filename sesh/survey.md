@@ -59,7 +59,7 @@ permalink: /sesh/survey
     <textarea id="why_three" name="why_three" rows="4" required></textarea>
   </div>
   <div class="q">
-    <label class="q__label" for="meme">What&#x27;s your favorite internet meme?<span class="req" aria-hidden="true"> *</span></label>
+    <label class="q__label" for="meme">What is your ?<span class="req" aria-hidden="true"> *</span></label>
     <input type="text" id="meme" name="meme" required>
   </div>
   <h2 class="survey__section">We want to know more about YOU, survey taker! :)</h2>
