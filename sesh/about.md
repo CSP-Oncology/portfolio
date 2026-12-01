@@ -51,6 +51,11 @@ permalink: /sesh/about
     <div class="about-contact__info">
       <h3>About Sesh</h3>
       <p>Sesh is a San Diego precision-oncology company developing RELOAD, a liquid biopsy that helps oncologists choose the right immunotherapy.</p>
+      <dl class="facts about-contact__facts">
+        <dt>Based in</dt><dd>San Diego, California</dd>
+        <dt>Incubator</dt><dd>EvoNexus Portfolio Company</dd>
+        <dt>Recognition</dt><dd>CONNECT Cool Companies 2026</dd>
+      </dl>
       <a class="sesh__btn" href="{{ '/sesh/news' | relative_url }}">News <span aria-hidden="true">→</span></a>
     </div>
     <div class="card">

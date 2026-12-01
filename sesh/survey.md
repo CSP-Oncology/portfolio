@@ -1,14 +1,11 @@
 ---
-layout: sesh
-title: Survey
-nav: survey
-heading: Survey
-intro: Take a quick survey to give us helpful feedback on our code!
+layout: sesh-account
+title: Website Prototype Feedback
+account_tab: survey
+intro: Tell us what you think of our prototype for our website and any feedback!
 permalink: /sesh/survey
 ---
-<section class="wrap survey">
-<h1>Website Prototype Feedback</h1>
-<p class="survey__intro">Tell us what you think of our prototype for our website and any feedback!</p>
+<section class="survey">
 <p class="survey__note"><span class="req">*</span> Indicates required question</p>
 <form id="survey">
   <fieldset class="q">

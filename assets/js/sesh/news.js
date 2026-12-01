@@ -30,13 +30,40 @@ function time(article) {
   return node;
 }
 
+// Our own saved copies of Sesh's pictures (_data/sesh_news.yml), by headline. Shown first, so the
+// pictures don't depend on Sesh's site; Sesh's link is the fallback for stories we haven't saved.
+const SAVED_PICTURES = {
+  {%- for item in site.data.sesh_news %}{% if item.image %}
+  {{ item.headline | default: item.title | jsonify }}: {{ item.image | relative_url | jsonify }},
+  {%- endif %}{% endfor %}
+};
+
+function withSavedPicture(article) {
+  const saved = SAVED_PICTURES[article.title];
+  if (!saved) return article;
+  return { ...article, image_url: saved, fallback_image_url: article.image_url !== saved ? article.image_url : '' };
+}
+
+// A picture that tries the fallback link once before giving up (onFail)
+function storyImage(article, onFail) {
+  const img = el('img');
+  img.src = article.image_url;
+  img.alt = '';
+  img.loading = 'lazy';
+  img.addEventListener('error', () => {
+    if (article.fallback_image_url && img.src !== article.fallback_image_url) img.src = article.fallback_image_url;
+    else onFail();
+  });
+  return img;
+}
+
 async function getNews(limit) {
   const query = limit ? `?limit=${limit}` : '';
   const response = await fetch(`${pythonURI}/api/news${query}`, { ...fetchOptions, cache: 'no-store' });
   if (!response.ok) throw new Error(`News request failed: ${response.status}`);
   const data = await response.json();
   if (!data.articles?.length) throw new Error('No news yet');
-  return data;
+  return { ...data, articles: data.articles.map(withSavedPicture) };
 }
 
 // News page: every story as a card; a card opens the story in the viewer (#news-viewer).
@@ -80,12 +107,7 @@ function card(article) {
     media.replaceChildren(article.category);
   };
   if (article.image_url) {
-    const img = el('img');
-    img.src = article.image_url;
-    img.alt = '';
-    img.loading = 'lazy';
-    img.addEventListener('error', noPicture);
-    media.append(img);
+    media.append(storyImage(article, noPicture));
   } else {
     noPicture();
   }
@@ -169,14 +191,9 @@ async function fillNewsPage(list) {
 }
 
 // Home page: the featured story large, with the next few as "More news" beside it
-function picture(url, className) {
+function picture(article, className) {
   const box = el(className === 'home-news__thumb' ? 'span' : 'div', className);
-  const img = el('img');
-  img.src = url;
-  img.alt = '';
-  img.loading = 'lazy';
-  img.addEventListener('error', () => box.remove());  // Sesh moved or removed the picture
-  box.append(img);
+  box.append(storyImage(article, () => box.remove()));  // no copy of the picture loads
   return box;
 }
 
@@ -196,14 +213,14 @@ async function fillHome(list) {
     actions.append(more);
     if (featured.url) actions.append(sourceLink(featured, 'sesh__btn accent'));
     body.append(meta, el('h3', '', featured.title), el('p', '', featured.excerpt), actions);
-    card.replaceChildren(...(featured.image_url ? [picture(featured.image_url, 'home-news__image')] : []), body);
+    card.replaceChildren(...(featured.image_url ? [picture(featured, 'home-news__image')] : []), body);
   }
 
   list.replaceChildren(...rest.map(article => {
     const item = el('li');
     const row = el('a', 'home-news__row');
     row.href = link(article);
-    if (article.image_url) row.append(picture(article.image_url, 'home-news__thumb'));
+    if (article.image_url) row.append(picture(article, 'home-news__thumb'));
     const text = el('span', 'home-news__text');
     const tag = el('span', 'home-news__tag', `${article.category} · `);
     tag.append(time(article));

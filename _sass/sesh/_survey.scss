@@ -2,7 +2,6 @@
 
 .survey {
   max-width: 760px;
-  padding-top: 40px;
   padding-bottom: 64px;
 
   [hidden] { display: none !important; }
@@ -56,7 +55,6 @@
   input:disabled { opacity: .5; }
 }
 
-.survey__intro { color: $muted; margin-bottom: 8px; }
 .survey__note { color: $muted; font-size: .9rem; margin-bottom: 28px; }
 .survey__section { margin: 40px 0 16px; }
 

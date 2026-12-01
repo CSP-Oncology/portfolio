@@ -15,12 +15,28 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 24px;
-  align-items: start;
+  align-items: stretch;
 
   @include md { grid-template-columns: 1fr; }
 }
 
+// Same height as the form beside it: summary at the top, News link at the bottom
 .about-contact__info {
-  h3 { font-size: 1.05rem; margin: 0 0 6px; }
-  p { color: $muted; margin: 0 0 14px; }
+  @include panel(22px 24px);
+  display: flex;
+  flex-direction: column;
+  background: $mist;
+
+  h3 { font-size: 1.15rem; margin: 0 0 10px; }
+  p { color: $muted; margin: 0 0 20px; line-height: 1.65; }
+  .sesh__btn { margin-top: auto; align-self: flex-start; }
+}
+
+.about-contact__facts {
+  gap: 10px 16px;
+  margin-bottom: 24px;
+  padding-top: 16px;
+  border-top: 1px solid $line;
+
+  dd { font-size: .95rem; }
 }

@@ -4,8 +4,9 @@
 - section: Your account
   items:
     - { id: profile, title: Profile, url: /profile }
-    - { id: glossary, title: Glossary, url: /sesh/glossary }
     - { id: settings, title: Settings, url: /settings }
+    - { id: survey, title: Survey, url: /sesh/survey }
+    - { id: glossary, title: Glossary, url: /sesh/glossary }
 - section: Admin
   admin: true
   items:
