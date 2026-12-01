@@ -9,7 +9,7 @@ permalink: /sesh/reload
 <section class="section wrap">
   <div class="grid grid--2">
     <div class="note">
-      <h2>The short version</h2>
+      <h2></h2>
       <p>RELOAD is a blood test, still in development, that looks for a sneaky trick some cancers use to hide from the body's immune system. Knowing about that trick helps doctors predict whether a treatment called <strong>immunotherapy</strong> is likely to work, so they can plan care sooner.</p>
     </div>
     <div class="card">
@@ -25,8 +25,8 @@ permalink: /sesh/reload
 </section>
 
 <section class="section wrap">
-  <h2>The background, in four steps</h2>
-  <p>You don't need a biology degree. Here is the idea with an everyday comparison.</p>
+  <h2>The background</h2>
+  <p></p>
   <ol class="steps">
     <li><div><strong>Your immune system is a security team</strong><span>Immune cells called T cells patrol your body and check other cells for signs that something is wrong, such as a cancer.</span></div></li>
     <li><div><strong>Cells hold up samples for inspection</strong><span>Every cell has display molecules called HLA on its surface. Think of them as little hands holding up samples of what is inside the cell so the T cells can inspect them. Cancer cells hold up abnormal samples, and that is how T cells spot them.</span></div></li>
@@ -68,7 +68,8 @@ permalink: /sesh/reload
     </div>
     <div class="note">
       <h2>Important to know</h2>
-      <p>RELOAD is early-stage. It is <strong>not yet FDA-approved</strong> and is not something patients can ask for today. The published information about it is limited, so some details, such as exactly how the lab analysis works, are not public.</p>
+      <p>RELOAD is early-stage. It is <strong>not yet FDA-approved</strong> and is not something patients can ask for today. 
+      </p>
     </div>
   </div>
 </section>
