@@ -19,22 +19,20 @@
 
 .grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); @include md { grid-template-columns: 1fr; } }
 
-// Text block with an accent rule on the left
+// Text block in a plain box
 .note {
   padding: 14px 18px;
   background: var(--surface);
   border: 1px solid $line;
-  border-left: 3px solid $teal;
-  border-radius: 0 $radius $radius 0;
+  border-radius: $radius;
 
   h2, h3 { font-size: 1.05rem; margin-bottom: 6px; }
   p:last-child, ul:last-child { margin-bottom: 0; }
   ul { padding-left: 18px; }
 }
 
-.note--sand { border-left-color: $sand; }
 .note + .index-grid { margin-top: 14px; }
-.note--alert { border-left-color: $red; background: var(--red-soft); }
+.note--alert { background: var(--red-soft); }
 
 // The site's index: numbered cells sharing one set of borders, no gaps between them
 .index-grid {

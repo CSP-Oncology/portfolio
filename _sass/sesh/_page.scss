@@ -166,13 +166,18 @@
 
 .news-source { color: $muted; font-size: .85rem; margin-top: 24px; }
 
-.sesh-team { display: grid; gap: 16px; }
+.sesh-team {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+
+  @include md { grid-template-columns: 1fr; }
+}
 .sesh-team__person {
   @include panel(20px);
   display: flex;
   align-items: center;
   gap: 20px;
-  border-left: 3px solid $teal;
   img {
     width: 96px;
     height: 96px;

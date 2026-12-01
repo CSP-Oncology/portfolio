@@ -33,6 +33,12 @@
   border: 1px solid $line;
 }
 
+.cycle-key {
+  margin: 8px 0 0;
+  color: $muted;
+  font-size: .9rem;
+}
+
 .cycle-panel {
   display: grid;
   gap: 12px;

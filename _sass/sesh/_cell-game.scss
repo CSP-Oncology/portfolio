@@ -1,0 +1,175 @@
+// Cell game (sesh/science/cell-game, built by assets/js/sesh/cell-game.js)
+
+.cg-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 0 2rem;
+  font-family: var(--pref-font-family);
+  color: $ink;
+
+  @media (max-width: 600px) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.cg-card {
+  min-width: 0;
+  margin-bottom: .5rem;
+  overflow: hidden;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius;
+  box-shadow: 0 2px 12px rgba(18, 48, 71, .08);
+}
+
+.cg-canvas-wrap {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+}
+
+.cg-canvas {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+
+  &:focus-visible { outline: 3px solid $teal; outline-offset: -3px; }
+}
+
+// Status bar under the canvas
+.cg-ui {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+  background: $mist;
+  border-top: 1px solid $line;
+}
+
+.cg-bars {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  min-width: 180px;
+}
+
+.cg-bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cg-bar-label {
+  font-size: 10px;
+  color: $muted;
+}
+
+.cg-bar {
+  height: 7px;
+  overflow: hidden;
+  background: $line;
+  border-radius: 4px;
+}
+
+// The script sets each fill's width as the game runs
+.cg-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width .3s;
+}
+
+.cg-dna-fill { width: 100%; background: $green; }
+.cg-dmg-fill { width: 0; background: $red; }
+
+.cg-status-box {
+  flex: 2;
+  min-width: 160px;
+  padding: 5px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: $muted;
+  background: $bg;
+  border: 1px solid $line;
+  border-radius: $radius;
+
+  strong { font-family: var(--display-font); }
+}
+
+// On-screen arrow keys
+.cg-touch-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 36px);
+  grid-template-rows: repeat(2, 36px);
+  gap: 3px;
+  justify-self: end;
+
+  button {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    font-size: 18px;
+    touch-action: none;
+  }
+
+  [data-direction="ArrowUp"] { grid-area: 1 / 2; }
+  [data-direction="ArrowLeft"] { grid-area: 2 / 1; }
+  [data-direction="ArrowDown"] { grid-area: 2 / 2; }
+  [data-direction="ArrowRight"] { grid-area: 2 / 3; }
+}
+
+// Start / game-over overlay
+.cg-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18, 48, 71, .65);
+  backdrop-filter: blur(2px);
+}
+
+.cg-hidden { display: none !important; }
+
+.cg-overlay-card {
+  width: 90%;
+  max-width: 380px;
+  padding: 22px 26px;
+  text-align: center;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius;
+  box-shadow: 0 8px 32px rgba(18, 48, 71, .25);
+}
+
+.cg-ov-title {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: bold;
+  color: $ink;
+}
+
+.cg-ov-body {
+  margin-bottom: 16px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: $muted;
+}
+
+.cg-ov-btn {
+  padding: 8px 20px;
+  font-family: var(--display-font);
+  font-size: 13px;
+  color: $ink;
+  cursor: pointer;
+  background: $mist;
+  border: 1px solid $line;
+  border-radius: $radius;
+  transition: background .15s;
+
+  &:hover { background: $line; }
+  &:focus-visible { outline: 2px solid $teal; outline-offset: 3px; }
+}

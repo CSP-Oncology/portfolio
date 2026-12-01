@@ -59,7 +59,6 @@ const CellGame = (() => {
     wrapper.className = 'cg-wrapper';
     rootEl.appendChild(wrapper);
 
-    injectStyles(rootEl);
     const { canvas, uiEl, overlayEl } = buildDOM(wrapper);
 
     const game = createGameState();
@@ -151,11 +150,11 @@ const CellGame = (() => {
       <div class="cg-bars">
         <div class="cg-bar-group">
           <div class="cg-bar-label">DNA Integrity</div>
-          <div class="cg-bar"><div class="cg-bar-fill cg-dna-fill" style="width:100%;background:var(--green)"></div></div>
+          <div class="cg-bar"><div class="cg-bar-fill cg-dna-fill"></div></div>
         </div>
         <div class="cg-bar-group">
           <div class="cg-bar-label">Damage</div>
-          <div class="cg-bar"><div class="cg-bar-fill cg-dmg-fill" style="width:0%;background:var(--red)"></div></div>
+          <div class="cg-bar"><div class="cg-bar-fill cg-dmg-fill"></div></div>
         </div>
       </div>
       <div class="cg-status-box">
@@ -612,116 +611,6 @@ const CellGame = (() => {
     game.animId = requestAnimationFrame(tick);
   }
 
-  // ─── CSS injection ────────────────────────────────────────────────────────
-  function injectStyles(root) {
-    if (document.getElementById('cg-styles')) return;
-    const style = document.createElement('style');
-    style.id = 'cg-styles';
-    style.textContent = `
-      .cg-wrapper {
-        font-family: var(--pref-font-family);
-        color: var(--ink);
-        max-width: 100%;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 12px;
-        align-items: center;
-        margin: 0 auto;
-        padding: 0 0 2rem;
-        box-sizing: border-box;
-        padding-top: 0;
-      }
-      .cg-card {
-        min-width: 0;
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 4px;
-        overflow: hidden;
-        box-shadow: 0 2px 12px rgba(18,48,71,0.08);
-        margin-bottom: 0.5rem;
-      }
-      .cg-canvas-wrap {
-        position: relative;
-        width: 100%;
-        line-height: 0;
-      }
-      .cg-canvas {
-        display: block;
-        width: 100%;
-        cursor: crosshair;
-      }
-      .cg-ui {
-        padding: 10px 14px;
-        border-top: 1px solid var(--line);
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        flex-wrap: wrap;
-        background: var(--mist);
-      }
-      .cg-bars { display: flex; gap: 10px; flex: 1; min-width: 180px; flex-direction: column; }
-      .cg-bar-group { display: flex; flex-direction: column; gap: 3px; }
-      .cg-bar-label { font-size: 10px; color: var(--muted); font-family: var(--pref-font-family); }
-      .cg-bar { height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; }
-      .cg-bar-fill { height: 100%; border-radius: 4px; transition: width 0.3s; }
-      .cg-status-box {
-        flex: 2; min-width: 160px; font-size: 12px; color: var(--muted);
-        line-height: 1.5; padding: 5px 10px;
-        background: var(--bg); border-radius: 4px;
-        border: 1px solid var(--line);
-        font-family: var(--pref-font-family);
-      }
-      .cg-status-box strong { font-family: var(--display-font); }
-      .cg-touch-controls {
-        display: grid;
-        grid-template-columns: repeat(3, 36px);
-        grid-template-rows: repeat(2, 36px);
-        gap: 3px;
-        justify-self: end;
-      }
-      .cg-touch-controls button { touch-action: none; min-width: 36px; min-height: 36px; padding: 0; font-size: 18px; }
-      .cg-touch-controls [data-direction="ArrowUp"] { grid-area: 1 / 2; }
-      .cg-touch-controls [data-direction="ArrowLeft"] { grid-area: 2 / 1; }
-      .cg-touch-controls [data-direction="ArrowDown"] { grid-area: 2 / 2; }
-      .cg-touch-controls [data-direction="ArrowRight"] { grid-area: 2 / 3; }
-      @media (max-width: 600px) {
-        .cg-wrapper { grid-template-columns: minmax(0, 1fr); }
-      }
-      .cg-canvas:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
-      .cg-ov-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
-      /* Overlay */
-      .cg-overlay {
-        position: absolute; top:0; left:0; width:100%; height:100%;
-        display: flex; align-items: center; justify-content: center;
-        background: rgba(18,48,71,0.65);
-        backdrop-filter: blur(2px);
-      }
-      .cg-hidden { display: none !important; }
-      .cg-overlay-card {
-        background: var(--surface);
-        border-radius: 4px;
-        padding: 22px 26px;
-        max-width: 380px;
-        width: 90%;
-        text-align: center;
-        border: 1px solid var(--line);
-        box-shadow: 0 8px 32px rgba(18,48,71,0.25);
-      }
-      .cg-ov-title { font-size: 17px; font-weight: bold; color: var(--ink); margin-bottom: 8px; }
-      .cg-ov-body { font-size: 12px; color: var(--muted); line-height: 1.65; margin-bottom: 16px; font-family: var(--pref-font-family); }
-      .cg-ov-btn {
-        padding: 8px 20px; border-radius: 4px;
-        border: 1px solid var(--line);
-        background: var(--mist); color: var(--ink);
-        font-size: 13px; cursor: pointer;
-        font-family: var(--display-font);
-        transition: background 0.15s;
-      }
-      .cg-ov-btn:hover { background: var(--line); }
-
-    `;
-    document.head.appendChild(style);
-  }
 
   return { main };
 })();

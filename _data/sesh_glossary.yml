@@ -41,3 +41,6 @@
 - term: Serial monitoring
   short: Testing again and again over time
   def: Repeating a test over time to track how a tumor and its treatment response change.
+- term: NSCLC
+  short: The most common type of lung cancer
+  def: Non-small cell lung cancer. The most common form of lung cancer, and the first focus for RELOAD.

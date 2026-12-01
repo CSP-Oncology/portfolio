@@ -3,89 +3,68 @@ layout: sesh
 title: RELOAD
 nav: reload
 heading: RELOAD
-intro: A blood test that checks whether a cancer is hiding from the immune system
+intro: Our flagship product. A liquid biopsy test for immunotherapy-associated predictive biomarkers.
 permalink: /sesh/reload
 ---
 <section class="section wrap">
-  <div class="grid grid--2">
-    <div class="note">
-      <h2></h2>
-      <p>RELOAD is a blood test, still in development, that looks for a sneaky trick some cancers use to hide from the body's immune system. Knowing about that trick helps doctors predict whether a treatment called <strong>immunotherapy</strong> is likely to work, so they can plan care sooner.</p>
-    </div>
-    <div class="card">
-      <h2>What does the name mean?</h2>
-      <p><strong>R</strong>estriction <strong>E</strong>lement <strong>L</strong>oss <strong>O</strong>f <strong>A</strong>llele <strong>D</strong>etection</p>
-      <ul class="check-list">
-        <li><strong>Restriction element:</strong> a name immunologists use for HLA, the "display" molecules explained below</li>
-        <li><strong>Loss of allele:</strong> the cancer has lost one of its two copies of an HLA gene</li>
-        <li><strong>Detection:</strong> the test finds that loss</li>
-      </ul>
-    </div>
+  <div class="note reload-lead">
+    <p>RELOAD is an innovative liquid biopsy test designed to detect immunotherapy-associated predictive biomarkers in cancer patients, such as HLA LOH. RELOAD enables oncologists to adapt treatment strategies proactively.</p>
   </div>
 </section>
 
-<section class="section wrap">
-  <h2>The background</h2>
-  <p></p>
-  <ol class="steps">
-    <li><div><strong>Your immune system is a security team</strong><span>Immune cells called T cells patrol your body and check other cells for signs that something is wrong, such as a cancer.</span></div></li>
-    <li><div><strong>Cells hold up samples for inspection</strong><span>Every cell has display molecules called HLA on its surface. Think of them as little hands holding up samples of what is inside the cell so the T cells can inspect them. Cancer cells hold up abnormal samples, and that is how T cells spot them.</span></div></li>
-    <li><div><strong>Some cancers hide by dropping a display</strong><span>We inherit two copies of each HLA gene, one from each parent. Some tumors lose one copy. This is called <strong>HLA LOH</strong> (loss of heterozygosity). With fewer displays, the tumor shows fewer abnormal samples, so it is harder for T cells to catch.</span></div></li>
-    <li><div><strong>Immunotherapy needs the tumor to be visible</strong><span>Immunotherapy drugs work by releasing the brakes on T cells so they attack the cancer. If the tumor is hiding, the drugs tend to work less well. Doctors would like to know that before choosing a treatment.</span></div></li>
+<section class="section wrap" aria-labelledby="name-heading">
+  <div class="section-title"><span>01</span><h2 id="name-heading">Our flagship product</h2></div>
+  <p class="acronym" aria-label="Restriction Element Loss Of Allele Detection">
+    <span><b>R</b>estriction</span>
+    <span><b>E</b>lement</span>
+    <span><b>L</b>oss</span>
+    <span><b>O</b>f</span>
+    <span><b>A</b>llele</span>
+    <span><b>D</b>etection</span>
+  </p>
+</section>
+
+<section class="section wrap" aria-labelledby="features-heading">
+  <div class="section-title"><span>02</span><h2 id="features-heading">Key features</h2></div>
+  <ul class="index-grid index-grid--3 reload-cells">
+    <li><div class="index-grid__cell"><span class="index-grid__title">Minimally Invasive</span><span class="index-grid__text">Requires only a simple blood sample.</span></div></li>
+    <li><div class="index-grid__cell"><span class="index-grid__title">Real-Time Monitoring</span><span class="index-grid__text">Track treatment response dynamically.</span></div></li>
+    <li><div class="index-grid__cell"><span class="index-grid__title">Clinical Validation</span><span class="index-grid__text">Backed by rigorous scientific research.</span></div></li>
+  </ul>
+</section>
+
+<section class="section wrap" aria-labelledby="how-heading">
+  <div class="section-title"><span>03</span><h2 id="how-heading">How RELOAD works</h2></div>
+  <ol class="flow flow--3">
+    <li><strong>Non-Invasive Collection</strong><span>Simple blood draw replaces invasive tissue biopsies.</span></li>
+    <li><strong>Advanced Analysis</strong><span>Proprietary technology detects historically challenging biomarkers.</span></li>
+    <li><strong>Actionable Insights</strong><span>Clear reports guide treatment strategy decisions.</span></li>
   </ol>
 </section>
 
-<section class="section wrap">
-  <div class="grid grid--2">
-    <div class="card">
-      <h2>Why a blood test?</h2>
-      <p>Finding out whether a tumor has lost an HLA copy normally means taking a piece of the tumor, called a biopsy. That can be hard, uncomfortable, or sometimes not possible. Tumors also shed tiny bits of their DNA into the bloodstream, so a simple blood draw can pick up the same information. This kind of test is called a <strong>liquid biopsy</strong>.</p>
-    </div>
-    <div class="card">
-      <h2>How RELOAD works</h2>
-      <ol class="steps">
-        <li><div><strong>Blood draw</strong><span>A small blood sample is taken, like a routine blood test.</span></div></li>
-        <li><div><strong>Collect the DNA</strong><span>Free-floating DNA in the blood (cell-free DNA, or cfDNA) is collected. Some of it came from the tumor.</span></div></li>
-        <li><div><strong>Read the DNA</strong><span>A machine reads the DNA code, a method called next-generation sequencing.</span></div></li>
-        <li><div><strong>Look for the missing copy</strong><span>The results are checked for signs that the tumor lost one of its HLA copies.</span></div></li>
-        <li><div><strong>Report to the doctor</strong><span>The result helps the oncology team decide on treatment.</span></div></li>
-      </ol>
-    </div>
-  </div>
+<section class="section wrap" aria-labelledby="science-heading">
+  <div class="section-title"><span>04</span><h2 id="science-heading">The science behind RELOAD</h2></div>
+  <p class="reload-prose">Our proprietary technology combines next-generation sequencing with advanced analysis techniques to deliver precise, actionable insights.</p>
+  <h3 class="reload-subhead">Liquid Biopsy Technology</h3>
+  <p class="reload-prose">RELOAD analyzes cell-free DNA (cfDNA) in blood samples to detect critical molecular changes. This approach offers several advantages over traditional tissue biopsies:</p>
+  <ul class="check-list check-list--row">
+    <li>Accounts for tumor heterogeneity</li>
+    <li>Enables serial monitoring without repeated invasive procedures</li>
+    <li>Reduces cost and saves precious time</li>
+  </ul>
+</section>
+
+<section class="section wrap" aria-labelledby="apps-heading">
+  <div class="section-title"><span>05</span><h2 id="apps-heading">Clinical applications</h2></div>
+  <ul class="index-grid index-grid--3 reload-cells">
+    <li><div class="index-grid__cell"><span class="index-grid__title">Treatment Selection</span><span class="index-grid__text">Guide optimal therapy choices based on real-time biomarker profiles.</span></div></li>
+    <li><div class="index-grid__cell"><span class="index-grid__title">Response Monitoring</span><span class="index-grid__text">Track treatment efficacy and tumor evolution.</span></div></li>
+    <li><div class="index-grid__cell"><span class="index-grid__title">Clinical Trials</span><span class="index-grid__text">Support patient stratification and endpoint assessment.</span></div></li>
+  </ul>
 </section>
 
 <section class="section wrap">
-  <div class="grid grid--2">
-    <div class="card">
-      <h2>Where RELOAD stands today</h2>
-      <ul class="check-list">
-        <li><strong>Made by Sesh:</strong> a San Diego precision-oncology startup</li>
-        <li><strong>Research roots:</strong> the technology was licensed from the U.S. National Cancer Institute (NCI)</li>
-        <li><strong>Funded first step:</strong> a Phase I NCI small-business grant, focused on non-small cell lung cancer, where HLA loss is common</li>
-        <li><strong>Next:</strong> studies to prove the test is accurate and reliable</li>
-        <li><strong>Long-term goal:</strong> FDA approval</li>
-      </ul>
-    </div>
-    <div class="note">
-      <h2>Important to know</h2>
-      <p>RELOAD is early-stage. It is <strong>not yet FDA-approved</strong> and is not something patients can ask for today. 
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="section wrap">
-  <div class="card">
-    <h2>Key words</h2>
-    <ul class="check-list">
-      <li><strong>Biomarker:</strong> a measurable sign in the body that gives doctors information, such as whether a treatment will work</li>
-      <li><strong>Immunotherapy:</strong> cancer treatment that helps the immune system fight the tumor</li>
-      <li><strong>HLA:</strong> display molecules on cells that show samples to immune cells</li>
-      <li><strong>HLA LOH:</strong> a tumor has lost one of its two copies of an HLA gene</li>
-      <li><strong>Liquid biopsy:</strong> testing blood instead of taking a piece of the tumor</li>
-      <li><strong>cfDNA:</strong> DNA floating freely in the blood</li>
-      <li><strong>Sequencing:</strong> reading the letters of the DNA code</li>
-      <li><strong>NSCLC:</strong> non-small cell lung cancer, the most common type of lung cancer</li>
-    </ul>
+  <div class="next-link">
+    <a class="sesh__btn accent" href="{{ '/sesh/about' | relative_url }}#company-contact">Get in Touch <span aria-hidden="true">→</span></a>
   </div>
 </section>
