@@ -1,13 +1,11 @@
 ---
-layout: sesh
+layout: sesh-account
 title: Glossary
-nav: science
-heading: Glossary
-parent: Science
-parent_url: /sesh/science
+account_tab: glossary
+intro: Key terms used across the site.
 permalink: /sesh/glossary
 ---
-<section class="section wrap">
+<div class="glossary-page">
   <form class="form glossary-search" role="search" onsubmit="return false">
     <label class="field">Search terms<input type="search" id="glossary-search" placeholder="e.g. cfDNA"></label>
   </form>
@@ -17,5 +15,5 @@ permalink: /sesh/glossary
     {%- endfor %}
   </dl>
   <p class="muted" id="glossary-empty" hidden>No terms match that search.</p>
-</section>
+</div>
 <script type="module" src="{{ '/assets/js/sesh/glossary.js' | relative_url }}"></script>

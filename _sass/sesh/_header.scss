@@ -32,7 +32,16 @@
     flex-shrink: 0;
   }
 
-  span { @include label; color: $muted; }
+  // Tagline beside the logo, set off by a thin rule. The logo's lettering sits low in its
+  // image, so the tagline is nudged down to line up with it.
+  span {
+    @include label;
+    color: $muted;
+    line-height: 1;
+    margin-top: 6px;
+    padding: 4px 0 4px 12px;
+    border-left: 1px solid $line;
+  }
 
   @include md { span { display: none; } }
 }

@@ -8,11 +8,7 @@ $collab-height: 112px;
 $collab-card: #ffffff;
 
 .collaborators {
-  padding-top: 28px;
-  text-align: center;
-
-  h2 { @include display-font; font-size: 1.6rem; margin: 0 0 6px; }
-  p { color: $muted; margin: 0 auto 18px; max-width: 560px; }
+  > p { color: $muted; margin: 0 0 14px; }
 }
 
 .collaborators__viewport {
