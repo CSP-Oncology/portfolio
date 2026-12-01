@@ -20,14 +20,8 @@ permalink: /sesh/science
     <span class="index-grid__text">Put the cancer-immune cycle in order</span>
     <span class="index-grid__go" aria-hidden="true">→</span>
   </a></li>
-  <li><a href="{{ '/sesh/science/cancer-game' | relative_url }}">
-    <span class="index-grid__num">03</span>
-    <span class="index-grid__title">Cancer game</span>
-    <span class="index-grid__text">Answer scenarios and build your knowledge</span>
-    <span class="index-grid__go" aria-hidden="true">→</span>
-  </a></li>
   <li><a href="{{ '/sesh/science/cell-game' | relative_url }}">
-    <span class="index-grid__num">04</span>
+    <span class="index-grid__num">03</span>
     <span class="index-grid__title">Cell game</span>
     <span class="index-grid__text">Navigate the cell cycle and protect your DNA</span>
     <span class="index-grid__go" aria-hidden="true">→</span>
