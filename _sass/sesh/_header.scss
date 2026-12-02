@@ -88,6 +88,7 @@
 }
 
 .nav-toggle { display: none; }
+.site-nav__account { display: none; }
 
 @include md {
   .nav-toggle { display: inline-flex; }
@@ -117,4 +118,9 @@
 
 @include sm {
   .site-tools [data-account-link] { display: none; }
+  .site-nav__account {
+    display: flex;
+    max-width: none;
+    white-space: normal;
+  }
 }

@@ -17,7 +17,8 @@ if (toggle && nav) {
 function showAccount(user) {
   document.querySelectorAll('[data-account-link]').forEach(link => {
     link.href = '{{ "/profile" | relative_url }}';
-    link.textContent = user.name || user.uid;
+    link.textContent = link.hasAttribute('data-account-menu') ? 'Profile' : (user.name || user.uid);
+    link.setAttribute('aria-label', 'Open your profile');
     link.title = `Signed in as ${user.uid}. Open your profile`;
   });
 }

@@ -5,6 +5,7 @@
       {%- for item in site.data.sesh_nav %}
       <a class="site-nav__link" href="{{ item.url | relative_url }}"{% if page.nav == item.key %} aria-current="page"{% endif %}>{{ item.title }}</a>
       {%- endfor %}
+      <a class="site-nav__link site-nav__account" href="{{ '/login' | relative_url }}" data-account-link data-account-menu>Log in</a>
     </nav>
     <div class="site-tools">
       <a class="sesh__btn small solid" href="{{ '/login' | relative_url }}" data-account-link>Log in</a>
