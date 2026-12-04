@@ -8,28 +8,13 @@
   line-height: 1.5;
 }
 
-.about-cells .index-grid__cell { min-height: 0; grid-template-rows: auto auto 1fr; }
-
-// Contact: company summary on the left, the form on the right
-.about-contact__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 24px;
-  align-items: stretch;
-
-  @include md { grid-template-columns: 1fr; }
-}
-
 // Same height as the form beside it: summary at the top, News link at the bottom
 .about-contact__info {
-  @include panel(22px 24px);
-  display: flex;
-  flex-direction: column;
   background: $mist;
 
   h3 { font-size: 1.15rem; margin: 0 0 10px; }
   p { color: $muted; margin: 0 0 20px; line-height: 1.65; }
-  .sesh__btn { margin-top: auto; align-self: flex-start; }
+  .ocs__btn { margin-top: auto; align-self: flex-start; }
 }
 
 .about-contact__facts {

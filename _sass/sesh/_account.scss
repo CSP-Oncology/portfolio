@@ -12,7 +12,7 @@
   padding: 32px;
 
   h1 { @include display-font; font-size: 1.8rem; margin-bottom: 4px; }
-  .form { margin-top: 20px; }
+  .ocs__form { margin-top: 20px; }
 
   border-top: 1px solid $ink;
 
@@ -23,7 +23,7 @@
 .auth__alt { text-align: center; margin: 16px 0 0; }
 
 .profile-main { display: grid; gap: 18px; }
-.profile-main .card h2 { font-size: 1.25rem; }
+.profile-main .ocs__frame h2 { font-size: 1.25rem; }
 
 .password-panel summary { cursor: pointer; font-weight: 700; color: $ocean; }
 .password-panel[open] summary { margin-bottom: 16px; }

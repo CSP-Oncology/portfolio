@@ -11,7 +11,6 @@
 // ---------- 0. Shared OCS pieces ----------
 
 // Buttons: the Sesh buttons, with the same small / medium / accent / fill / alert-red modifiers
-.ocs__btn { @extend .sesh__btn; }
 
 .ocs__card {
     @include panel(20px);
@@ -37,7 +36,7 @@
 .ocs__dashboard-card-spaced-sm { margin-top: .5rem; }
 .ocs__dashboard-full-width { width: 100%; }
 .ocs__dashboard-column { display: flex; flex-direction: column; gap: .75rem; }
-.ocs__links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.ocs__prefs .ocs__links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .ocs__dashboard-textarea { resize: vertical; }
 
 .ocs__dashboard-sr-only {
@@ -56,19 +55,18 @@
     font-weight: 600;
 }
 
-// Text fields and selects: the Sesh .input
-.ocs__input { @extend .input; }
+// Text fields and selects: the Sesh .ocs__input
 
 input[type="range"] { accent-color: $teal; }
 
-.ocs__grid { display: grid; gap: .75rem; }
+.ocs__prefs .ocs__grid { display: grid; gap: .75rem; }
 
 .ocs__grid--standard.cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     @include sm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.ocs__grid--col2 {
+.ocs__prefs .ocs__grid--col2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
@@ -140,7 +138,7 @@ $prefs-gap: 0.75rem;
 
 // ---------- 2. Page layout ----------
 
-// (OCS caps this at 72rem; here the page's .wrap already sets the width)
+// (OCS caps this at 72rem; here the page's .ocs__container already sets the width)
 .ocs__prefs {
     margin: 0 auto;
 }

@@ -3,6 +3,17 @@
 // Sesh stylesheet (Sass only).
 // Partials live in _sass/sesh/. @import (not @use) because this site's Sass compiler is older.
 @import "sesh/tokens";
+// OCS grammar: shared layout and element classes used by page authors.
+@import "open-coding/mixins/variables";
+@import "open-coding/elements/containers/main";
+@import "open-coding/elements/grids/main";
+@import "open-coding/elements/images/main";
+@import "open-coding/elements/forms/fields/main";
+@import "open-coding/elements/forms/labels/main";
+// Import the OCS button API without legacy global palettes, size utilities or demos.
+@import "open-coding/mixins/container";
+@import "open-coding/mixins/buttons";
+@import "open-coding/elements/buttons/api";
 @import "sesh/base";
 @import "sesh/buttons";
 @import "sesh/header";
@@ -11,6 +22,7 @@
 @import "sesh/cards";
 @import "sesh/viewer";
 @import "sesh/forms";
+@import "sesh/grammar";
 @import "sesh/home";
 @import "sesh/collaborators";
 @import "sesh/glossary";

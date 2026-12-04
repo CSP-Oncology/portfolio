@@ -8,23 +8,23 @@ parent: Science
 parent_url: /sesh/science
 permalink: /sesh/science/precision-oncology
 ---
-<section class="section wrap">
+<section class="ocs__section ocs__container">
   <div class="idea-grid">
-    <div class="card">
+    <div class="ocs__frame">
       <h2>The idea</h2>
       <ul>
         <li>Two patients with the "same" cancer can have very different tumors.</li>
         <li>Precision cancer care tests each tumor and picks treatment based on what it finds.</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="ocs__frame">
       <h2>One size vs. tailored</h2>
       <ul>
         <li>Standard: treatment chosen mainly by cancer type and stage.</li>
         <li>Precision: treatment also chosen by the tumor's genes and biomarkers.</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="ocs__frame">
       <h2>Precision immunotherapy</h2>
       <ul>
         <li>Focuses on immunotherapy.</li>
@@ -32,7 +32,7 @@ permalink: /sesh/science/precision-oncology
         <li>This is the area Sesh works in.</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="ocs__frame">
       <h2>Where it's used</h2>
       <ul>
         <li>Treatment selection: choosing a therapy.</li>
@@ -41,8 +41,8 @@ permalink: /sesh/science/precision-oncology
       </ul>
     </div>
   </div>
-  <div class="next-link">
-    <a class="sesh__btn accent" href="{{ '/sesh/science/cancer-biology' | relative_url }}">← Back: Cancer biology</a>
-    <a class="sesh__btn accent" href="{{ '/sesh/science/biomarkers' | relative_url }}">Next: Biomarkers →</a>
+  <div class="ocs__links">
+    <a class="ocs__btn accent" href="{{ '/sesh/science/cancer-biology' | relative_url }}">← Back: Cancer biology</a>
+    <a class="ocs__btn accent" href="{{ '/sesh/science/biomarkers' | relative_url }}">Next: Biomarkers →</a>
   </div>
 </section>

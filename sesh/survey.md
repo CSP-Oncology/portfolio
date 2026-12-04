@@ -34,11 +34,11 @@ permalink: /sesh/survey
   </fieldset>
   <div class="q">
     <label class="q__label" for="easier_changes">What changes could we make to the site to make it more accessible, in your opinion?<span class="req" aria-hidden="true"> *</span></label>
-    <textarea id="easier_changes" name="easier_changes" rows="4" required></textarea>
+    <textarea class="ocs__input" id="easier_changes" name="easier_changes" rows="4" required></textarea>
   </div>
   <div class="q">
     <label class="q__label" for="accuracy">How can we ensure information about cancer on our website is accurate and up to date?<span class="req" aria-hidden="true"> *</span></label>
-    <textarea id="accuracy" name="accuracy" rows="4" required></textarea>
+    <textarea class="ocs__input" id="accuracy" name="accuracy" rows="4" required></textarea>
   </div>
   <fieldset class="q">
     <legend>If you could add only three features, which ones would you choose?<span class="req" aria-hidden="true"> *</span></legend>
@@ -49,23 +49,23 @@ permalink: /sesh/survey
     <label class="opt"><input type="checkbox" name="features" value="Online game hub"> <span>Online game hub</span></label>
     <label class="opt"><input type="checkbox" name="features" value="Mentors"> <span>Mentors</span></label>
     <label class="opt opt--other"><input type="checkbox" name="features" value="Other" id="feat-other"> <span>Other:</span>
-      <input type="text" id="feat-other-text" name="features_other" aria-label="Other feature" disabled></label>
+      <input class="ocs__input" type="text" id="feat-other-text" name="features_other" aria-label="Other feature" disabled></label>
   </fieldset>
   <h2 class="survey__section">About you</h2>
   <div class="q">
     <label class="q__label" for="motivation">What is your biggest motivation?<span class="req" aria-hidden="true"> *</span></label>
-    <textarea id="motivation" name="motivation" rows="3" required></textarea>
+    <textarea class="ocs__input" id="motivation" name="motivation" rows="3" required></textarea>
   </div>
   <div class="q">
     <label class="q__label" for="passion">What are you passionate about?<span class="req" aria-hidden="true"> *</span></label>
-    <textarea id="passion" name="passion" rows="3" required></textarea>
+    <textarea class="ocs__input" id="passion" name="passion" rows="3" required></textarea>
   </div>
   <div class="q">
     <label class="q__label" for="notes">Are there any additional notes or changes you would suggest to make our website better in the future?<span class="req" aria-hidden="true"> *</span></label>
-    <textarea id="notes" name="notes" rows="4" required></textarea>
+    <textarea class="ocs__input" id="notes" name="notes" rows="4" required></textarea>
   </div>
   <button type="submit" class="survey__submit">Submit</button>
-  <p class="status-msg" id="survey-status" role="status"></p>
+  <p class="ocs__status" id="survey-status" role="status"></p>
 </form>
 <div id="survey-thanks" class="survey__thanks" hidden>
   <h2>Thank you!</h2>

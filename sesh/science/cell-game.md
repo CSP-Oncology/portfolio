@@ -7,11 +7,11 @@ parent: Science
 parent_url: /sesh/science
 permalink: /sesh/science/cell-game
 ---
-<section class="section wrap">
+<section class="ocs__section ocs__container">
   <div id="cellgame-root"></div>
-  <div class="next-link">
-    <a class="sesh__btn accent" href="{{ '/sesh/science/cancer-cycle' | relative_url }}">← Back: Cancer cycle</a>
-    <a class="sesh__btn accent" href="{{ '/sesh/science' | relative_url }}">Next: Science →</a>
+  <div class="ocs__links">
+    <a class="ocs__btn accent" href="{{ '/sesh/science/cancer-cycle' | relative_url }}">← Back: Cancer cycle</a>
+    <a class="ocs__btn accent" href="{{ '/sesh/science' | relative_url }}">Next: Science →</a>
   </div>
 </section>
 <script type="module">

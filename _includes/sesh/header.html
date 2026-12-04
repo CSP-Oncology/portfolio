@@ -1,5 +1,5 @@
 <header class="site-header">
-  <div class="wrap site-header__inner">
+  <div class="ocs__container site-header__inner">
     <a class="brand" href="{{ '/' | relative_url }}"><img class="brand__logo" src="{{ '/assets/images/sesh/logo.png' | relative_url }}" alt="Sesh" width="65" height="44"><span>Precision Immuno-Oncology</span></a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       {%- for item in site.data.sesh_nav %}
@@ -8,8 +8,8 @@
       <a class="site-nav__link site-nav__account" href="{{ '/login' | relative_url }}" data-account-link data-account-menu>Log in</a>
     </nav>
     <div class="site-tools">
-      <a class="sesh__btn small solid" href="{{ '/login' | relative_url }}" data-account-link>Log in</a>
-      <button class="sesh__btn small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <a class="ocs__btn small solid" href="{{ '/login' | relative_url }}" data-account-link>Log in</a>
+      <button class="ocs__btn small nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </div>
 </header>

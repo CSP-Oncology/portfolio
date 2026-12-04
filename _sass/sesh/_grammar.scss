@@ -1,0 +1,59 @@
+// Connect shared OCS grammar to Sesh form styling and theme tokens.
+// Page markup uses OCS element classes; the visual rules stay shared here.
+.ocs__input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+textarea.ocs__input { min-height: 120px; resize: vertical; }
+.ocs__label { color: var(--muted); }
+
+// HTML lists can be card grids too, without browser bullets or default indentation.
+ul.ocs__grid, ol.ocs__grid { list-style: none; padding: 0; margin: 0; }
+
+// Cards containing full-width media or a canvas omit the usual frame inset.
+.ocs__frame.ocs__frame--flush { padding: 0; }
+
+// OCS supplies the element grammar; Sesh keeps its original white surfaces and
+// flat cards. --panel can be grey in saved OCS preferences, so use --surface.
+.ocs__grid-cell,
+.ocs__grid--card .ocs__grid-cell {
+  background: var(--surface);
+  border-color: var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+}
+.ocs__grid--card .ocs__grid-cell {
+  padding: 20px;
+  transition: border-color .15s;
+  &:hover {
+    background: var(--surface);
+    border-color: var(--line);
+    transform: none;
+    box-shadow: none;
+  }
+}
+.ocs__image-frame { background: var(--surface); border-radius: 4px; }
+
+// The original leadership cards put each portrait beside its profile text.
+.ocs__grid--card .ocs__thumbnail-link {
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+  > div { min-width: 0; overflow-wrap: anywhere; }
+  h3 { font-size: 1.15rem; margin-bottom: 4px; }
+  p { color: var(--muted); margin: 0 0 8px; }
+  > img { width: 96px; height: 96px; max-width: 96px; flex: 0 0 96px; object-fit: cover; padding: 0; border: 0; }
+  @media (max-width: 480px) {
+    gap: 14px;
+    > img { width: 72px; height: 72px; max-width: 72px; flex-basis: 72px; }
+  }
+}
+
+// Match News on all preview/device types, using the same shared interaction.
+.ocs__grid--card.ocs__grid--hover > .ocs__grid-cell {
+  @include card-hover;
+}
+
+// Equal-width profile cards: keep three people evenly spread across the row.
+.ocs__grid--card.ocs__grid--equal-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  @media (max-width: 980px) { grid-template-columns: minmax(0, 1fr); }
+}

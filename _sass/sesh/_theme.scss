@@ -50,7 +50,7 @@ html.user-theme-active {
 
 // Button style: Default keeps each button's own corners; Rounded / Square / Pill reach every button
 // (theme swatches and tabs aren't buttons to the eye, so they keep theirs)
-html.pref-button-shape :is(.sesh__btn, .ocs__btn, button):not(.ocs__prefs-swatch, .ocs__prefs-segment, .ocs__tabs-btn) {
+html.pref-button-shape :is(.ocs__btn, button):not(.ocs__prefs-swatch, .ocs__prefs-segment, .ocs__tabs-btn) {
   border-radius: var(--pref-button-radius);
 }
 

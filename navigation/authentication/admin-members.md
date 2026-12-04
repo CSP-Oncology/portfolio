@@ -13,5 +13,5 @@ search_exclude: true
     <tbody></tbody>
   </table>
 </div>
-<p class="status-msg" id="admin-message" role="status"></p>
+<p class="ocs__status" id="admin-message" role="status"></p>
 <script type="module" src="{{ '/assets/js/sesh/admin.js' | relative_url }}"></script>

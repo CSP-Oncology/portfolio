@@ -1,8 +1,8 @@
 // Form fields shared by login, signup, profile and contact (PRC components/_forms.scss)
 
-.form { display: grid; gap: 16px; }
+.ocs__form { display: grid; gap: 16px; }
 
-.field {
+.ocs__field {
   display: grid;
   gap: 6px;
   font-weight: 500;
@@ -11,10 +11,10 @@
   small { font-weight: 400; color: $muted; }
 }
 
-.form input,
-.form textarea,
-.form select,
-.input {
+.ocs__form input,
+.ocs__form textarea,
+.ocs__form select,
+.ocs__input {
   width: 100%;
   border: 1px solid $line;
   border-radius: $radius;
@@ -26,9 +26,9 @@
   &[readonly] { background: $mist; color: $muted; }
 }
 
-.form textarea { min-height: 120px; resize: vertical; }
+.ocs__form textarea { min-height: 120px; resize: vertical; }
 
-.form-row {
+.ocs__form-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -36,7 +36,7 @@
   flex-wrap: wrap;
 }
 
-.field-pair {
+.ocs__grid--fields {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;

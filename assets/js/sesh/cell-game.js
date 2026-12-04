@@ -121,7 +121,7 @@ const CellGame = (() => {
   function buildDOM(wrapper) {
     // Game card
     const card = document.createElement('div');
-    card.className = 'cg-card';
+    card.className = 'ocs__frame ocs__frame--flush cg-card';
 
     const canvasWrap = document.createElement('div');
     canvasWrap.className = 'cg-canvas-wrap';
@@ -137,7 +137,7 @@ const CellGame = (() => {
     const overlayEl = document.createElement('div');
     overlayEl.className = 'cg-overlay cg-hidden';
     const overlayCard = document.createElement('div');
-    overlayCard.className = 'cg-overlay-card';
+    overlayCard.className = 'ocs__frame cg-overlay-card';
     overlayEl.appendChild(overlayCard);
     canvasWrap.appendChild(overlayEl);
 
@@ -174,7 +174,7 @@ const CellGame = (() => {
     card.innerHTML = `
       <div class="cg-ov-title">${title}</div>
       ${title === 'Cell Cycle Journey' ? `<div class="cg-ov-body">${body}</div>` : ''}
-      <button class="cg-ov-btn">${btn}</button>
+      <button class="ocs__btn cg-ov-btn">${btn}</button>
     `;
     card.querySelector('.cg-ov-btn').onclick = () => {
       action();
@@ -205,7 +205,7 @@ const CellGame = (() => {
       ['ArrowRight','→','Move right']].forEach(([code,label,name]) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'sesh__btn';
+      button.className = 'ocs__btn';
       button.textContent = label;
       button.setAttribute('aria-label', name);
       button.dataset.direction = code;

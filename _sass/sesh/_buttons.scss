@@ -1,21 +1,17 @@
-// Buttons: flat, squared, one solid style for the main action
+// Sesh appearance for shared OCS buttons; base behavior comes from OCS text-button.
 
-@mixin base-button {
+.ocs__btn {
+  @include text-button;
+  // Keep the pre-migration Sesh geometry and colors, including at phone widths.
+  height: auto;
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--ink);
-  font-family: var(--pref-font-family);
   font-size: 1rem;
-  cursor: pointer;
   transition: background-color .15s, border-color .15s, color .15s;
-
-  &:hover { border-color: var(--ink); }
-  &:focus { outline: none; }
+  &:hover { opacity: 1; transform: none; background: var(--surface); border-color: var(--ink); }
   &:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-}
-
-.sesh__btn {
-  @include base-button;
+  @media (max-width: 768px) { height: auto; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -30,17 +26,17 @@
   &:disabled { opacity: .5; cursor: not-allowed; }
 }
 
-.sesh__btn.small { min-height: 30px; padding: 4px 10px; font-size: .875rem; }
-.sesh__btn.medium { min-height: 36px; padding: 6px 14px; font-size: .94rem; }
-.sesh__btn.large { min-height: 46px; padding: 10px 18px; font-size: 1.02rem; }
+.ocs__btn.small { min-height: 30px; padding: 4px 10px; font-size: .875rem; }
+.ocs__btn.medium { min-height: 36px; padding: 6px 14px; font-size: .94rem; }
+.ocs__btn.large { min-height: 46px; padding: 10px 18px; font-size: 1.02rem; }
 
 // Outline in the accent color
-.sesh__btn.accent { border-color: $teal; color: $teal; }
-.sesh__btn.accent:hover { background: $teal; color: $on-accent; }
+.ocs__btn.accent { border-color: $teal; color: $teal; }
+.ocs__btn.accent:hover { background: $teal; color: $on-accent; }
 
 // Solid: the one main action on a screen
-.sesh__btn.accent.fill,
-.sesh__btn.solid {
+.ocs__btn.accent.fill,
+.ocs__btn.solid {
   background: $ink;
   border-color: $ink;
   color: var(--surface);
@@ -48,10 +44,10 @@
   &:hover { background: $teal; border-color: $teal; color: $on-accent; }
 }
 
-.sesh__btn.alert-red { border-color: $red; color: $red; }
+.ocs__btn.alert-red { border-color: $red; color: $red; }
 
 // Full-width row with the label left and an arrow right
-.sesh__btn.block {
+.ocs__btn.block {
   display: flex;
   width: 100%;
   justify-content: space-between;

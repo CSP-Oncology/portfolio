@@ -23,7 +23,7 @@ title: Home
       document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
     })();
   </script>
-  <div class="wrap home-head__inner">
+  <div class="ocs__container home-head__inner">
     <div>
       <span class="home-head__kicker">Precision cancer care</span>
       <h1>Improving Treatment Outcomes for Cancer Patients</h1>
@@ -46,13 +46,13 @@ title: Home
 
 <!-- Latest news, the main part of the page: filled from the backend by assets/js/sesh/news.js
      (synced with Sesh's News page); the saved copy below shows until then -->
-<section class="wrap home-news" aria-labelledby="home-news-title">
+<section class="ocs__container home-news" aria-labelledby="home-news-title">
   <div class="home-news__head">
     <div>
       <span class="home-head__kicker">From Sesh</span>
       <h2 id="home-news-title">Latest news</h2>
     </div>
-    <a class="sesh__btn small" href="{{ '/sesh/news' | relative_url }}">All news</a>
+    <a class="ocs__btn small" href="{{ '/sesh/news' | relative_url }}">All news</a>
   </div>
   <div class="home-news__grid">
     {%- assign featured = site.data.sesh_news | first %}
@@ -65,8 +65,8 @@ title: Home
         <h3>{{ featured.headline | default: featured.title }}</h3>
         <p>{{ featured.summary }}</p>
         <div class="home-news__actions">
-          <a class="sesh__btn accent fill" href="{{ '/sesh/news' | relative_url }}">Read full story</a>
-          <a class="sesh__btn accent" href="https://www.oncologysesh.com/news" target="_blank" rel="noopener noreferrer">Read on Sesh's site ↗</a>
+          <a class="ocs__btn accent fill" href="{{ '/sesh/news' | relative_url }}">Read full story</a>
+          <a class="ocs__btn accent" href="https://www.oncologysesh.com/news" target="_blank" rel="noopener noreferrer">Read on Sesh's site ↗</a>
         </div>
       </div>
     </article>

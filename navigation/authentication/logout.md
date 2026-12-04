@@ -5,7 +5,7 @@ permalink: /logout
 search_exclude: True
 ---
 <section class="auth">
-  <div class="auth__card card"><p class="muted">Logging you out…</p></div>
+  <div class="auth__card ocs__frame"><p class="muted">Logging you out…</p></div>
 </section>
 
 <script type="module">

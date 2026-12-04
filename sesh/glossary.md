@@ -6,8 +6,8 @@ intro: Key terms used across the site.
 permalink: /sesh/glossary
 ---
 <div class="glossary-page">
-  <form class="form glossary-search" role="search" onsubmit="return false">
-    <label class="field">Search terms<input type="search" id="glossary-search" placeholder="e.g. cfDNA"></label>
+  <form class="ocs__form glossary-search" role="search" onsubmit="return false">
+    <label class="ocs__field"><span class="ocs__label">Search terms</span><input class="ocs__input" type="search" id="glossary-search" placeholder="e.g. cfDNA"></label>
   </form>
   <dl class="glossary" id="glossary">
     {%- for item in site.data.sesh_glossary %}

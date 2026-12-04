@@ -6,7 +6,7 @@ layout: sesh
   Society layout for Grades and Profile. Front matter: title, account_tab (sidebar id), optional intro
   and `admin: true` (sends anyone who isn't an admin to their profile).
 {%- endcomment -%}
-<div class="wrap account"{% if page.admin %} data-admin-page{% endif %}>
+<div class="ocs__container account"{% if page.admin %} data-admin-page{% endif %}>
   {% include sesh/account-nav.html %}
   <div class="account__main">
     <header class="account__head">

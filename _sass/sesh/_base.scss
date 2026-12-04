@@ -12,6 +12,7 @@
   --pref-font-size: 1rem;
   --pref-selection-color: var(--teal);
   --ui-border: var(--line);
+  --panel: var(--surface);
   --panel-mid: var(--mist);
 }
 
@@ -35,6 +36,8 @@ body {
 main { flex: 1; }
 
 img, svg, video { max-width: 100%; }
+// Shared OCS image frames opt into rounding; other images keep their original shape.
+img { border-radius: 0; }
 
 ::selection { background: var(--pref-selection-color); color: var(--on-selection, #{$on-accent}); }
 
@@ -50,7 +53,7 @@ p { margin: 0 0 1em; }
 
 [hidden] { display: none !important; }
 
-.wrap { width: 100%; max-width: $wrap + 32px; padding: 0 16px; margin-inline: auto; }
+.ocs__container { color: inherit; font-family: inherit; width: 100%; max-width: $wrap + 32px; padding: 0 16px; margin-inline: auto; }
 .wide { width: calc(100% - 48px); margin-inline: auto; @include sm { width: calc(100% - 32px); } }
 
 .muted { color: $muted; }

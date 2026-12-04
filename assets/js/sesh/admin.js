@@ -19,7 +19,7 @@ async function loadMessages(list, status) {
     if (m.organization) head.append(el('span', 'small muted', m.organization));
     head.append(el('span', 'tag', m.topic_label), el('span', 'small muted', when(m.created_at)));
     const reply = el('p', 'small muted', [m.email, m.phone].filter(Boolean).join(' · ') || 'No contact details left');
-    const toggle = el('button', 'sesh__btn small ' + (m.handled ? 'accent' : 'accent fill'), m.handled ? 'Mark as new' : 'Mark handled');
+    const toggle = el('button', 'ocs__btn small ' + (m.handled ? 'accent' : 'accent fill'), m.handled ? 'Mark as new' : 'Mark handled');
     toggle.type = 'button';
     toggle.addEventListener('click', async () => {
       toggle.disabled = true;

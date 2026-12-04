@@ -11,35 +11,35 @@ show_reading_time: false
 <div class="profile-main" id="profile-page" hidden>
   <p class="muted">Member since <span id="member-since"></span> · <span id="member-role"></span></p>
 
-  <section class="card">
+  <section class="ocs__frame">
     <h2>Your details</h2>
-    <form class="form" id="profile-form">
-      <div class="field-pair">
-        <label class="field">Username<input type="text" name="uid" readonly></label>
-        <label class="field">Name<input type="text" name="name" required autocomplete="name"></label>
+    <form class="ocs__form" id="profile-form">
+      <div class="ocs__grid ocs__grid--fields">
+        <label class="ocs__field"><span class="ocs__label">Username</span><input class="ocs__input" type="text" name="uid" readonly></label>
+        <label class="ocs__field"><span class="ocs__label">Name</span><input class="ocs__input" type="text" name="name" required autocomplete="name"></label>
       </div>
-      <div class="field-pair">
-        <label class="field">Email<input type="email" name="email" autocomplete="email"></label>
-        <label class="field">Phone<input type="tel" name="phone" autocomplete="tel"></label>
+      <div class="ocs__grid ocs__grid--fields">
+        <label class="ocs__field"><span class="ocs__label">Email</span><input class="ocs__input" type="email" name="email" autocomplete="email"></label>
+        <label class="ocs__field"><span class="ocs__label">Phone</span><input class="ocs__input" type="tel" name="phone" autocomplete="tel"></label>
       </div>
-      <div class="form-row">
-        <p class="status-msg" id="profile-message" role="status"></p>
-        <button class="sesh__btn medium accent fill">Save changes</button>
+      <div class="ocs__form-row">
+        <p class="ocs__status" id="profile-message" role="status"></p>
+        <button class="ocs__btn medium accent fill">Save changes</button>
       </div>
     </form>
   </section>
 
-  <details class="card password-panel">
+  <details class="ocs__frame password-panel">
     <summary>Change password</summary>
-    <form class="form" id="password-form">
-      <label class="field">Current password<input type="password" name="current_password" required autocomplete="current-password"></label>
-      <div class="field-pair">
-        <label class="field">New password<input type="password" name="new_password" required minlength="6" autocomplete="new-password"></label>
-        <label class="field">Confirm new password<input type="password" name="confirm" required minlength="6" autocomplete="new-password"></label>
+    <form class="ocs__form" id="password-form">
+      <label class="ocs__field"><span class="ocs__label">Current password</span><input class="ocs__input" type="password" name="current_password" required autocomplete="current-password"></label>
+      <div class="ocs__grid ocs__grid--fields">
+        <label class="ocs__field"><span class="ocs__label">New password</span><input class="ocs__input" type="password" name="new_password" required minlength="6" autocomplete="new-password"></label>
+        <label class="ocs__field"><span class="ocs__label">Confirm new password</span><input class="ocs__input" type="password" name="confirm" required minlength="6" autocomplete="new-password"></label>
       </div>
-      <div class="form-row">
-        <p class="status-msg" id="password-message" role="status"></p>
-        <button class="sesh__btn medium accent">Update password</button>
+      <div class="ocs__form-row">
+        <p class="ocs__status" id="password-message" role="status"></p>
+        <button class="ocs__btn medium accent">Update password</button>
       </div>
     </form>
   </details>

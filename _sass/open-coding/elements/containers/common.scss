@@ -25,3 +25,13 @@
     gap: 1.5rem;
   }
 }
+
+// A reusable boundary for a card, form or data preview, as used in the About lesson.
+.ocs__frame {
+  padding: 1.5rem;
+  background: var(--panel);
+  color: var(--pref-text-color);
+  border: 1px solid var(--ui-border);
+  border-radius: 4px;
+  min-width: 0;
+}

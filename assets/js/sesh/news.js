@@ -97,7 +97,7 @@ function meta(article, className) {
 
 function card(article) {
   const item = el('li');
-  const link = el('a', 'news-tile');
+  const link = el('a', 'ocs__frame ocs__frame--flush news-tile');
   link.href = `#news-${article.id}`;
   const media = el('span', 'news-tile__media');
   // No picture (or Sesh moved it): the story's topic fills the box instead
@@ -207,11 +207,11 @@ async function fillHome(list) {
     const body = el('div', 'home-news__body');
     const meta = el('p', 'home-news__meta', `${featured.featured ? 'Featured · ' : ''}${featured.category} · `);
     meta.append(time(featured));
-    const more = el('a', 'sesh__btn accent fill', 'Read full story');
+    const more = el('a', 'ocs__btn accent fill', 'Read full story');
     more.href = link(featured);
     const actions = el('div', 'home-news__actions');
     actions.append(more);
-    if (featured.url) actions.append(sourceLink(featured, 'sesh__btn accent'));
+    if (featured.url) actions.append(sourceLink(featured, 'ocs__btn accent'));
     body.append(meta, el('h3', '', featured.title), el('p', '', featured.excerpt), actions);
     card.replaceChildren(...(featured.image_url ? [picture(featured, 'home-news__image')] : []), body);
   }

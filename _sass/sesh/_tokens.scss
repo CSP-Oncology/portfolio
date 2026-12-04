@@ -86,3 +86,16 @@ $bp-sm: 480px;
   border-radius: $radius;
   padding: $padding;
 }
+
+// Shared hover treatment for news and opt-in card grids.
+@mixin card-hover {
+  transition: border-color .15s, transform .15s;
+  &:hover, &:focus-within {
+    border-color: var(--teal);
+    transform: translateY(-2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover, &:focus-within { transform: none; }
+  }
+}

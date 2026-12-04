@@ -286,3 +286,22 @@ $ocs-color-grid-hues: 0, 40, 70, 120, 160, 200, 240, 280, 320;
     }
   }
 }
+
+// Horizontal card rail for logo strips and carousels. Motion belongs to the caller.
+.ocs__grid--strip {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+}
+
+// Summary alongside a wider primary panel, stacked on smaller screens.
+.ocs__grid--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5rem;
+  align-items: stretch;
+
+  @media (max-width: $breakpoint-tablet) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
