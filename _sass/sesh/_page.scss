@@ -23,13 +23,13 @@
 .ocs__section-title {
   display: flex;
   align-items: baseline;
-  gap: 12px;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
   border-bottom: 1px solid $ink;
 
-  h2 { @include display-font; font-size: 1.3rem; margin: 0; }
-  span { @include label; color: $teal; }
+  h2 { @include display-font; font-size: clamp(1.5rem, 2.6vw, 1.85rem); margin: 0; }
+  span { @include label; color: $teal; font-size: clamp(1rem, 1.6vw, 1.2rem); }
 }
 
 .with-sidebar {

@@ -45,6 +45,9 @@
 
   <main id="main">
     {% if page.heading %}
+    {% if page.compact_heading %}
+    <h1 class="ocs__sr-only">{{ page.heading }}</h1>
+    {% else %}
     <section class="page-head">
       <div class="ocs__container">
         {% if page.parent %}<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ page.parent_url | relative_url }}">{{ page.parent }}</a> › {{ page.title }}</nav>{% endif %}
@@ -52,6 +55,7 @@
         {% if page.intro %}<p>{{ page.intro }}</p>{% endif %}
       </div>
     </section>
+    {% endif %}
     {% endif %}
     {{ content }}
   </main>

@@ -1,5 +1,6 @@
 ---
 layout: sesh
+compact_heading: true
 title: Science
 nav: science
 heading: Science

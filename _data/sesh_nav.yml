@@ -1,4 +1,4 @@
-# Header links. Each opens its own page; a page sets `nav:` to the key to be underlined.
+# Header links. Each opens its own page; a page sets `nav:` to the key to be highlighted.
 # About also holds FAQ, company contact and About Sesh (Background).
 - { key: reload, title: RELOAD, url: /sesh/reload }
 - { key: science, title: Science, url: /sesh/science }

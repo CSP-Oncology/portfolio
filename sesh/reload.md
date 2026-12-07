@@ -1,5 +1,6 @@
 ---
 layout: sesh
+compact_heading: true
 title: RELOAD
 nav: reload
 heading: RELOAD

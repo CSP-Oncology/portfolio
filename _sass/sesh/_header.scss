@@ -61,13 +61,17 @@
   font-weight: 500;
   font-size: .95rem;
   border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
+  margin: 10px 2px;
+  border-radius: 4px;
 
   &:hover { color: $teal; }
+  &:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
   &[aria-current="page"] {
-    color: $teal;
-    border-bottom-color: $teal;
+    color: var(--on-accent);
+    background: var(--teal);
+    font-weight: 700;
+    border-bottom-color: transparent;
   }
 }
 
@@ -108,11 +112,11 @@
   }
 
   .site-nav__link {
-    padding: 12px 4px;
+    padding: 12px;
     border-bottom: 1px solid $line;
-    margin: 0;
+    margin: 2px 0;
 
-    &[aria-current="page"] { border-bottom-color: $line; }
+    &[aria-current="page"] { border-bottom-color: transparent; }
   }
 }
 

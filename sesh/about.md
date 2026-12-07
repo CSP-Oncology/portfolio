@@ -1,5 +1,6 @@
 ---
 layout: sesh
+compact_heading: true
 title: About
 nav: about
 heading: About
