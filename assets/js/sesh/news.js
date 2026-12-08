@@ -616,12 +616,13 @@ async function fillMedia(section) {
   chips($('media-people'), [['', 'Everyone', items.length], ...people.map(name => [name, name, personCounts[name]])], 'person');
   $('media-people').hidden = !people.length;
 
-  function matches(item) {
-    if (state.kind && item.kind !== state.kind) return false;
-    if (state.person && !(item.people || []).includes(state.person)) return false;
-    if (!state.query) return true;
+  // filters defaults to what is picked now; a button's count asks "what if this one were picked?"
+  function matches(item, filters = state) {
+    if (filters.kind && item.kind !== filters.kind) return false;
+    if (filters.person && !(item.people || []).includes(filters.person)) return false;
+    if (!filters.query) return true;
     const text = [item.title, item.summary, item.publisher, item.kind_label, ...(item.people || [])].join(' ').toLowerCase();
-    return state.query.split(/\s+/).every(word => text.includes(word));
+    return filters.query.split(/\s+/).every(word => text.includes(word));
   }
 
   // A section's heading, then its body in its own form
@@ -658,7 +659,7 @@ async function fillMedia(section) {
   }
 
   function restart() {
-    const found = items.filter(matches);
+    const found = items.filter(item => matches(item));
     queue = SECTIONS.flatMap(def => {
       let inSection = found.filter(item => def.kinds.includes(item.kind));
       if (def.arrange) {
@@ -676,7 +677,12 @@ async function fillMedia(section) {
     shown = 0;
     section.querySelectorAll('.media-filter').forEach(button => {
       const key = button.parentElement.id === 'media-kinds' ? 'kind' : 'person';
-      button.setAttribute('aria-pressed', String(button.dataset.value === state[key]));
+      const pressed = button.dataset.value === state[key];
+      button.setAttribute('aria-pressed', String(pressed));
+      // The count is how many items clicking it would show, with the other filters and the search kept
+      const count = items.filter(item => matches(item, { ...state, [key]: button.dataset.value })).length;
+      button.querySelector('.media-filter__count').textContent = String(count);
+      button.disabled = count === 0 && !pressed;
     });
     const count = $('media-count');
     count.replaceChildren(found.length === items.length ? `${items.length} items` : `${found.length} of ${items.length} items`);
