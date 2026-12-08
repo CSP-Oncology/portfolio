@@ -43,6 +43,14 @@
   img { display: block; max-width: 100%; max-height: 292px; object-fit: contain; }
 }
 
+// A player or a live page fills the box edge to edge (news.js media items, on narrow screens)
+.viewer__media--frame {
+  display: block;
+  max-height: none;
+  padding: 0;
+  background: #ffffff;
+}
+
 .viewer__body {
   display: grid;
   gap: 10px;

@@ -7,10 +7,14 @@ heading: News
 intro: Updates on Sesh's research, funding and company milestones.
 permalink: /sesh/news
 ---
-<section class="ocs__section ocs__container" aria-label="Company updates">
+<!-- From Sesh: the company's own announcements, as a row that scrolls sideways (arrows in news.js) -->
+<section class="ocs__section ocs__container" id="company-news" aria-labelledby="company-heading">
+  <div class="ocs__section-title rail-title"><span>01</span><h2 id="company-heading">From Sesh</h2>
+    <div class="rail-nav"><button class="rail-nav__btn" type="button" data-rail="-1" aria-label="Previous stories">←</button><button class="rail-nav__btn" type="button" data-rail="1" aria-label="More stories">→</button></div>
+  </div>
   <!-- Cards, newest first; a card opens the story in the viewer below (like the cards on the OCS Capstone page).
        Filled from the backend by assets/js/sesh/news.js (synced with Sesh's News page); this saved copy shows until then. -->
-  <ul class="news-grid" id="news-list">
+  <ul class="news-rail" id="news-list">
     {% for item in site.data.sesh_news %}
     <li>
       <a class="ocs__frame ocs__frame--flush news-tile" href="#news-saved-{{ forloop.index }}">
@@ -27,7 +31,26 @@ permalink: /sesh/news
   <p class="news-source">Summaries based on Sesh's official updates. <a href="https://www.oncologysesh.com/news" target="_blank" rel="noopener noreferrer">Read the original news ↗</a></p>
 </section>
 
-<!-- Story viewer: one story at a time, with Previous / Next (filled by news.js) -->
+<!-- In the Media: videos, interviews, articles, podcasts, posts and research about Sesh and its team from around
+     the web, found by keyword and refreshed by the backend (GET /api/media; flask: model/media.py), filled by news.js.
+     Search and chips stay at the top while scrolling; the coverage comes in sections, each led by a large card,
+     and more loads as you scroll. A card opens in the viewer below. Hidden until the backend answers. -->
+<section class="ocs__section ocs__container media-feed" id="in-the-media" aria-labelledby="media-heading" hidden>
+  <div class="ocs__section-title"><span>02</span><h2 id="media-heading">In the Media</h2></div>
+  <div class="media-toolbar">
+    <input class="media-search" id="media-search" type="search" placeholder="Search videos, interviews, articles, research…" aria-label="Search coverage" autocomplete="off">
+    <div class="media-chips">
+      <div class="media-filters" id="media-kinds" role="group" aria-label="Type"></div>
+      <div class="media-filters" id="media-people" role="group" aria-label="People"></div>
+    </div>
+  </div>
+  <p class="media-count" id="media-count" aria-live="polite"></p>
+  <div id="media-feed"></div>
+  <div class="media-sentinel" id="media-sentinel" aria-hidden="true"><span></span><span></span><span></span></div>
+  <p class="media-end" id="media-end" hidden>You're all caught up</p>
+</section>
+
+<!-- Viewer: one story (or, on narrow screens, one media item) at a time, with Previous / Next (filled by news.js) -->
 <dialog class="viewer" id="news-viewer" aria-labelledby="viewer-title">
   <div class="viewer__bar">
     <span class="viewer__position" id="viewer-position"></span>

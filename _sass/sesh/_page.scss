@@ -162,3 +162,699 @@
 }
 
 .news-source { color: $muted; font-size: .85rem; margin-top: 24px; }
+
+// From Sesh (news.md #company-news): the company's stories in a row that scrolls sideways,
+// snapping card by card, with arrow buttons beside the heading
+.rail-title { justify-content: flex-start; }
+.rail-title h2 { flex: 1; }
+
+.rail-nav { display: flex; gap: 6px; }
+
+.rail-nav__btn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-size: 1.05rem;
+  color: $ink;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+
+  &:hover:not(:disabled) { color: $teal; border-color: $teal; }
+  &:disabled { opacity: .35; cursor: default; }
+  &:focus-visible { outline: 2px solid $teal; outline-offset: 2px; }
+}
+
+.news-rail {
+  list-style: none;
+  margin: 0;
+  padding: 4px 2px 14px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 36px) / 3);
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+
+  > li { display: flex; scroll-snap-align: start; }
+
+  @include md { grid-auto-columns: calc((100% - 18px) / 2); }
+  @media (max-width: 600px) { grid-auto-columns: 85%; }
+  @media (prefers-reduced-motion: reduce) { scroll-behavior: auto; }
+}
+
+// In the Media (news.md #in-the-media): a feed in sections, each led by a large card; more loads on scroll.
+// The search and chips stay just under the site header while scrolling through it.
+.media-toolbar {
+  position: sticky;
+  top: $header-height;
+  z-index: 5;
+  display: grid;
+  gap: 10px;
+  margin: 4px -12px 6px;
+  padding: 12px;
+  background: var(--paper, #{$mist});
+  background: color-mix(in srgb, $mist 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid transparent;
+}
+
+.media-search {
+  width: 100%;
+  padding: 13px 16px;
+  font: inherit;
+  font-size: 1.05rem;
+  color: $ink;
+  background: $white;
+  border: 1px solid $ink;
+  border-radius: $radius;
+
+  &::placeholder { color: $muted; }
+  &:focus { outline: 2px solid $teal; outline-offset: 1px; border-color: $teal; }
+}
+
+// Type and people chips on one line that scrolls sideways on small screens
+.media-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+
+  @include sm { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+}
+
+.media-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  @include sm { flex-wrap: nowrap; }
+}
+
+.media-filter {
+  @include label;
+  flex: none;
+  padding: 7px 12px;
+  color: $ink;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s;
+
+  &:hover { border-color: $teal; }
+  &:focus-visible { outline: 2px solid $teal; outline-offset: 2px; }
+  &[aria-pressed="true"] { color: $on-accent; background: $teal; border-color: $teal; }
+  &[aria-pressed="true"] .media-filter__count { color: inherit; }
+}
+
+.media-filter__count { color: $muted; }
+
+.media-count { margin: 2px 0 8px; color: $muted; font-size: .9rem; }
+
+.media-clear {
+  padding: 0;
+  font: inherit;
+  color: $teal;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+// One section of the feed: a heading row, then its grid
+.media-section {
+  margin-top: 44px;
+  animation: media-rise .5s cubic-bezier(.2, .7, .2, 1) both;
+
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+@keyframes media-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+.media-section__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid $line;
+}
+
+.media-section__title { @include display-font; font-size: 1.9rem; line-height: 1.1; margin: 0; }
+
+.media-section__note { @include label; margin: 4px 0 0; color: $muted; }
+
+.media-section__only {
+  flex: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: $teal;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  &:hover { text-decoration: underline; }
+}
+
+// Infinite scroll: three pulsing dots while more is on the way, then a quiet end line
+.media-sentinel {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 28px 0 8px;
+
+  span {
+    width: 8px;
+    height: 8px;
+    background: $teal;
+    border-radius: 50%;
+    animation: media-pulse 1s ease-in-out infinite;
+  }
+  span:nth-child(2) { animation-delay: .15s; }
+  span:nth-child(3) { animation-delay: .3s; }
+
+  &[hidden] { display: none; }
+}
+
+@keyframes media-pulse {
+  0%, 100% { opacity: .25; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.media-end {
+  margin: 34px 0 0;
+  text-align: center;
+  @include label;
+  color: $muted;
+
+  &::before, &::after { content: " — "; color: $line; }
+}
+
+// No picture of its own: a designed tile. Four tints so neighbors differ, a soft dot pattern,
+// the kind's mark large, and the outlet or journal small along the bottom.
+.media-art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 10px;
+  color: #ffffff;
+  background-color: #0e5a7a;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, .22) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 64%, rgba(255, 255, 255, .16) 0 2px, transparent 3px),
+    radial-gradient(circle at 120% -10%, rgba(255, 255, 255, .28), transparent 55%),
+    linear-gradient(135deg, var(--art-from), var(--art-to));
+  background-size: 26px 26px, 34px 34px, auto, auto;
+  border-bottom-color: transparent;
+
+  &--tint0 { --art-from: #0b6e8f; --art-to: #0a3550; }
+  &--tint1 { --art-from: #138a72; --art-to: #0b4a52; }
+  &--tint2 { --art-from: #3a5bb8; --art-to: #1b2a5e; }
+  &--tint3 { --art-from: #6a4bb0; --art-to: #2a1f57; }
+  &--video { --art-from: #c0392b; --art-to: #5c1a14; }
+}
+
+.media-art__mark {
+  @include display-font;
+  font-size: 3.2rem;
+  line-height: 1;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .25);
+  transition: transform .3s ease;
+}
+
+.media-art__source {
+  max-width: 90%;
+  padding: 4px 10px;
+  @include label;
+  color: rgba(255, 255, 255, .92);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(0, 0, 0, .22);
+  border-radius: 999px;
+}
+
+
+
+// In the viewer: players at their own shape, a live page preview, a paper's abstract
+.media-frame { display: block; width: 100%; border: 0; background: #ffffff; }
+.media-frame--video { aspect-ratio: 16 / 9; background: #000000; }
+.media-frame--audio { height: 232px; }
+.media-frame--post { height: 560px; }
+.media-frame--page { height: 520px; }
+
+.media-page { width: 100%; }
+.media-page__note { @include label; margin: 0; padding: 8px 14px; color: $muted; background: $mist; }
+
+.media-picture { display: block; max-width: 100%; max-height: 292px; object-fit: contain; }
+
+.media-abstract {
+  margin: 0 0 12px;
+
+  summary { color: $teal; font-weight: 600; cursor: pointer; margin-bottom: 10px; }
+  &[open] summary { margin-bottom: 12px; }
+}
+
+// The tile when the viewer opens an item without a picture
+.viewer__media .media-art { width: 100%; height: 190px; }
+
+// The outlet in the viewer's line ("Video · Rick's Channel · Nov 18, 2024"), quieter than the kind
+.news-tile__tag--quiet { color: $muted; text-transform: none; letter-spacing: 0; }
+
+// ---- Each section in its medium's own form (news.js SECTIONS); no boxes, pictures and type carry it ----
+// Every one is a link that opens the viewer; hover brings the title to the accent color.
+
+// Watch: video thumbnails like a video site; the first one large, the rest three across
+.vid-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 22px;
+
+  @include md { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+}
+
+.vid {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  color: $ink;
+  text-decoration: none;
+
+  &:hover .vid__title { color: $teal; }
+  &:hover .vid__thumb img { transform: scale(1.04); }
+  &:hover .vid__play { transform: translate(-50%, -50%) scale(1.1); background: $red; }
+  &:focus-visible { outline: 2px solid $teal; outline-offset: 4px; border-radius: 10px; }
+}
+
+.vid--lead {
+  grid-column: span 2;
+  grid-row: span 2;
+  .vid__title { font-size: 1.45rem; }
+  .vid__play { width: 78px; height: 78px; font-size: 1.6rem; }
+
+  @media (max-width: 600px) { grid-column: auto; grid-row: auto; }
+}
+
+.vid-grid--one .vid--lead {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  .vid__title { font-size: 1.7rem; }
+
+  @include md { grid-template-columns: 1fr; gap: 12px; }
+}
+
+.vid__thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0b0f14;
+  border-radius: 10px;
+
+  img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+}
+
+.vid__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding-left: 4px;
+  font-size: 1.15rem;
+  color: #ffffff;
+  background: rgba(10, 14, 20, .7);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform .2s, background .2s;
+}
+
+.vid__badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 8px;
+  @include label;
+  color: #ffffff;
+  background: rgba(0, 0, 0, .75);
+  border-radius: 4px;
+}
+
+.vid__text { display: grid; gap: 4px; }
+.vid__title { @include display-font; font-size: 1.05rem; line-height: 1.3; transition: color .15s; }
+.vid__by { color: $muted; font-size: .88rem; }
+
+// Listen: episodes like a podcast app; square cover, show and title, a waveform, a round play button
+.pod-list { display: grid; }
+
+.pod {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) minmax(0, 180px) 48px;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 0;
+  color: $ink;
+  text-decoration: none;
+  border-bottom: 1px solid $line;
+
+  &:hover .pod__title { color: $teal; }
+  &:hover .pod__play { background: $teal; color: $on-accent; transform: scale(1.06); }
+  &:hover .pod__wave { opacity: 1; }
+  &:focus-visible { outline: 2px solid $teal; outline-offset: 2px; }
+
+  @include sm { grid-template-columns: 64px minmax(0, 1fr) 44px; .pod__wave { display: none; } }
+}
+
+.pod--lead {
+  grid-template-columns: 150px minmax(0, 1fr) minmax(0, 220px) 64px;
+  padding: 6px 0 22px;
+  .pod__cover { width: 150px; height: 150px; }
+  .pod__title { font-size: 1.4rem; }
+  .pod__play { width: 64px; height: 64px; font-size: 1.3rem; }
+
+  @include md { grid-template-columns: 110px minmax(0, 1fr) 56px; .pod__cover { width: 110px; height: 110px; } .pod__wave { display: none; } }
+}
+
+.pod__cover {
+  display: block;
+  width: 76px;
+  height: 76px;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px -12px rgba(10, 14, 20, .5);
+
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .media-art__mark { font-size: 2rem; }
+
+  @include sm { width: 64px; height: 64px; }
+}
+
+.pod__text { display: grid; gap: 3px; min-width: 0; }
+.pod__label { @include label; color: $teal; }
+.pod__show { @include label; color: $muted; }
+.pod__title { @include display-font; font-size: 1.08rem; line-height: 1.3; transition: color .15s; }
+.pod__when { color: $muted; font-size: .86rem; }
+
+// A decorative waveform: bars of varying height drawn with gradients
+.pod__wave {
+  height: 34px;
+  opacity: .55;
+  background: $teal;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 34' preserveAspectRatio='none'%3E%3Cpath d='M0 17h3M7 10v14M14 4v26M21 12v10M28 7v20M35 14v6M42 2v30M49 9v16M56 13v8M63 5v24M70 11v12M77 3v28M84 15v4M91 8v18M98 12v10M105 1v32M112 10v14M119 6v22M126 14v6M133 9v16' stroke='black' stroke-width='3'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 34' preserveAspectRatio='none'%3E%3Cpath d='M0 17h3M7 10v14M14 4v26M21 12v10M28 7v20M35 14v6M42 2v30M49 9v16M56 13v8M63 5v24M70 11v12M77 3v28M84 15v4M91 8v18M98 12v10M105 1v32M112 10v14M119 6v22M126 14v6M133 9v16' stroke='black' stroke-width='3'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  transition: opacity .2s;
+}
+
+.pod__play {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding-left: 3px;
+  color: $teal;
+  background: $white;
+  border: 1.5px solid $teal;
+  border-radius: 50%;
+  transition: background .15s, color .15s, transform .15s;
+}
+
+// Interviews: pull quotes; the headline is the quote, with the person's portrait below
+.quote-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px 44px;
+
+  @media (max-width: 700px) { grid-template-columns: 1fr; }
+}
+
+.quote-list--one { grid-template-columns: minmax(0, 820px); }
+
+.quote {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding-left: 22px;
+  color: $ink;
+  text-decoration: none;
+  border-left: 3px solid $teal;
+
+  &:hover .quote__text { color: $teal; }
+  &:hover .quote__go { transform: translateX(4px); }
+  &:focus-visible { outline: 2px solid $teal; outline-offset: 4px; }
+}
+
+.quote__mark { @include display-font; font-size: 4.2rem; line-height: .6; height: 30px; color: $teal; opacity: .35; }
+.quote__text { @include display-font; font-size: 1.55rem; line-height: 1.3; transition: color .15s; }
+.quote-list--one .quote__text { font-size: 2rem; }
+
+.quote__foot { display: flex; align-items: center; gap: 12px; }
+.quote__who { display: grid; gap: 2px; flex: 1; }
+.quote__name { font-weight: 600; }
+.quote__src { color: $muted; font-size: .86rem; }
+.quote__go { color: $teal; font-weight: 600; transition: transform .15s; }
+
+// A round portrait, or the outlet's first letter
+.media-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  @include display-font;
+  color: $on-accent;
+  background: $teal;
+  border-radius: 50%;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+// In the press: a lead story with a large picture, then headlines in two columns between hairlines
+.press-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 18px;
+  color: $ink;
+  text-decoration: none;
+
+  &:hover .press-lead__title { color: $teal; }
+  &:hover .press-lead__pic img { transform: scale(1.03); }
+  &:focus-visible { outline: 2px solid $teal; outline-offset: 4px; }
+
+  @include md { grid-template-columns: 1fr; gap: 14px; }
+}
+
+.press-lead__pic {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 10px;
+
+  img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+}
+
+.press-lead__text { display: grid; gap: 10px; }
+.press-lead__title { @include display-font; font-size: 1.9rem; line-height: 1.2; transition: color .15s; }
+.press-lead__summary { color: $muted; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.press-lead__text time, .press-item__text time { @include label; color: $muted; }
+
+.press__outlet { display: flex; align-items: center; gap: 8px; @include label; color: $teal; }
+.press__icon { width: 18px; height: 18px; border-radius: 4px; }
+
+.press-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  border-top: 1px solid $line;
+
+  @media (max-width: 700px) { grid-template-columns: 1fr; }
+}
+
+.press-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  color: $ink;
+  text-decoration: none;
+  border-bottom: 1px solid $line;
+
+  &:hover .press-item__title { color: $teal; }
+  &:focus-visible { outline: 2px solid $teal; outline-offset: 2px; }
+}
+
+.press-item__text { display: grid; gap: 6px; min-width: 0; }
+.press-item__title { @include display-font; font-size: 1.1rem; line-height: 1.3; transition: color .15s; }
+
+.press-item__pic {
+  flex: none;
+  width: 110px;
+  height: 74px;
+  overflow: hidden;
+  border-radius: 8px;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+// Social: posts like a feed; avatar and name, picture, words, then hashtags that filter the page
+.post-grid {
+  columns: 3 280px;
+  column-gap: 22px;
+}
+
+.post {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 16px;
+  break-inside: avoid;
+  background: $white;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(10, 14, 20, .06), 0 10px 24px -18px rgba(10, 14, 20, .35);
+  transition: transform .15s, box-shadow .15s;
+
+  &:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(10, 14, 20, .06), 0 16px 30px -18px rgba(10, 14, 20, .45); }
+  @media (prefers-reduced-motion: reduce) { transition: none; &:hover { transform: none; } }
+}
+
+.post__head { display: flex; align-items: center; gap: 10px; }
+.post__who { display: grid; gap: 1px; }
+.post__name { font-weight: 600; }
+.post__where { color: $muted; font-size: .82rem; }
+
+.post__body {
+  display: grid;
+  gap: 10px;
+  color: $ink;
+  text-decoration: none;
+
+  &:hover .post__text { color: $teal; }
+  &:focus-visible { outline: 2px solid $teal; outline-offset: 2px; }
+}
+
+.post__pic {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 10px;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.post__text { line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; transition: color .15s; }
+
+.post__tags { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+
+.post__tag {
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: $teal;
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &:hover { text-decoration: underline; }
+  &:focus-visible { outline: 2px solid $teal; outline-offset: 2px; }
+}
+
+// Research: a journal index by topic; the topic on the left (it stays in view), papers down a line to the right
+.papers { display: grid; gap: 10px; }
+
+.papers__year {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 24px;
+
+  @include md { grid-template-columns: 1fr; gap: 4px; }
+}
+
+.papers__label {
+  position: sticky;
+  top: $header-height + 150px;
+  align-self: start;
+  display: grid;
+  gap: 4px;
+  padding-top: 14px;
+
+  @include md { position: static; }
+}
+
+.papers__topic { @include display-font; font-size: 1.45rem; line-height: 1.15; color: $teal; }
+.papers__note { color: $muted; font-size: .9rem; line-height: 1.4; }
+.papers__count { @include label; color: $muted; margin-top: 4px; }
+
+.papers__list { display: grid; border-left: 2px solid $line; }
+
+.paper {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 16px 0 16px 24px;
+  color: $ink;
+  text-decoration: none;
+
+  // A dot on the timeline
+  &::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: -6px;
+    width: 10px;
+    height: 10px;
+    background: $bg;
+    border: 2px solid $teal;
+    border-radius: 50%;
+    transition: background .15s;
+  }
+
+  &:hover::before { background: $teal; }
+  &:hover .paper__title { color: $teal; }
+  &:hover .paper__more { transform: translateX(4px); }
+  &:focus-visible { outline: 2px solid $teal; outline-offset: 2px; }
+}
+
+.paper__top { display: flex; align-items: center; gap: 10px; }
+.paper__year { @include label; color: $muted; }
+
+.paper__journal {
+  padding: 3px 9px;
+  @include label;
+  color: #ffffff;
+  border-radius: 4px;
+
+  &--tint0 { background: #0b6e8f; }
+  &--tint1 { background: #138a72; }
+  &--tint2 { background: #3a5bb8; }
+  &--tint3 { background: #6a4bb0; }
+}
+
+.paper__title { @include display-font; font-size: 1.18rem; line-height: 1.32; transition: color .15s; }
+.paper__authors { color: $muted; font-size: .9rem; strong { color: $ink; } }
+.paper__more { color: $teal; font-weight: 600; font-size: .9rem; transition: transform .15s; justify-self: start; }
+
