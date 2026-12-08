@@ -32,9 +32,9 @@ permalink: /sesh/news
 </section>
 
 <!-- In the Media: videos, interviews, articles, podcasts, posts and research about Sesh and its team from around
-     the web, found by keyword and refreshed by the backend (GET /api/media; flask: model/media.py), filled by news.js.
+     the web, stored with the site in _data/sesh_media.json and filled by news.js.
      Search and chips stay at the top while scrolling; the coverage comes in sections, each led by a large card,
-     and more loads as you scroll. A card opens in the viewer below. Hidden until the backend answers. -->
+     and more loads as you scroll. A card opens in the viewer below. Hidden only if JavaScript is off. -->
 <section class="ocs__section ocs__container media-feed" id="in-the-media" aria-labelledby="media-heading" hidden>
   <div class="ocs__section-title"><span>02</span><h2 id="media-heading">In the Media</h2></div>
   <div class="media-toolbar">

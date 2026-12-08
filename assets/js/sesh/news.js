@@ -2,8 +2,8 @@
 ---
 // Sesh's news from the backend (GET /api/news), which keeps it synced with oncologysesh.com/news
 // (flask: model/news.py), like the Poway Recovery Center calendar. Used on the News page
-// (#news-list) and the home page (#home-news). The News page also shows outside coverage from
-// GET /api/media (#in-the-media). Each page already shows a saved copy of the news,
+// (#news-list) and the home page (#home-news). The News page also shows outside coverage
+// stored in _data/sesh_media.json (#in-the-media). Each page already shows a saved copy of the news,
 // which stays if the backend can't be reached.
 import { pythonURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
 
@@ -562,16 +562,12 @@ const SECTIONS = [
   },
 ];
 
-async function fillMedia(section) {
-  let data;
-  try {
-    const response = await fetch(`${pythonURI}/api/media`, { ...fetchOptions, cache: 'no-store' });
-    if (!response.ok) throw new Error(`Media request failed: ${response.status}`);
-    data = await response.json();
-  } catch (error) {
-    return;  // Backend unreachable: the section stays hidden
-  }
-  const items = data.items || [];
+// The coverage, stored with the site in _data/sesh_media.json (15 items, newest first). A prototype:
+// searching the web for more can come later; the search and filters below work the same either way.
+const MEDIA_ITEMS = {{ site.data.sesh_media | jsonify }};
+
+function fillMedia(section) {
+  const items = MEDIA_ITEMS || [];
   if (!items.length) return;
 
   const $ = id => section.querySelector(`#${id}`);
