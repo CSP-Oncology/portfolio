@@ -32,8 +32,9 @@ permalink: /sesh/news
 </section>
 
 <!-- In the Media: videos, interviews, articles, podcasts, posts and research about Sesh and its team from around
-     the web, stored with the site in _data/sesh_media.json and filled by news.js.
-     Search and chips stay at the top while scrolling; the coverage comes in sections, each led by a large card,
+     the web, found and refreshed by the backend (GET /api/media; flask: model/media.py) and filled by news.js,
+     which falls back to the saved copy in _data/sesh_media.json.
+     Search, chips and the people dropdown stay at the top while scrolling; the coverage comes in sections, each led by a large card,
      and more loads as you scroll. A card opens in the viewer below. Hidden only if JavaScript is off. -->
 <section class="ocs__section ocs__container media-feed" id="in-the-media" aria-labelledby="media-heading" hidden>
   <div class="ocs__section-title"><span>02</span><h2 id="media-heading">In the Media</h2></div>
@@ -41,7 +42,9 @@ permalink: /sesh/news
     <input class="media-search" id="media-search" type="search" placeholder="Search videos, interviews, articles, research…" aria-label="Search coverage" autocomplete="off">
     <div class="media-chips">
       <div class="media-filters" id="media-kinds" role="group" aria-label="Type"></div>
-      <div class="media-filters" id="media-people" role="group" aria-label="People"></div>
+      <label class="media-person"><span class="media-person__label">People</span>
+        <select class="media-person__select" id="media-people" aria-label="People"></select>
+      </label>
     </div>
   </div>
   <p class="media-count" id="media-count" aria-live="polite"></p>

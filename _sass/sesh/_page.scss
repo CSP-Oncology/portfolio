@@ -238,7 +238,7 @@
   &:focus { outline: 2px solid $teal; outline-offset: 1px; border-color: $teal; }
 }
 
-// Type and people chips on one line that scrolls sideways on small screens
+// Type chips and the people dropdown on one line that scrolls sideways on small screens
 .media-chips {
   display: flex;
   flex-wrap: wrap;
@@ -274,6 +274,51 @@
 }
 
 .media-filter__count { color: $muted; }
+
+// People dropdown, shaped like the chips beside it
+.media-person {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+
+  @include sm { order: -1; }  // first in the row that scrolls, so it isn't hidden past the edge
+
+  &::after {  // the arrow
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border: solid $ink;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+}
+
+.media-person__label {
+  @include label;
+  color: $muted;
+
+  @include sm { display: none; }
+}
+
+.media-person__select {
+  @include label;
+  appearance: none;
+  padding: 7px 32px 7px 12px;
+  color: $ink;
+  background: $white;
+  border: 1px solid $ink;
+  border-radius: 999px;
+  cursor: pointer;
+
+  &:hover { border-color: $teal; }
+  &:focus-visible { outline: 2px solid $teal; outline-offset: 2px; }
+}
 
 .media-count { margin: 2px 0 8px; color: $muted; font-size: .9rem; }
 

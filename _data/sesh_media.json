@@ -1,6 +1,56 @@
 [
   {
     "content": "",
+    "date": "2026-12-08",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 51,
+    "image_url": "https://www.google.com/s2/favicons?domain=evonexus.org&sz=128",
+    "kind": "article",
+    "kind_label": "Article",
+    "people": [],
+    "publisher": "EvoNexus",
+    "source": "feed",
+    "summary": "Oncology Sesh : a simple blood test built on a new cancer biomarker 21. MicroPure Genomics : removing the front-end bottleneck in genomics 22. Odin Diagnostics : real-time concussion triage For PolyVascular and the rest…",
+    "title": "PolyVascular Wins EvoNexus Demo Day 2026 With a Heart Valve Built for Kids",
+    "url": "https://evonexus.org/polyvascular-wins-evonexus-demo-day-2026/"
+  },
+  {
+    "content": "",
+    "date": "2026-11-24",
+    "embed_url": "https://embed.podcasts.apple.com/us/podcast/the-next-generation-of-precision-oncology/id1893443530?i=1000803718467",
+    "frame_url": "",
+    "id": 50,
+    "image_url": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts221/v4/53/10/3f/53103ffc-792d-2b89-6b85-4d1c158e2c41/mza_15330871101866269368.png/600x600bb.jpg",
+    "kind": "podcast",
+    "kind_label": "Podcast",
+    "people": [
+      "Andrew Sinkoe"
+    ],
+    "publisher": "The Connect Current",
+    "source": "podcast",
+    "summary": "In this episode of The Connect Current, we sit down with Andrew Sinkoe, Ph.D., Founder and CEO of Sesh Incorporated, to explore how a blood-based liquid biopsy could help clinicians choose the right cancer treatment for…",
+    "title": "The Next Generation of Precision Oncology featuring Andrew Sinkoe",
+    "url": "https://podcasts.apple.com/us/podcast/the-next-generation-of-precision-oncology/id1893443530?i=1000803718467"
+  },
+  {
+    "content": "",
+    "date": "2026-11-20",
+    "embed_url": "https://www.youtube-nocookie.com/embed/Ejc6Krw9Ju8",
+    "frame_url": "",
+    "id": 41,
+    "image_url": "https://i.ytimg.com/vi/Ejc6Krw9Ju8/hqdefault.jpg",
+    "kind": "video",
+    "kind_label": "Video",
+    "people": [],
+    "publisher": "ZahnCenter",
+    "source": "youtube",
+    "summary": "Highlights of the 2026 San Diego Angel Conference finale at SDSU, which Sesh won.",
+    "title": "SDSU 2026 SDAC Finale Recap",
+    "url": "https://www.youtube.com/watch?v=Ejc6Krw9Ju8"
+  },
+  {
+    "content": "",
     "date": "2026-11-04",
     "embed_url": "",
     "frame_url": "",
@@ -16,6 +66,58 @@
     "summary": "Andrew Sinkoe on going from an NCI postdoc to founding Sesh, in the NIH Science-based Non-Academic Careers series.",
     "title": "From Postdoc to CEO: Andrew Sinkoe at NIH",
     "url": "https://about.citiprogram.org/event/science-based-non-academic-careers-snac-workshop-from-postdoc-to-ceo/"
+  },
+  {
+    "content": "",
+    "date": "2026-10-15",
+    "embed_url": "https://www.youtube-nocookie.com/embed/DubwwpaisL0",
+    "frame_url": "",
+    "id": 40,
+    "image_url": "https://i.ytimg.com/vi/DubwwpaisL0/hqdefault.jpg",
+    "kind": "video",
+    "kind_label": "Video",
+    "people": [
+      "Andrew Sinkoe"
+    ],
+    "publisher": "Connect San Diego",
+    "source": "youtube",
+    "summary": "Sesh is a cancer diagnostics company built around a blood test that helps identify the right treatment for each patient. Originally developed at the National Cancer Institute, the technology is already being used there…",
+    "title": "How Sesh's Blood Test Could Change Cancer Treatment",
+    "url": "https://www.youtube.com/watch?v=DubwwpaisL0"
+  },
+  {
+    "content": "",
+    "date": "2026-06-30",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 42,
+    "image_url": "https://www.google.com/s2/favicons?domain=connect.org&sz=128",
+    "kind": "article",
+    "kind_label": "Article",
+    "people": [],
+    "publisher": "Connect Foundation",
+    "source": "manual",
+    "summary": "Sesh won a Golden Ticket at the San Diego Innovation Council showcase: one year of free access to lab facilities for a life sciences startup.",
+    "title": "SDIC Showcase Highlights the Power of San Diego's Innovation Network",
+    "url": "https://connect.org/sdic-showcase-highlights-the-power-of-san-diegos-innovation-network/"
+  },
+  {
+    "content": "",
+    "date": "2026-06-29",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 52,
+    "image_url": "https://www.google.com/s2/favicons?domain=evonexus.org&sz=128",
+    "kind": "article",
+    "kind_label": "Article",
+    "people": [
+      "Andrew Sinkoe"
+    ],
+    "publisher": "EvoNexus",
+    "source": "feed",
+    "summary": "Sesh — Wins the 2026 SDSU San Diego Angel Conference and a $200,000 investment San Diego precision immuno-oncology company Sesh won the 2026 SDSU San Diego Angel Conference, securing a $200,000 investment to advance its…",
+    "title": "EvoNexus Portfolio Momentum: A Mid-2026 Update",
+    "url": "https://evonexus.org/evonexus-portfolio-momentum-a-mid-2026-update/"
   },
   {
     "content": "",
@@ -35,6 +137,22 @@
   },
   {
     "content": "",
+    "date": "2026-06-09",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 56,
+    "image_url": "https://www.google.com/s2/favicons?domain=connect.org&sz=128",
+    "kind": "article",
+    "kind_label": "Article",
+    "people": [],
+    "publisher": "Connect Foundation",
+    "source": "manual",
+    "summary": "Names Sesh Incorporated, a Connect 2026 Cool Company, among the finalists.",
+    "title": "Vayim Receives $35,000 Investment at 2026 SDSU San Diego Angel Conference",
+    "url": "https://connect.org/vayim-receives-35000-investment-at-2026-sdsu-san-diego-angel-conference/"
+  },
+  {
+    "content": "",
     "date": "2026-06-04",
     "embed_url": "",
     "frame_url": "",
@@ -42,12 +160,32 @@
     "image_url": "https://www.google.com/s2/favicons?domain=connect.org&sz=128",
     "kind": "article",
     "kind_label": "Article",
-    "people": [],
+    "people": [
+      "Andrew Sinkoe"
+    ],
     "publisher": "Connect Foundation",
     "source": "manual",
     "summary": "Sesh won the 2026 SDSU San Diego Angel Conference and a $200,000 investment from the SDAC fund to advance its precision oncology blood test.",
     "title": "Sesh Incorporated Wins 2026 SDSU San Diego Angel Conference, Secures $200,000 Investment to Advance Precision Oncology Blood Test",
     "url": "https://connect.org/sesh-incorporated-wins-2026-sdsu-san-diego-angel-conference-secures-200000-investment-to-advance-precision-oncology-blood-test/"
+  },
+  {
+    "content": "",
+    "date": "2026-06-03",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 55,
+    "image_url": "https://www.google.com/s2/favicons?domain=risingtidepartners.substack.com&sz=128",
+    "kind": "article",
+    "kind_label": "Article",
+    "people": [
+      "Andrew Sinkoe"
+    ],
+    "publisher": "Rising Tide Partners",
+    "source": "manual",
+    "summary": "How the San Diego Angel Conference chose its winners: \"Led by Andrew Sinkoe, Sesh is commercializing RELOAD, a blood-based cancer diagnostic spun out of the National Cancer Institute.\"",
+    "title": "Behind the Curtain at SDAC 2026",
+    "url": "https://risingtidepartners.substack.com/p/behind-the-curtain-at-sdac-2026"
   },
   {
     "content": "",
@@ -64,6 +202,90 @@
     "summary": "We're proud to celebrate a major milestone for Sesh Incorporated, an EvoNexus Portfolio Company: A 1st-place finish at the 2026 SDSU San Diego Angel",
     "title": "Sesh Takes 1st Place at the 2026 San Diego Angel Conference",
     "url": "https://evonexus.org/sesh-inc-takes-1st-place-at-the-2026-san-diego-angel-conference/"
+  },
+  {
+    "content": "",
+    "date": "2026-05-30",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 54,
+    "image_url": "https://substackcdn.com/image/fetch/$s_!ld_4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F83730f81-7d9b-45e5-9a42-fdfb554710a4_1536x1024.jpeg",
+    "kind": "article",
+    "kind_label": "Article",
+    "people": [],
+    "publisher": "Del Mar Life Sciences",
+    "source": "feed",
+    "summary": "Sesh is commercializing a liquid biopsy cancer diagnostic that helps determine the correct treatment for cancer patients. PolyVascular is bringing minimally invasive valve replacement to children with congenital heart…",
+    "title": "San Diego Angel Conference VIII",
+    "url": "https://blog.delmar.org/p/san-diego-angel-conference-viii"
+  },
+  {
+    "content": "",
+    "date": "2026-05-08",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 43,
+    "image_url": "https://www.google.com/s2/favicons?domain=risingtidepartners.substack.com&sz=128",
+    "kind": "article",
+    "kind_label": "Article",
+    "people": [],
+    "publisher": "Rising Tide Partners",
+    "source": "manual",
+    "summary": "Sesh is one of the six startups moving on to due diligence and the San Diego Angel Conference finale.",
+    "title": "The Final 6: SDAC VIII Enters Due Diligence",
+    "url": "https://risingtidepartners.substack.com/p/the-final-6-sdac-viii-enters-due"
+  },
+  {
+    "content": "",
+    "date": "2026-02-23",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 53,
+    "image_url": "https://www.google.com/s2/favicons?domain=evonexus.org&sz=128",
+    "kind": "article",
+    "kind_label": "Article",
+    "people": [],
+    "publisher": "EvoNexus",
+    "source": "feed",
+    "summary": "Sesh | oncologysesh.com: Transforming precision oncology through its RELOAD technology, a real-time liquid biopsy platform that enables serialized monitoring of immunotherapy responses via predictive biomarkers. Irvine…",
+    "title": "2025: A Year of Records",
+    "url": "https://evonexus.org/2025-a-year-of-records/"
+  },
+  {
+    "content": "",
+    "date": "2025-11-01",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 48,
+    "image_url": "",
+    "kind": "paper",
+    "kind_label": "Research",
+    "people": [
+      "Andrew Sinkoe"
+    ],
+    "publisher": "Regular and Young Investigator Award Abstracts",
+    "source": "crossref",
+    "summary": "Norberg SM, Sinkoe A, Nousome D, Mathur S, Wu X, Doran S, et al.",
+    "title": "Liquid biopsy detects treatment resistance to T cell receptor (TCR)-T cell therapy",
+    "url": "https://doi.org/10.1136/jitc-2025-sitc2025.0038"
+  },
+  {
+    "content": "PROJECT SUMMARY/ABSTRACT T-cell-receptor (TCR)-mediated immunotherapy, including immune checkpoint inhibitor (ICI) therapy, is becoming a mainstream cancer treatment modality, but the majority of patients still do not respond to these therapies. Human leukocyte antigen class I loss of heterozygosity (HLA LOH) is a mechanism of resistance to TCR- mediated immunotherapies and is found in the tumors of 1/6 of all cancer patients. In some cancer types the prevalence of HLA LOH is higher, and in non-small-cell lung cancer (NSCLC), approximately 40% of patients have tumors that harbor HLA LOH. To improve immunotherapy treatment outcomes for NSCLC patients, it is crucial to utilize a diagnostic assay to detect whether a patient’s cancer has HLA LOH. Tempus offers an assay that detects HLA LOH in cancer patients using a tumor-based approach which received FDA Breakthrough Device Designation and is now utilized for patient enrollment screening in two clinical trials. However, a tumor- based assay requires surgical biopsy, which is not always feasible. A blood-based liquid biopsy for detecting HLA LOH in patients with solid malignancies would allow for detecting the biomarker without the need for collecting a tumor biopsy sample, but there is no commercial HLA LOH liquid biopsy assay for solid malignancies on the market. Our startup, Sesh, is commercializing the first liquid biopsy assay for detecting HLA LOH in cancer patients with solid tumors. Sesh’s liquid biopsy assay, RELOAD (Restriction Element Loss Of Allele Detection), is a cell-free DNA (cfDNA) next-generation sequencing (NGS) assay co-invented by our CEO Dr. Andrew Sinkoe while he was a postdoctoral fellow at the National Cancer Institute (NCI) Center for Immuno-Oncology. Sesh has licensed the liquid biopsy technology underlying RELOAD from the NCI Technology Transfer Center (TTC) via a Commercial Evaluation License (CEL) and is applying for a Phase I SBIR-TT to continue the commercialization process for the technology. Sesh plans to conduct concordance studies and analytical validation studies that will lead to the assay’s usage in the clinic, and our goal is to eventually obtain FDA approval for the assay via a PMA to bring RELOAD to market. This SBIR-TT Phase I focuses on implementing RELOAD in NSCLC as this cancer type has a high prevalence of HLA LOH and patients with this type of cancer have been shown to have significantly worse responses to ICI therapy when harboring HLA LOH compared to patients with HLA intact.",
+    "date": "2025-09-11",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 62,
+    "image_url": "",
+    "kind": "paper",
+    "kind_label": "Research",
+    "people": [
+      "Andrew Sinkoe"
+    ],
+    "publisher": "NIH RePORTER",
+    "source": "nih",
+    "summary": "$406,500 NIH grant to Sesh, led by Andrew Sinkoe.",
+    "title": "HLA LOH Detection via Liquid Biopsy: A Blood-Based Predictive Biomarker Assay for Precision Immuno-Oncology",
+    "url": "https://reporter.nih.gov/project-details/11254232"
   },
   {
     "content": "Background: Adoptive T-cell therapy has demonstrated clinical activity in B-cell malignancies, offering hope for its application to a broad spectrum of cancers. However, a significant portion of patients with solid tumors experience primary or secondary resistance to this treatment modality. Target antigen loss resulting either from non-uniform antigen expression or defects in antigen processing and presentation machinery is one well-characterized resistance mechanism. Constitutively expressed membrane-anchored interleukin-12 (caIL-12) has demonstrated enhanced antitumor activity and low systemic exposure in multiple preclinical adoptive T-cell treatment models with homogeneous tumor antigen expression. In this study, we assess the therapeutic impact of caIL-12 on target antigen-negative variants in syngeneic mouse models.\n\nMethods: Target antigen-positive tumors were generated by transducing B16F10 melanoma cells (B16) or Lewis Lung Carcinoma cells (LLC) with a construct expressing the OVA antigen, SIINFEKL, tagged to ubiquitin (B16-U-OVA, LLC-U-OVA), while B16 or LLC tumors served as antigen-negative variants. C57BL/6J mice were subcutaneously injected with heterogeneous tumors composed of 80% B16-U-OVA and 20% B16. Bilateral tumors were established by injecting the left flank with B16-U-OVA or LLC-U-OVA tumors and the right flank injected with B16 or LLC tumors. The tumor-bearing mice then underwent 5.5 Gy total body irradiation, followed by adoptive transfer of OT-I TCR-T cells engineered with or without caIL-12.\n\nResults: TCR-T cells (OT-I) delivered caIL-12 to the B16-U-OVA tumor sites and induced robust tumor control and survival benefits in mice bearing a heterogeneous tumor with OVA-negative variants. caIL-12 exerted its effect on OVA-negative B16 variants primarily by priming and activating endogenous antitumor CD8 T cells via antigen spreading. In addition, antigen spreading induced by OT-I-caIL-12 resulted in controlling OVA-negative tumors implanted at distant sites. This therapeutic effect required antigen-specific TCR-T cells and caIL-12 to colocalize at the tumor site, along with endogenous CD8 T cells capable of recognizing shared tumor antigens.\n\nConclusion: Expression of caIL-12 by tumor-targeting T cells demonstrated therapeutic effect against target-antigen-negative tumor variants, primarily through the induction of antigen spreading. These findings highlight the potential of caIL-12 to address challenges of antigen escape and tumor heterogeneity that may limit the efficacy of T-cell therapy against solid tumors.",
@@ -100,6 +322,24 @@
     "summary": "Tsai DE, Lovanov A, Abdelmaksoud A, Akhtar J, Dar MS, Luff M, et al.",
     "title": "Smyd3-mediated immuno-modulation in HPV-negative head and neck squamous cell carcinoma mouse models",
     "url": "https://pubmed.ncbi.nlm.nih.gov/39310755/"
+  },
+  {
+    "content": "Immunotherapy has become a mainstay for cancer treatment. However, immune editing is a well-known resistance paradigm that limits the efficacy of immunotherapy in many patients. One type of immune editing that occurs in 1/6 of all cancer patients, with prevalence over 40% in some cancer types, is human leukocyte antigen loss of heterozygosity (HLA LOH). Liquid biopsies provide a non-invasive and inexpensive way of guiding treatment decision-making. We have developed a liquid biopsy assay for detecting HLA LOH in cancer patients, with the goal of utilizing the assay for deciding whether immunotherapy is the right course of treatment for a given patient. The assay was tested utilizing sample sets from cancer patients, where each sample set from a patient included a solid tumor biopsy, a liquid biopsy plasma sample, and PBMC sample for control. Tumor HLA LOH results were used for ground truth, and HLA LOH results from the liquid biopsy sample were compared to those from the tumor sample from the same patient. Whole exome sequencing (WES) was performed on tumor DNA, cell-free DNA (cfDNA) from plasma, and germline DNA from PBMCs, and we ran our novel liquid biopsy HLA LOH detection algorithm on the plasma WES data. Standard copy number variant (CNV) calling tools were utilized for calling HLA LOH from the tumor sequencing data. In both cases - tumor and plasma - germline PBMC DNA was used as control. We tested the liquid biopsy HLA LOH detection method on sample sets from 2 HPV-negative primary head and neck cancer patients, 14 castration-resistant prostate cancer patients, and 27 metastatic breast cancer patients. The samples from the head and neck cancer patients were obtained from patients on clinical trials at NCI, while WES data from prostate cancer patient samples and breast cancer patient samples were downloaded from NCBI Database of Genotypes and Phenotypes (dbGaP) after applying for access to dataset phs001417.v1.p1 (Adalsteinsson, et al., Nature Communications, 2017). The method for liquid biopsy HLA LOH detection utilizes a novel mathematical framework that takes into account biological and experimental variables to generate allele-specific HLA LOH information from sequencing data. In the first two cohorts tested - the head and neck cancer cohort and the prostate cancer cohort - the method was 100% consistent when comparing liquid biopsy HLA LOH results from our method to CNV calling results from matched tumors (4 true positives and 36 true negatives; 0 false negatives and 0 false positives). In the breast cancer cohort, some false negatives and false positives were observed (6 true positives and 48 true negatives; 5 false negatives and 8 false positives). Experiments are ongoing in a CLIA lab to establish sensitivity, specificity, and limit of detection (LoD) for the assay. Upon improvements and validation of the assay, the goal is to utilize the liquid biopsy HLA LOH detection method in the clinic for treatment selection in the context of immunotherapy. Citation Format: Andrew Sinkoe, James L. Gulley. Liquid biopsy for a predictive biomarker of resistance to immunotherapy [abstract]. In: Proceedings of the American Association for Cancer Research Annual Meeting 2024; Part 1 (Regular Abstracts); 2024 Apr 5-10; San Diego, CA. Philadelphia (PA): AACR; Cancer Res 2024;84(6_Suppl):Abstract nr 2426.",
+    "date": "2024-03-22",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 45,
+    "image_url": "",
+    "kind": "paper",
+    "kind_label": "Research",
+    "people": [
+      "Andrew Sinkoe"
+    ],
+    "publisher": "Cancer Research",
+    "source": "crossref",
+    "summary": "Sinkoe A, Gulley JL.",
+    "title": "Liquid biopsy for a predictive biomarker of resistance to immunotherapy",
+    "url": "https://doi.org/10.1158/1538-7445.am2024-2426"
   },
   {
     "content": "T cell receptor (TCR)-engineered T cell therapy using high-affinity TCRs is a promising treatment modality for cancer. Discovery of high-affinity TCRs especially against self-antigens can require approaches that circumvent central tolerance, which may increase the risk of cross-reactivity. Despite the potential for toxicity, no standardized approach to screen cross-reactivity has been established in the context of preclinical safety evaluation. Here, we describe a practical framework to prospectively detect clinically prohibitive cross-reactivity of therapeutic TCR candidates. Cross-reactivity screening consisted of multifaceted series of assays including assessment of p-MHC tetramer binding, cell line recognition, and reactivity against candidate peptide libraries. Peptide libraries were generated using conventional contact residue motif-guided search, amino acid substitution matrix-based search unguided by motif information, and combinatorial peptide library scan-guided search. We demonstrate the additive nature of a layered approach, which efficiently identifies unsafe cross-reactivity including one undetected by conventional motif-guided search. These findings have important implications for the safe development of TCR-based therapies.",
@@ -174,6 +414,24 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/35727629/"
   },
   {
+    "content": "Head and neck squamous cell carcinoma (HNSCC) is the sixth most common cancer type in the world, with Human Papilloma virus (HPV)-negative patients having a ~50% recurrence rate and poor median overall survival of ~13 months in the recurrent/metastatic setting. Pembrolizumab, a programmed-death-1 (PD-1) checkpoint inhibitor is active but with a response rate as low as 19%. Our preliminary work has identified SET and MYND Domain containing 3 (SMYD3) as a chromatin modifier that is significantly overexpressed in HPV-negative HNSCC tumor tissues compared to normal epithelium and is associated with low CD8+ T-cell infiltration in HPV-negative HNSCC. Furthermore, we have shown that knockdown of human SMYD3 upregulates the expression of multiple type I IFN response and antigen presentation machinery (APM) genes. This study aims to investigate whether Smyd3 depletion potentiates immune-mediated antitumor efficacy in anti-PD-1 resistant syngeneic mouse models of HPV-negative HNSCC (MOC1), as well as relevant mechanisms. SiRNA-mediated knockdown of Smyd3 in mouse HPV-negative MOC1 cells followed by RNA-seq revealed upregulation of multiple type I IFN response and APM genes in vitro. Multicolor flow cytometry of MOC1 tumors treated with control anti-sense oligonucleotides (ASOs) or Smyd3 ASOs showed that Smyd3 depletion in a syngeneic, heterotopic mouse model (C57BL/6) of flank MOC1 tumors induced intratumoral infiltration of CD8+ T-cells, as well as upregulation of H2-Kb (MHC class I) and mouse Pd-l1 in MOC1 cells. Combined treatment of Smyd3 ASOs with anti-PD-1 induced complete regressions of flank MOC1 tumors in 4/8 treated mice and significant tumor growth restriction in 2/8 mice, while 2/8 tumors “escaped” the treatment effect. Single-cell RNA seq of MOC1 tumors treated with control or Smyd3 ASOs is ongoing to evaluate the effects of Smyd3 depletion on MOC1 cancer cells and immune cell subsets of the tumor microenvironment and to identify potential mechanisms of resistance of Smyd3 ASO + anti-PD-1 combination treatment. Genome-wide mapping of Smyd3 and the repressive mark H4K20me3, which is known to be written by Smyd3, in MOC1 cells using CUT&RUN assays is also ongoing and aims to decipher whether Smyd3 directly binds to and regulates the expression of immune-related genes through H4K20me3. Ex-vivo cytotoxicity assays aim to evaluate whether CRISPR Smyd3 KO in MOC1 cells sensitizes cancer cells to TIL-mediated cytotoxicity. Smyd3 depletion induces an inflamed tumor microenvironment and may potentiate the immune-mediated antitumor efficacy of anti-PD-1 in syngeneic mouse models of HPV-negative HNSCC. This work may lay the biological rationale to combine SMYD3 inhibition with T-cell based immunotherapeutic approaches in HPV-negative HNSCC. Citation Format: Daniel E. Tsai, Yvette Robbins, Angel Huynh, Andrew Sinkoe, Cem Sievers, Madhavi Murali, Xiaolin Luo, Clint T. Allen, Vassiliki Saloura. Investigating the immunomodulatory mechanisms of Smyd3 depletion in HPV-negative head and neck squamous cell carcinoma [abstract]. In: Proceedings of the American Association for Cancer Research Annual Meeting 2022; 2022 Apr 8-13. Philadelphia (PA): AACR; Cancer Res 2022;82(12_Suppl):Abstract nr 6250.",
+    "date": "2022-06-15",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 47,
+    "image_url": "",
+    "kind": "paper",
+    "kind_label": "Research",
+    "people": [
+      "Andrew Sinkoe"
+    ],
+    "publisher": "Cancer Research",
+    "source": "crossref",
+    "summary": "Tsai DE, Robbins Y, Huynh A, Sinkoe A, Sievers C, Murali M, et al.",
+    "title": "Investigating the immunomodulatory mechanisms of Smyd3 depletion in HPV-negative head and neck squamous cell carcinoma",
+    "url": "https://doi.org/10.1158/1538-7445.am2022-6250"
+  },
+  {
     "content": "Recurrent respiratory papillomatosis (RRP) is a debilitating neoplastic disorder of the upper aerodigestive tract caused by chronic infection with low-risk human papillomavirus types 6 or 11. Patients with severe RRP can require hundreds of lifetime surgeries to control their disease and pulmonary papillomatosis can be fatal. Here we report the comprehensive genomic and transcriptomic characterization of respiratory papillomas. We discovered and characterized distinct subtypes with transcriptional resemblance to either a basal or differentiated cell state that associate with disease aggressiveness and differ in key molecular, immune and APOBEC mutagenesis profiles. Through integrated comparison with high-risk HPV-associated head and neck squamous cell carcinoma, our analysis revealed divergent molecular and immune papilloma subtypes that form independent of underlying genomic alterations. Cumulatively our results support the development of dysregulated cellular proliferation and suppressed anti-viral immunity through distinct programs of squamous cell differentiation and associated expression of low-risk HPV genes. These analyses provide insight into the pathogenesis of respiratory papillomas and provide a foundation for the development of therapeutic strategies.",
     "date": "2021-12-20",
     "embed_url": "",
@@ -228,6 +486,42 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/33558725/"
   },
   {
+    "content": "101 Background: Genetically engineered T-cell therapy has shown remarkable clinical activity in hematologic malignancies. It is not known if this type of treatment can be applied effectively to epithelial cancers, which account for 80% to 90% of human malignancies. Methods: We conducted a phase I clinical trial with a 3 + 3 dose escalation in which patients with metastatic HPV-16+ epithelial cancers were treated with a one-time infusion of genetically engineered T cells expressing a T-cell receptor targeting an HLA-A*02:01-restricted epitope of HPV-16 E7 (E7 TCR-T cells). A lymphocyte-depleting conditioning regimen was administered before cell infusion, and high-dose systemic aldesleukin was administered after cell infusion. Results: Twelve patients, previously treated with a median of 4 (range, 3 to 7) anticancer agents, were treated. The cell dose was not limited by toxicity. Six patients demonstrated objective clinical responses, which included regression of bulky tumors and complete elimination of some tumors. Responses occurred in patients with vulvar, anal, head and neck, and cervical cancer. Four patients who previously received PD-1-based therapy responded. Response duration ranged from 3 to 9 months. Sustained, high-level engraftment of E7 TCR-T cells in peripheral blood was observed (median after approximately 6 weeks, 66% of total T cells, range 1% to 88%) and correlated with cell dose but not with clinical response. Infused T cell characteristics did not correlate strongly with response. Of the 4 resistant tumors that were studied, 3 demonstrated genetic defects in HLA-A*02:01 or B2M (necessary components of the target complex) and 1 demonstrated copy loss with decreased expression of antigen presentation and interferon response molecules (i.e. TAP1, TAP2, IFNGR1, IFNGR2). Of the 3 sensitive tumors studied, 0 showed genetic defects in these molecules. Conclusions: E7 TCR-T cells demonstrated safety and clinical activity in the treatment of highly refractory metastatic HPV-16+ cancers. Treatment resistance was linked to definitive genetic defects in the targeted peptide-HLA complex and to manifold defects in antigen processing and interferon response. Clinical trial information: NCT02858310.",
+    "date": "2020-05-20",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 49,
+    "image_url": "",
+    "kind": "paper",
+    "kind_label": "Research",
+    "people": [
+      "Andrew Sinkoe"
+    ],
+    "publisher": "Journal of Clinical Oncology",
+    "source": "crossref",
+    "summary": "Norberg S, Nagarsheth N, Sinkoe A, Adhikary S, Meyer T, Lack J, et al.",
+    "title": "Safety and clinical activity of gene-engineered T-cell therapy targeting HPV-16 E7 for epithelial cancers",
+    "url": "https://doi.org/10.1200/jco.2020.38.15_suppl.101"
+  },
+  {
+    "content": "",
+    "date": "2020-03-08",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 57,
+    "image_url": "https://www.google.com/s2/favicons?domain=omicsomics.blogspot.com&sz=128",
+    "kind": "article",
+    "kind_label": "Article",
+    "people": [
+      "Adam Lowe"
+    ],
+    "publisher": "Omics! Omics!",
+    "source": "manual",
+    "summary": "Notes from a conversation with Adam Lowe, then Chief Commercial Officer of Miroculus, about its sequencing library prep system.",
+    "title": "Post-AGBT: Miroculus",
+    "url": "http://omicsomics.blogspot.com/2020/03/post-agbt-miroculus.html"
+  },
+  {
     "content": "The isolation of T cells, followed by differentiation into Regulatory T cells (Tregs), and re-transplantation into the body has been proposed as a therapeutic option for inflammatory bowel disease. A key requirement for making this a viable therapeutic option is the generation of a large population of Tregs. However, cytokines in the local microenvironment can impact the yield of Tregs during differentiation. As such, experimental design is an essential part of evaluating the importance of different cytokine concentrations for Treg differentiation. However, currently only single, constant concentrations of the cytokines have been investigated. This work addresses this point by performing experimental design in silico which seeks to maximize the predicted induction of Tregs relative to Th17 cells, by selecting an optimal input function for the concentrations of TGF-β, IL-2, IL-6, and IL-23. While this approach sounds promising, the results show that only marginal improvements in the concentration of Tregs can be achieved for dynamic cytokine profiles as compared to optimal constant concentrations. Since constant concentrations are easier to implement in experiments, it is recommended for this particular system to keep the concentrations constant where IL-6 should be kept low and high concentrations of TGF-β, IL-2, and IL-23 should be used.",
     "date": "2018-12-01",
     "embed_url": "",
@@ -246,6 +540,96 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/30472687/"
   },
   {
+    "content": "",
+    "date": "2018-11-30",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 59,
+    "image_url": "https://www.google.com/s2/favicons?domain=linkedin.com&sz=128",
+    "kind": "post",
+    "kind_label": "Post",
+    "people": [
+      "Adam Lowe"
+    ],
+    "publisher": "LinkedIn",
+    "source": "manual",
+    "summary": "By Adam Lowe, on recent activity in long-read sequencing.",
+    "title": "Decoding Recent Investments in Long-Read Technologies",
+    "url": "https://www.linkedin.com/pulse/decoding-recent-investments-long-read-technologies-adam-lowe"
+  },
+  {
+    "content": "",
+    "date": "2018-09-18",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 61,
+    "image_url": "https://www.google.com/s2/favicons?domain=linkedin.com&sz=128",
+    "kind": "post",
+    "kind_label": "Post",
+    "people": [
+      "Adam Lowe"
+    ],
+    "publisher": "LinkedIn",
+    "source": "manual",
+    "summary": "By Adam Lowe, on what life science startups miss before a commercial launch.",
+    "title": "Questions They Wished They’d Asked Sooner: 9 Commercial Issues Life Science Startups Often Overlook",
+    "url": "https://www.linkedin.com/pulse/questions-wished-theyd-asked-sooner-9-commercial-issues-adam-lowe"
+  },
+  {
+    "content": "",
+    "date": "2017-09-27",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 60,
+    "image_url": "https://www.google.com/s2/favicons?domain=linkedin.com&sz=128",
+    "kind": "post",
+    "kind_label": "Post",
+    "people": [
+      "Adam Lowe"
+    ],
+    "publisher": "LinkedIn",
+    "source": "manual",
+    "summary": "By Adam Lowe, on matching a new technology with the people who need it.",
+    "title": "Finding the Fit for Your Technology: The Art and Science of Technology/Market Fit",
+    "url": "https://www.linkedin.com/pulse/finding-fit-your-technology-art-science-adam-lowe"
+  },
+  {
+    "content": "IL-6 signaling plays an important role in inflammatory processes in the body. While a number of models for IL-6 signaling are available, the parameters associated with these models vary from case to case as they are non-trivial to determine. In this study, optimal experimental design is utilized to reduce the parameter uncertainty of an IL-6 signaling model consisting of ordinary differential equations, thereby increasing the accuracy of the estimated parameter values and, potentially, the model itself. The D-optimality criterion, operating on the Fisher information matrix and, separately, on a sensitivity matrix computed from the Morris method, was used as the objective function for the optimal experimental design problem. Optimal input functions for model parameter estimation were identified by solving the optimal experimental design problem, and the resulting input functions were shown to significantly decrease parameter uncertainty in simulated experiments. Interestingly, the determined optimal input functions took on the shape of PRBS signals even though there were no restrictions on their nature. Future work should corroborate these findings by applying the determined optimal experimental design on a real experiment.",
+    "date": "2017-09-01",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 44,
+    "image_url": "",
+    "kind": "paper",
+    "kind_label": "Research",
+    "people": [
+      "Andrew Sinkoe"
+    ],
+    "publisher": "Processes",
+    "source": "crossref",
+    "summary": "Sinkoe A, Hahn J.",
+    "title": "Optimal Experimental Design for Parameter Estimation of an IL-6 Signaling Model",
+    "url": "https://doi.org/10.3390/pr5030049"
+  },
+  {
+    "content": "",
+    "date": "2017-07-06",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 58,
+    "image_url": "https://www.google.com/s2/favicons?domain=linkedin.com&sz=128",
+    "kind": "post",
+    "kind_label": "Post",
+    "people": [
+      "Adam Lowe"
+    ],
+    "publisher": "LinkedIn",
+    "source": "manual",
+    "summary": "By Adam Lowe: the repeated mistakes that keep good ideas from growing into great companies.",
+    "title": "15 Reasons Genomics Startups Fail",
+    "url": "https://www.linkedin.com/pulse/15-reasons-genomics-startups-fail-adam-lowe"
+  },
+  {
     "content": "Metabolic engineering and synthetic biology have enabled the use of microbial production platforms for the renewable production of many high-value natural products. Titers and yields, however, are often too low to result in commercially viable processes. Microbial co-cultures have the ability to distribute metabolic burden and allow for modular specific optimization in a way that is not possible through traditional monoculture fermentation methods. Here, we present an Escherichia coli co-culture for the efficient production of flavonoids in vivo, resulting in a 970-fold improvement in titer of flavan-3-ols over previously published monoculture production. To accomplish this improvement in titer, factors such as strain compatibility, carbon source, temperature, induction point, and inoculation ratio were initially optimized. The development of an empirical scaled-Gaussian model based on the initial optimization data was then implemented to predict the optimum point for the system. Experimental verification of the model predictions resulted in a 65% improvement in titer, to 40.7±0.1mg/L flavan-3-ols, over the previous optimum. Overall, this study demonstrates the first application of the co-culture production of flavonoids, the most in-depth co-culture optimization to date, and the first application of empirical systems modeling for improvement of titers from a co-culture system.",
     "date": "2016-05-01",
     "embed_url": "",
@@ -262,5 +646,23 @@
     "summary": "Jones JA, Vernacchio VR, Sinkoe AL, Collins SM, Ibrahim MHA, Lachance DM, et al.",
     "title": "Experimental and computational optimization of an Escherichia coli co-culture for the efficient production of flavonoids",
     "url": "https://pubmed.ncbi.nlm.nih.gov/26860871/"
+  },
+  {
+    "content": "",
+    "date": "2015-04-01",
+    "embed_url": "",
+    "frame_url": "",
+    "id": 46,
+    "image_url": "",
+    "kind": "paper",
+    "kind_label": "Research",
+    "people": [
+      "Andrew Sinkoe"
+    ],
+    "publisher": "2015 41st Annual Northeast Biomedical Engineering Conference (NEBEC)",
+    "source": "crossref",
+    "summary": "Sinkoe A, Julius AA, Hahn J.",
+    "title": "In silico identification of potential transcriptional regulators associated with human MAPK signaling",
+    "url": "https://doi.org/10.1109/nebec.2015.7117197"
   }
 ]

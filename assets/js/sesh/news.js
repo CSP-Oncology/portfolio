@@ -3,7 +3,8 @@
 // Sesh's news from the backend (GET /api/news), which keeps it synced with oncologysesh.com/news
 // (flask: model/news.py), like the Poway Recovery Center calendar. Used on the News page
 // (#news-list) and the home page (#home-news). The News page also shows outside coverage
-// stored in _data/sesh_media.json (#in-the-media). Each page already shows a saved copy of the news,
+// from GET /api/media (#in-the-media), which the backend keeps searching for (flask: model/media.py).
+// Each page already has a saved copy of the news and the coverage (_data/sesh_media.json),
 // which stays if the backend can't be reached.
 import { pythonURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
 
@@ -119,8 +120,8 @@ function card(article) {
 }
 
 // ---- In the Media: outside coverage (GET /api/media; flask: model/media.py) ----
-// Articles, interviews, videos, podcasts, posts and papers about Sesh and its team, found by keyword on
-// Google News, YouTube and PubMed, or added by an admin. Each one opens on this page: videos, podcasts
+// Articles, interviews, videos, podcasts, posts and papers about Sesh and its team, found by the
+// backend on news, video, podcast and research sites, or added by an admin. Each one opens on this page: videos, podcasts
 // and posts in their site's own player, papers with their abstract, and articles as a live preview of
 // the page when its site allows it (else its picture and summary).
 
@@ -329,6 +330,9 @@ async function fillNewsPage(list) {
 const BATCH = 10;
 const KIND_ORDER = [['video', 'Videos'], ['podcast', 'Podcasts'], ['interview', 'Interviews'], ['article', 'Articles'], ['post', 'Posts'], ['paper', 'Research']];
 const KIND_ICON = { video: '▶', interview: '“', podcast: '♪', article: '¶', paper: '§', post: '#' };
+
+// Everyone on the team (_data/sesh_team.yml), for the people dropdown
+const TEAM = {{ site.data.sesh_team | map: 'name' | jsonify }};
 
 // The team's portraits (_data/sesh_team.yml), for interviews and posts about them
 const PORTRAITS = {
@@ -562,12 +566,27 @@ const SECTIONS = [
   },
 ];
 
-// The coverage, stored with the site in _data/sesh_media.json (15 items, newest first). A prototype:
-// searching the web for more can come later; the search and filters below work the same either way.
-const MEDIA_ITEMS = {{ site.data.sesh_media | jsonify }};
+// The saved copy of the coverage, shown when the backend can't be reached or takes too long
+const SAVED_MEDIA = {{ site.data.sesh_media | jsonify }};
 
-function fillMedia(section) {
-  const items = MEDIA_ITEMS || [];
+async function getMedia() {
+  const giveUp = new AbortController();
+  const timer = setTimeout(() => giveUp.abort(), 5000);
+  try {
+    const response = await fetch(`${pythonURI}/api/media`, { ...fetchOptions, cache: 'no-store', signal: giveUp.signal });
+    if (!response.ok) throw new Error(`Media request failed: ${response.status}`);
+    const { items } = await response.json();
+    if (items?.length) return items;
+  } catch (error) {
+    // Backend unreachable: the saved copy below
+  } finally {
+    clearTimeout(timer);
+  }
+  return SAVED_MEDIA || [];
+}
+
+async function fillMedia(section) {
+  const items = await getMedia();
   if (!items.length) return;
 
   const $ = id => section.querySelector(`#${id}`);
@@ -589,7 +608,7 @@ function fillMedia(section) {
     },
   };
 
-  // One choice per row of chips ("All" first), with how many items each has
+  // A row of chips to choose one from ("All" first), with how many items each has
   function chips(box, choices, key) {
     box.replaceChildren(...choices.map(([value, label, count]) => {
       const b = el('button', 'media-filter', `${label} `);
@@ -608,9 +627,15 @@ function fillMedia(section) {
   });
   chips($('media-kinds'), [['', 'All', items.length],
     ...KIND_ORDER.filter(([kind]) => kindCounts[kind]).map(([kind, label]) => [kind, label, kindCounts[kind]])], 'kind');
-  const people = Object.keys(personCounts).sort((a, b) => personCounts[b] - personCounts[a]);
-  chips($('media-people'), [['', 'Everyone', items.length], ...people.map(name => [name, name, personCounts[name]])], 'person');
-  $('media-people').hidden = !people.length;
+  // Dropdown of the whole team (in the About page's order), also those without coverage yet, then anyone else named
+  const people = [...new Set([...TEAM, ...Object.keys(personCounts)])];
+  const peopleMenu = $('media-people');
+  peopleMenu.replaceChildren(...['', ...people].map(name => {
+    const option = el('option', '', name || 'Everyone');
+    option.value = name;
+    return option;
+  }));
+  peopleMenu.addEventListener('change', () => { state.person = peopleMenu.value; restart(); });
 
   // filters defaults to what is picked now; a button's count asks "what if this one were picked?"
   function matches(item, filters = state) {
@@ -672,18 +697,24 @@ function fillMedia(section) {
     current = null;
     shown = 0;
     section.querySelectorAll('.media-filter').forEach(button => {
-      const key = button.parentElement.id === 'media-kinds' ? 'kind' : 'person';
-      const pressed = button.dataset.value === state[key];
+      const pressed = button.dataset.value === state.kind;
       button.setAttribute('aria-pressed', String(pressed));
       // The count is how many items clicking it would show, with the other filters and the search kept
-      const count = items.filter(item => matches(item, { ...state, [key]: button.dataset.value })).length;
+      const count = items.filter(item => matches(item, { ...state, kind: button.dataset.value })).length;
       button.querySelector('.media-filter__count').textContent = String(count);
       button.disabled = count === 0 && !pressed;
     });
+    peopleMenu.value = state.person;
+    for (const option of peopleMenu.options) {
+      const count = items.filter(item => matches(item, { ...state, person: option.value })).length;
+      option.textContent = `${option.value || 'Everyone'} (${count})`;
+    }
     const count = $('media-count');
     count.replaceChildren(found.length === items.length ? `${items.length} items` : `${found.length} of ${items.length} items`);
     if (found.length < items.length) {
-      const clear = el('button', 'media-clear', found.length ? 'Clear filters' : 'Nothing matches. Clear filters');
+      const nobody = state.person && !personCounts[state.person];
+      if (nobody) count.replaceChildren(`No coverage of ${state.person} found yet`);
+      const clear = el('button', 'media-clear', found.length || nobody ? 'Clear filters' : 'Nothing matches. Clear filters');
       clear.type = 'button';
       clear.addEventListener('click', () => {
         Object.assign(state, { kind: '', person: '', query: '' });
