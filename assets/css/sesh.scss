@@ -1,6 +1,9 @@
 ---
 ---
 // Sesh stylesheet (Sass only).
+// OpenDyslexic for dyslexia-friendly text (_sass/sesh/_dyslexia.scss); only downloaded when that is turned on
+@font-face { font-family: "OpenDyslexic"; src: url("../fonts/open-dyslexic/OpenDyslexic-Regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("../fonts/open-dyslexic/OpenDyslexic-Bold.woff") format("woff"); font-weight: 600 800; font-display: swap; }
 // Partials live in _sass/sesh/. @import (not @use) because this site's Sass compiler is older.
 @import "sesh/tokens";
 // OCS grammar: shared layout and element classes used by page authors.
@@ -35,3 +38,4 @@
 @import "sesh/translate";
 @import "sesh/theme";
 @import "sesh/preferences";
+@import "sesh/dyslexia";

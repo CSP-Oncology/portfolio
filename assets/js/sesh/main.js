@@ -13,6 +13,20 @@ if (toggle && nav) {
   });
 }
 
+// Dyslexia-friendly text: the header button turns it on or off on every page and remembers the choice
+const root = document.documentElement;
+const dyslexiaButtons = document.querySelectorAll('[data-dyslexia-toggle]');
+function showDyslexia(on) {
+  root.classList.toggle('dyslexia', on);
+  dyslexiaButtons.forEach(button => button.setAttribute('aria-pressed', String(on)));
+}
+showDyslexia(root.classList.contains('dyslexia'));
+dyslexiaButtons.forEach(button => button.addEventListener('click', () => {
+  const on = !root.classList.contains('dyslexia');
+  showDyslexia(on);
+  try { localStorage.setItem('seshDyslexia', on ? 'on' : 'off'); } catch (e) {}
+}));
+
 // Logged in (GET /api/id)? The account button shows your name and opens your profile, as on OCS
 function showAccount(user) {
   document.querySelectorAll('[data-account-link]').forEach(link => {
