@@ -1,5 +1,5 @@
 // Reading ruler (assets/js/sesh/main.js): the page dims above and below a clear band that follows the pointer.
-// The footer's "Reading ruler" button turns it on. The band's edges come from --ruler-top / --ruler-bottom, set by the script. It ignores clicks.
+// The "Reading ruler" button in the footer turns it on. The band's edges come from --ruler-top / --ruler-bottom, set by the script. It ignores clicks.
 
 .reading-ruler {
   --ruler-shade: rgba(10, 14, 20, .5);
@@ -26,28 +26,6 @@
   &::after { top: calc(var(--ruler-bottom, 55%) - 1px); }
 
   &[hidden] { display: none; }
-}
-
-// The footer's "Reading ruler" button: looks like the footer links; a filled pill while it's on
-.site-footer__tool {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: -4px 0;
-  padding: 4px 10px;
-  font: inherit;
-  font-weight: 600;
-  color: var(--footer-ink);
-  background: transparent;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  cursor: pointer;
-
-  svg { fill: currentColor; }
-
-  &:hover { color: var(--footer-accent); }
-  &:focus-visible { outline: 2px solid var(--footer-accent); outline-offset: 3px; }
-  &[aria-pressed="true"] { color: var(--footer-bg); background: var(--footer-ink); border-color: var(--footer-ink); }
 }
 
 @media print { .reading-ruler { display: none; } }

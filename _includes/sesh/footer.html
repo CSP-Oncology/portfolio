@@ -6,9 +6,15 @@
       <a href="{{ '/sesh/about' | relative_url }}">About</a>
       <a href="https://www.oncologysesh.com/" target="_blank" rel="noopener noreferrer">Official Sesh site ↗</a>
       <a href="#main">Back to top ↑</a>
-      <!-- Reading ruler on/off (assets/js/sesh/main.js, _sass/sesh/_reading-ruler.scss) -->
-      <button class="site-footer__tool" type="button" aria-pressed="false" data-ruler-toggle
-              title="Dims the lines above and below the one you are reading"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="2" rx="1" opacity=".4"/><rect x="1" y="8" width="18" height="4" rx="1.5"/><rect x="2" y="15" width="16" height="2" rx="1" opacity=".4"/></svg>Reading ruler</button>
     </nav>
+    <!-- Reading help for dyslexia: both apply right away on every page and are saved in this browser
+         (assets/js/sesh/main.js; _sass/sesh/_dyslexia.scss, _reading-ruler.scss, _footer.scss) -->
+    <div class="site-footer__tools" role="group" aria-label="Reading help">
+      <span class="site-footer__tools-label">Reading help</span>
+      <button class="site-footer__tool" type="button" aria-pressed="false" data-dyslexia-toggle
+              title="OpenDyslexic, with more space between letters, words and lines"><span class="site-footer__tool-mark" aria-hidden="true">Aa</span>Dyslexia font</button>
+      <button class="site-footer__tool" type="button" aria-pressed="false" data-ruler-toggle
+              title="A clear band follows your mouse or finger and dims the lines around it. Esc turns it off"><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><rect x="2" y="3" width="16" height="2" rx="1" opacity=".4"/><rect x="1" y="8" width="18" height="4" rx="1.5"/><rect x="2" y="15" width="16" height="2" rx="1" opacity=".4"/></svg>Reading ruler</button>
+    </div>
   </div>
 </footer>

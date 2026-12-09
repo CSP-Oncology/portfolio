@@ -34,3 +34,35 @@
   strong { color: var(--footer-ink); font-size: 1.15rem; margin-right: 6px; }
   strong span { color: var(--footer-accent); }
 }
+
+// Reading help: small pill buttons for the dyslexia font and the reading ruler; filled while on
+.site-footer__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-footer__tools-label { color: var(--footer-muted); }
+
+.site-footer__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--footer-ink);
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  cursor: pointer;
+
+  svg { fill: currentColor; }
+
+  &:hover { color: var(--footer-accent); }
+  &:focus-visible { outline: 2px solid var(--footer-accent); outline-offset: 3px; }
+  &[aria-pressed="true"] { color: var(--footer-bg); background: var(--footer-ink); border-color: var(--footer-ink); }
+}
+
+.site-footer__tool-mark { font-weight: 700; }

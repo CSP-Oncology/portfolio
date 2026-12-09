@@ -13,7 +13,7 @@ if (toggle && nav) {
   });
 }
 
-// Dyslexia-friendly text: the button in Settings > Accessibility turns it on or off on every page and remembers the choice
+// Dyslexia-friendly text: the "Dyslexia font" button in the footer turns it on or off on every page and remembers the choice
 const root = document.documentElement;
 const dyslexiaButtons = document.querySelectorAll('[data-dyslexia-toggle]');
 function showDyslexia(on) {
