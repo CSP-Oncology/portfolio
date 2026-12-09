@@ -1,10 +1,10 @@
-// Dyslexia-friendly text: html.dyslexia, set by the "Dyslexia font" button in Settings > Appearance (assets/js/sesh/main.js)
+// Dyslexia-friendly text: html.dyslexia, set by the "Dyslexia font" button in Settings > Accessibility (assets/js/sesh/main.js)
 // and saved in localStorage. OpenDyslexic (free to copy: opendyslexic.org), kept in assets/fonts/open-dyslexic,
 // with a little more space between letters, words and lines. The fonts' @font-face is in assets/css/sesh.scss.
 
 $dyslexia-font: "OpenDyslexic", "Comic Sans MS", system-ui, sans-serif;
 
-// Settings > Appearance > Reading: the name and note, then the On / Off button
+// Settings > Accessibility > Reading: the name and note, then the On / Off button
 .dyslexia-setting {
   display: flex;
   align-items: center;
