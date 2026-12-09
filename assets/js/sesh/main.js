@@ -31,6 +31,66 @@ dyslexiaButtons.forEach(button => button.addEventListener('click', () => {
   try { localStorage.setItem('seshDyslexia', on ? 'on' : 'off'); } catch (e) {}
 }));
 
+// Reading ruler: a clear band that follows the pointer (mouse or finger) and dims the lines above and below it,
+// so it's easier to keep your place. The "Reading ruler" button in the footer of every page turns it on or off;
+// the choice is saved. It never blocks clicks. Escape turns it off. (_sass/sesh/_reading-ruler.scss)
+const ruler = document.createElement('div');
+ruler.className = 'reading-ruler';
+ruler.setAttribute('aria-hidden', 'true');
+ruler.hidden = true;
+document.body.append(ruler);
+
+const rulerButtons = document.querySelectorAll('[data-ruler-toggle]');
+let rulerOn = false;
+let rulerY = window.innerHeight / 2;  // where the band sits until the pointer moves
+let rulerFrame = 0;
+
+// The band: about one and a half lines of body text, so the line you're on and a little air around it
+function bandHeight() {
+  const lineHeight = parseFloat(getComputedStyle(document.body).lineHeight) || 26;
+  return Math.max(44, Math.round(lineHeight * 1.6));
+}
+
+function placeRuler() {
+  rulerFrame = 0;
+  const half = bandHeight() / 2;
+  const y = Math.min(Math.max(rulerY, half), window.innerHeight - half);
+  ruler.style.setProperty('--ruler-top', `${y - half}px`);
+  ruler.style.setProperty('--ruler-bottom', `${y + half}px`);
+}
+
+function moveRuler(event) {
+  if (!rulerOn) return;
+  rulerY = event.clientY;
+  if (!rulerFrame) rulerFrame = requestAnimationFrame(placeRuler);  // at most once per frame
+}
+
+function showRuler(on) {
+  rulerOn = on;
+  ruler.hidden = !on;
+  root.classList.toggle('ruler-on', on);
+  rulerButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(on));
+    const state = button.querySelector('[data-ruler-state]');
+    if (state) state.textContent = on ? 'On' : 'Off';
+  });
+  if (on) placeRuler();
+}
+
+function setRuler(on) {
+  showRuler(on);
+  try { localStorage.setItem('seshRuler', on ? 'on' : 'off'); } catch (e) {}
+}
+
+window.addEventListener('pointermove', moveRuler, { passive: true });
+window.addEventListener('pointerdown', moveRuler, { passive: true });
+window.addEventListener('resize', () => { if (rulerOn) placeRuler(); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && rulerOn && !document.querySelector('dialog[open]')) setRuler(false);
+});
+rulerButtons.forEach(button => button.addEventListener('click', () => setRuler(!rulerOn)));
+try { showRuler(localStorage.getItem('seshRuler') === 'on'); } catch (e) { showRuler(false); }
+
 // Logged in (GET /api/id)? The account button shows your name and opens your profile, as on OCS
 function showAccount(user) {
   document.querySelectorAll('[data-account-link]').forEach(link => {
