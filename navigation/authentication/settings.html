@@ -117,6 +117,22 @@ search_exclude: true
                         </div>
                     </div>
                 </section>
+
+                <!-- Step 3: reading. Applies right away on every page, saved in this browser
+                     (assets/js/sesh/main.js, _sass/sesh/_dyslexia.scss) -->
+                <section class="ocs__card ocs__prefs-card" aria-labelledby="reading-title">
+                    <div class="ocs__prefs-step">
+                        <span class="ocs__prefs-step-num" aria-hidden="true">3</span>
+                        <h3 class="ocs__dashboard-card-title" id="reading-title">Reading</h3>
+                    </div>
+                    <div class="dyslexia-setting">
+                        <div>
+                            <p class="dyslexia-setting__name">Dyslexia font</p>
+                            <p class="ocs__dashboard-fineprint">OpenDyslexic, with more space between letters, words and lines. Applies right away on every page.</p>
+                        </div>
+                        <button class="ocs__btn medium dyslexia-toggle" type="button" aria-pressed="false" aria-describedby="reading-title" data-dyslexia-toggle><span class="dyslexia-toggle__icon" aria-hidden="true">Aa</span><span data-dyslexia-state>Off</span></button>
+                    </div>
+                </section>
             </div>
 
             <!-- Live preview + the one Save -->

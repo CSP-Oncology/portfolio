@@ -1,18 +1,29 @@
-// Dyslexia-friendly text: html.dyslexia, set by the header's "Dyslexia font" button (assets/js/sesh/main.js)
+// Dyslexia-friendly text: html.dyslexia, set by the "Dyslexia font" button in Settings > Appearance (assets/js/sesh/main.js)
 // and saved in localStorage. OpenDyslexic (free to copy: opendyslexic.org), kept in assets/fonts/open-dyslexic,
 // with a little more space between letters, words and lines. The fonts' @font-face is in assets/css/sesh.scss.
 
 $dyslexia-font: "OpenDyslexic", "Comic Sans MS", system-ui, sans-serif;
 
-// The button: "Aa" and its name; on a phone just "Aa"
+// Settings > Appearance > Reading: the name and note, then the On / Off button
+.dyslexia-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  p { margin: 0; }
+  @include sm { flex-direction: column; align-items: flex-start; }
+}
+
+.dyslexia-setting__name { font-weight: 600; margin-bottom: 4px !important; }
+
 .dyslexia-toggle {
-  gap: 6px;
+  flex: none;
+  gap: 8px;
+  min-width: 96px;
+  justify-content: center;
 
   &[aria-pressed="true"] { color: $on-accent; background: $teal; border-color: $teal; }
-
-  @include sm {
-    .dyslexia-toggle__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  }
 }
 
 .dyslexia-toggle__icon { font-weight: 700; }

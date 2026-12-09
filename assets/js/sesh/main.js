@@ -13,12 +13,16 @@ if (toggle && nav) {
   });
 }
 
-// Dyslexia-friendly text: the header button turns it on or off on every page and remembers the choice
+// Dyslexia-friendly text: the button in Settings > Appearance turns it on or off on every page and remembers the choice
 const root = document.documentElement;
 const dyslexiaButtons = document.querySelectorAll('[data-dyslexia-toggle]');
 function showDyslexia(on) {
   root.classList.toggle('dyslexia', on);
-  dyslexiaButtons.forEach(button => button.setAttribute('aria-pressed', String(on)));
+  dyslexiaButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(on));
+    const state = button.querySelector('[data-dyslexia-state]');
+    if (state) state.textContent = on ? 'On' : 'Off';
+  });
 }
 showDyslexia(root.classList.contains('dyslexia'));
 dyslexiaButtons.forEach(button => button.addEventListener('click', () => {
