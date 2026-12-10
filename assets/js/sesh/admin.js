@@ -7,24 +7,84 @@ import { currentUser, el, say, when, setCount } from '{{ site.baseurl }}/assets/
 
 const user = await currentUser;
 
-// Contact messages: newest first, each with "Mark handled"
+// Contact messages: keep the current status filter when messages reload.
+let messageRecords = [];
+let selectedMessageStatus = 'Unhandled';
+const messageFilter = document.getElementById('message-status-filter');
+const messageSort = document.getElementById('message-sort');
+
+function filterMessages(messages, selectedStatus) {
+  const matchingMessages = [];
+  for (const message of messages) {
+    if (selectedStatus === 'All') {
+      matchingMessages.push(message);
+    } else if (selectedStatus === 'Unhandled' && !message.handled) {
+      matchingMessages.push(message);
+    } else if (selectedStatus === 'Handled' && message.handled) {
+      matchingMessages.push(message);
+    }
+  }
+  return matchingMessages;
+}
+
+// Sort a copy so changing the view does not reorder the cached API data.
+function sortMessages(messages, sortOrder) {
+  const byLength = sortOrder.startsWith('length-');
+  const direction = sortOrder.endsWith('-asc') ? 1 : -1;
+  return [...messages].sort((a, b) => {
+    if (byLength) {
+      return direction * (Array.from(a.message || '').length - Array.from(b.message || '').length);
+    }
+    const aTime = Date.parse(a.created_at);
+    const bTime = Date.parse(b.created_at);
+    // Missing or invalid dates stay at the end in either direction.
+    if (!Number.isFinite(aTime)) return Number.isFinite(bTime) ? 1 : 0;
+    if (!Number.isFinite(bTime)) return -1;
+    return direction * (aTime - bTime);
+  });
+}
+
 async function loadMessages(list, status) {
-  const messages = await apiRequest('/api/contact');
-  setCount('messages', messages.filter(m => !m.handled).length);
-  if (!messages.length) { list.replaceChildren(el('p', 'muted', 'No messages yet.')); return; }
-  list.replaceChildren(...messages.map(m => {
+  messageRecords = await apiRequest('/api/contact');
+  setCount('messages', messageRecords.filter(m => !m.handled).length);
+  renderMessages(list, status);
+}
+
+function renderMessages(list, status) {
+  const visibleMessages = sortMessages(
+    filterMessages(messageRecords, selectedMessageStatus), messageSort?.value || 'time-desc'
+  );
+  if (messageSort) messageSort.disabled = false;
+  messageFilter?.querySelectorAll('[data-status]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.status === selectedMessageStatus));
+    button.querySelector('.media-filter__count').textContent = String(filterMessages(messageRecords, button.dataset.status).length);
+    button.disabled = false;
+  });
+  if (!visibleMessages.length) {
+    list.replaceChildren(el('p', 'muted', messageRecords.length
+      ? 'No messages match this status.' : 'No messages yet.'));
+    return;
+  }
+  list.replaceChildren(...visibleMessages.map(m => {
     const card = el('article', 'message' + (m.handled ? ' is-handled' : ''));
     const head = el('div', 'message__head');
     head.append(el('strong', null, m.name));
     if (m.organization) head.append(el('span', 'small muted', m.organization));
-    head.append(el('span', 'tag', m.topic_label), el('span', 'small muted', when(m.created_at)));
+    head.append(el('span', 'ocs__badge', m.topic_label), el('span', 'small muted', when(m.created_at)));
     const reply = el('p', 'small muted', [m.email, m.phone].filter(Boolean).join(' · ') || 'No contact details left');
     const toggle = el('button', 'ocs__btn small ' + (m.handled ? 'accent' : 'accent fill'), m.handled ? 'Mark as new' : 'Mark handled');
     toggle.type = 'button';
     toggle.addEventListener('click', async () => {
       toggle.disabled = true;
-      await apiRequest('/api/contact', 'PUT', { id: m.id, handled: !m.handled }).catch(err => say(status, err.message, true));
-      loadMessages(list, status);
+      say(status, '');
+      try {
+        await apiRequest('/api/contact', 'PUT', { id: m.id, handled: !m.handled });
+        await loadMessages(list, status);
+      } catch (err) {
+        say(status, err.message, true);
+      } finally {
+        toggle.disabled = false;
+      }
     });
     card.append(head, el('p', 'message__body', m.message), reply, toggle);
     return card;
@@ -95,7 +155,16 @@ if (user?.is_admin) {
   const members = document.querySelector('#members-table tbody');
   const status = document.getElementById('admin-message');
   const fail = err => say(status, err.message, true);
-  if (messages) loadMessages(messages, status).catch(fail);
+  if (messages) {
+    messageFilter?.querySelectorAll('[data-status]').forEach(button => {
+      button.addEventListener('click', () => {
+        selectedMessageStatus = button.dataset.status;
+        renderMessages(messages, status);
+      });
+    });
+    messageSort?.addEventListener('change', () => renderMessages(messages, status));
+    loadMessages(messages, status).catch(fail);
+  }
   if (surveys) loadSurveys(surveys).catch(fail);
   if (members) loadMembers(members, status).catch(fail);
 }

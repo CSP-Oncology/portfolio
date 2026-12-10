@@ -162,3 +162,15 @@
   th { @include label; color: $muted; background: $mist; }
   tbody tr:last-child td { border-bottom: 0; }
 }
+
+// Status chips on the left, sorting on the right; wrap neatly on phones.
+.message-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  .media-filters { flex-wrap: wrap; }
+  .media-person { margin-left: auto; order: initial; max-width: 100%; }
+  .media-person__select { max-width: 100%; }
+}
