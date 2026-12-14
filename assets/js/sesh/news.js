@@ -113,7 +113,8 @@ function card(article) {
     noPicture();
   }
   const body = el('span', 'news-tile__body');
-  body.append(meta(article), el('span', 'news-tile__title', article.title), el('span', 'news-tile__excerpt', article.excerpt));
+  body.append(meta(article), el('span', 'news-tile__title', article.title), el('span', 'news-tile__excerpt', article.excerpt),
+    el('span', 'media-card__foot', article.author ? `By ${article.author}` : 'Read the story →'));  // same bottom line as the media cards
   link.append(media, body);
   item.append(link);
   return item;
@@ -178,9 +179,10 @@ function mediaStage(item) {
     box.append(el('p', 'media-page__note', `Live preview of ${item.publisher || 'the original page'}`), frame(item.frame_url, item.title, 'page', true));
     return box;
   }
-  if (hasPicture(item)) {
+  const picture = hasPicture(item) ? item.image_url : eventPicture(item);
+  if (picture) {
     const img = el('img', 'media-picture');
-    img.src = item.image_url;
+    img.src = picture;
     img.alt = '';
     img.addEventListener('error', () => img.remove());
     return img;
@@ -236,7 +238,7 @@ function fillViewer(group, entry) {
   document.getElementById('viewer-title').textContent = entry.title;
 
   if (group === 'media') {
-    const stage = mediaStage(entry) || mediaArt(entry);  // no picture: the same tile as its card
+    const stage = mediaStage(entry) || mediaArt(entry);  // no picture: the same tile as its card (portrait or mark)
     if (stage.tagName !== 'IMG') box.classList.add('viewer__media--frame');
     box.append(stage);
     box.hidden = false;
@@ -272,7 +274,32 @@ function showEntry(group, index) {
   fillViewer(group, entry);
   viewer.querySelector('[data-viewer="prev"]').disabled = index === 0;
   viewer.querySelector('[data-viewer="next"]').disabled = index === list.length - 1;
-  if (!viewer.open) viewer.showModal();
+  if (!viewer.open) popOpen();
+}
+
+// Opening pops the viewer out of the card that was clicked: it starts at the card's size and place
+// and grows to the middle of the screen, overshooting a little. Without a card (a link from the home
+// page), it grows from the middle. No movement for anyone who asks their device for reduced motion.
+let clickedCard = null;
+document.addEventListener('click', event => {
+  const card = event.target.closest('a[href^="#news-"], a[href^="#media-"]');
+  if (card) clickedCard = card.getBoundingClientRect();
+}, true);
+
+function popOpen() {
+  viewer.showModal();
+  const from = clickedCard;
+  clickedCard = null;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !viewer.animate) return;
+  const to = viewer.getBoundingClientRect();
+  const start = from
+    ? `translate(${from.left + from.width / 2 - (to.left + to.width / 2)}px, ${from.top + from.height / 2 - (to.top + to.height / 2)}px) scale(${Math.min(from.width / to.width, 1)})`
+    : 'scale(.7)';
+  viewer.animate([
+    { transform: start, opacity: 0.3 },
+    { transform: 'scale(1.025)', opacity: 1, offset: 0.7 },
+    { transform: 'none', opacity: 1 },
+  ], { duration: 420, easing: 'cubic-bezier(.2, .8, .3, 1)' });
 }
 
 // The address names the open entry: #news-3 or #media-12 opens it, no hash closes the viewer
@@ -334,39 +361,55 @@ const KIND_ICON = { video: '▶', interview: '“', podcast: '♪', article: '¶
 // Everyone on the team (_data/sesh_team.yml), for the people dropdown
 const TEAM = {{ site.data.sesh_team | map: 'name' | jsonify }};
 
-// The team's portraits (_data/sesh_team.yml), for interviews and posts about them
+// Pictures for coverage without one of its own (the backend already looked on its page; flask: add_pictures):
+// Sesh's own picture of the same event (media_match in _data/sesh_news.yml), else the portrait of the
+// team member it's about, else a designed tile. Never an outlet's logo or a stock image.
+const EVENT_PICTURES = [
+  {%- for story in site.data.sesh_news %}{% if story.media_match and story.image %}
+  [new RegExp({{ story.media_match | jsonify }}, 'i'), {{ story.image | relative_url | jsonify }}],
+  {%- endif %}{% endfor %}
+];
+const eventPicture = item => EVENT_PICTURES.find(([pattern]) => pattern.test(`${item.title} ${item.publisher} ${item.summary}`))?.[1] || '';
+
 const PORTRAITS = {
   {%- for person in site.data.sesh_team %}
   {{ person.name | jsonify }}: {{ person.image | relative_url | jsonify }},
   {%- endfor %}
 };
+const portraitOf = item => (item.people || []).find(name => PORTRAITS[name]);
 
-// The designed tile for an item without a picture: one of four tints, the kind's mark, the outlet
+// The tile for an item with no picture of its own or of its event: one of four tints, with the portrait
+// and name of the team member it's about, or else the kind's mark and the outlet
 function mediaArt(item, box = el('span'), withSource = true) {
+  const person = portraitOf(item);
   box.className = `media-art media-art--${item.kind} media-art--tint${Number(item.id) % 4}`;
   box.setAttribute('aria-hidden', 'true');
-  box.replaceChildren(el('span', 'media-art__mark', KIND_ICON[item.kind] || '•'));
-  if (withSource) box.append(el('span', 'media-art__source', item.publisher || item.kind_label));
+  if (person) {
+    const face = el('img', 'media-art__face');
+    face.src = PORTRAITS[person];
+    face.alt = '';
+    box.replaceChildren(face);
+  } else {
+    box.replaceChildren(el('span', 'media-art__mark', KIND_ICON[item.kind] || '•'));
+  }
+  if (withSource) box.append(el('span', 'media-art__source', person || item.publisher || item.kind_label));
   return box;
 }
 
-// An item's picture in a box of the caller's shape, or its tile if it has none (or it fails to load)
+// An item's picture in a box of the caller's shape: its own (filling the box), else its event's
+// (whole, on white), else its tile; the tile also if a picture fails to load
 function mediaThumb(item, className, withSource = true) {
   const box = el('span', className);
-  if (hasPicture(item)) {
-    const img = storyImage(item, () => { box.replaceChildren(); box.append(mediaArt(item, el('span'), withSource)); });
-    box.append(img);
+  const tile = () => { box.classList.remove('is-event'); box.replaceChildren(mediaArt(item, el('span'), withSource)); };
+  const event = eventPicture(item);
+  if (hasPicture(item) || event) {
+    box.classList.toggle('is-event', !hasPicture(item));
+    box.append(storyImage(hasPicture(item) ? item : { image_url: event }, tile));
   } else {
-    box.append(mediaArt(item, el('span'), withSource));
+    tile();
   }
   return box;
 }
-
-const openLink = (item, className) => {
-  const link = el('a', className);
-  link.href = `#media-${item.id}`;
-  return link;
-};
 
 // Research topics, for grouping papers on the timeline by subject rather than by date.
 // Matched against the title in MATCH order (the first fits best); shown in the order listed in TOPIC_ORDER.
@@ -382,187 +425,44 @@ const TOPIC_MATCH = ['biopsy', 'bioeng', 'tcell', 'checkpoint', 'hpv', 'other'];
 const TOPIC_ORDER = ['biopsy', 'tcell', 'checkpoint', 'hpv', 'bioeng', 'other'];
 const topicOf = item => TOPIC_MATCH.find(key => TOPICS[key].pattern.test(item.title));
 
-const byline = item => [...(item.people || []), item.publisher].filter(Boolean).join(' · ');
-const year = item => (item.date || '').slice(0, 4);
+// Every item is the same card, the same size as the From Sesh cards (.news-tile): its picture (or a
+// designed tile) in a 16:9 box, a line saying what and where, the title (two lines at most), a short
+// summary (three lines at most) and who and when. A card opens the item in the viewer.
+const PLAY = { video: '▶ Watch', podcast: '♪ Listen' };
+const kicker = item => (item.kind === 'paper' ? TOPICS[topicOf(item)].name : item.kind_label);
 
-// The person's portrait if we have one, else the outlet's first letter
-function avatar(item) {
-  const name = (item.people || []).find(person => PORTRAITS[person]);
-  const box = el('span', 'media-avatar');
-  if (name) {
-    const img = el('img');
-    img.src = PORTRAITS[name];
-    img.alt = '';
-    box.append(img);
-  } else {
-    box.textContent = (item.publisher || item.kind_label || '?').trim().charAt(0).toUpperCase();
-  }
-  return box;
+function mediaCard(item) {
+  const li = el('li');
+  const link = el('a', `ocs__frame ocs__frame--flush news-tile media-card media-card--${item.kind}`);
+  link.href = `#media-${item.id}`;
+  const thumb = mediaThumb(item, 'news-tile__media media-card__thumb');
+  if (PLAY[item.kind]) thumb.append(el('span', 'media-card__play', PLAY[item.kind]));
+  const line = el('span', 'news-tile__meta');
+  line.append(el('span', 'news-tile__tag', kicker(item)));
+  if (item.publisher) line.append(el('span', 'news-tile__tag news-tile__tag--quiet', item.publisher));
+  line.lastChild.classList.add('news-tile__tag--last');
+  const text = item.kind === 'paper' && item.source === 'pubmed' ? `By ${item.summary}` : item.summary;
+  const foot = el('span', 'media-card__foot');
+  foot.append(mediaDate(item));
+  if (item.people?.length) foot.append(` · ${item.people.join(', ')}`);
+  const body = el('span', 'news-tile__body');
+  body.append(line, el('span', 'news-tile__title', item.title), el('span', 'news-tile__excerpt', text || ''), foot);
+  link.append(thumb, body);
+  li.append(link);
+  return li;
 }
 
-// Each section's form. make(body, total, ctx) returns add(item, index) for the feed to call per item.
+// The feed's sections, in this order; every one is the same grid of cards
 const SECTIONS = [
-  {
-    key: 'watch', title: 'Watch', note: 'Videos', kinds: ['video'],
-    make(body, total) {
-      const grid = el('div', `vid-grid${total === 1 ? ' vid-grid--one' : ''}`);
-      body.append(grid);
-      return (item, i) => {
-        const link = openLink(item, `vid${i === 0 ? ' vid--lead' : ''}`);
-        const thumb = mediaThumb(item, 'vid__thumb', false);
-        thumb.append(el('span', 'vid__play', '▶'), el('span', 'vid__badge', 'Watch'));
-        const text = el('span', 'vid__text');
-        text.append(el('span', 'vid__title', item.title), el('span', 'vid__by', [byline(item), mediaDate(item).textContent].filter(Boolean).join(' · ')));
-        link.append(thumb, text);
-        grid.append(link);
-      };
-    },
-  },
-  {
-    key: 'listen', title: 'Listen', note: 'Podcasts and audio', kinds: ['podcast'],
-    make(body) {
-      const list = el('div', 'pod-list');
-      body.append(list);
-      return (item, i) => {
-        const link = openLink(item, `pod${i === 0 ? ' pod--lead' : ''}`);
-        const text = el('span', 'pod__text');
-        if (i === 0) text.append(el('span', 'pod__label', 'Latest episode'));
-        text.append(el('span', 'pod__show', item.publisher || 'Podcast'), el('span', 'pod__title', item.title));
-        const when = el('span', 'pod__when');
-        when.append(mediaDate(item));
-        if (item.people?.length) when.append(` · with ${item.people.join(', ')}`);
-        text.append(when);
-        link.append(mediaThumb(item, 'pod__cover', false), text, el('span', 'pod__wave'), el('span', 'pod__play', '▶'));
-        list.append(link);
-      };
-    },
-  },
-  {
-    key: 'talk', title: 'Interviews', note: 'Conversations with the team', kinds: ['interview'],
-    make(body, total) {
-      const list = el('div', `quote-list${total === 1 ? ' quote-list--one' : ''}`);
-      body.append(list);
-      return item => {
-        const link = openLink(item, 'quote');
-        const foot = el('span', 'quote__foot');
-        const who = el('span', 'quote__who');
-        who.append(el('span', 'quote__name', (item.people || []).join(', ') || item.publisher), el('span', 'quote__src', [item.people?.length ? item.publisher : '', mediaDate(item).textContent].filter(Boolean).join(' · ')));
-        foot.append(avatar(item), who, el('span', 'quote__go', 'Read →'));
-        link.append(el('span', 'quote__mark', '“'), el('span', 'quote__text', item.title), foot);
-        list.append(link);
-      };
-    },
-  },
-  {
-    key: 'press', title: 'In the press', note: 'News coverage', kinds: ['article'],
-    make(body) {
-      const lead = el('div', 'press-lead-slot');
-      const list = el('div', 'press-list');
-      body.append(lead, list);
-      return (item, i) => {
-        const outlet = el('span', 'press__outlet');
-        if (isLogo(item.image_url)) {
-          const icon = el('img', 'press__icon');
-          icon.src = item.image_url;
-          icon.alt = '';
-          icon.addEventListener('error', () => icon.remove());
-          outlet.append(icon);
-        }
-        outlet.append(item.publisher || 'News');
-        if (i === 0) {
-          const link = openLink(item, 'press-lead');
-          const text = el('span', 'press-lead__text');
-          text.append(outlet, el('span', 'press-lead__title', item.title));
-          if (item.summary) text.append(el('span', 'press-lead__summary', item.summary));
-          text.append(mediaDate(item));
-          link.append(mediaThumb(item, 'press-lead__pic'), text);
-          lead.append(link);
-          return;
-        }
-        const link = openLink(item, 'press-item');
-        const text = el('span', 'press-item__text');
-        text.append(outlet, el('span', 'press-item__title', item.title), mediaDate(item));
-        link.append(text);
-        if (hasPicture(item)) link.append(mediaThumb(item, 'press-item__pic', false));
-        list.append(link);
-      };
-    },
-  },
-  {
-    key: 'social', title: 'Social', note: 'Posts from LinkedIn, Instagram and more', kinds: ['post'],
-    make(body, total, ctx) {
-      const grid = el('div', 'post-grid');
-      body.append(grid);
-      return item => {
-        const post = el('article', 'post');
-        const head = el('div', 'post__head');
-        const who = el('span', 'post__who');
-        who.append(el('span', 'post__name', (item.people || [])[0] || item.publisher || 'Post'), el('span', 'post__where', [playerFor(item)?.[2] || item.publisher, mediaDate(item).textContent].filter(Boolean).join(' · ')));
-        head.append(avatar(item), who);
-        const link = openLink(item, 'post__body');
-        if (hasPicture(item)) link.append(mediaThumb(item, 'post__pic', false));
-        // The post's words without its hashtags, which get their own row of buttons
-        const words = (item.summary || item.title).replace(/(^|\s)#[\p{L}\p{N}_]+/gu, ' ').replace(/\s+/g, ' ').trim();
-        link.append(el('span', 'post__text', words || item.title));
-        post.append(head, link);
-        const tags = [...new Set(`${item.title} ${item.summary}`.match(/#[\p{L}\p{N}_]+/gu) || [])];
-        if (tags.length) {
-          const row = el('div', 'post__tags');
-          tags.slice(0, 8).forEach(tag => {
-            const b = el('button', 'post__tag', tag);
-            b.type = 'button';
-            b.title = `Show everything with ${tag}`;
-            b.addEventListener('click', () => ctx.search(tag));
-            row.append(b);
-          });
-          post.append(row);
-        }
-        grid.append(post);
-      };
-    },
-  },
+  { key: 'watch', title: 'Watch', note: 'Videos', kinds: ['video'] },
+  { key: 'listen', title: 'Listen', note: 'Podcasts and audio', kinds: ['podcast'] },
+  { key: 'talk', title: 'Interviews', note: 'Conversations with the team', kinds: ['interview'] },
+  { key: 'press', title: 'In the press', note: 'News coverage', kinds: ['article'] },
+  { key: 'social', title: 'Social', note: 'Posts from LinkedIn, Instagram and more', kinds: ['post'] },
   {
     key: 'research', title: 'Research', note: 'Papers and inventions, by topic', kinds: ['paper'],
     // Grouped by topic (TOPIC_ORDER), newest first within each
-    arrange(list) {
-      this.counts = {};
-      list.forEach(item => { const key = topicOf(item); this.counts[key] = (this.counts[key] || 0) + 1; });
-      return TOPIC_ORDER.flatMap(key => list.filter(item => topicOf(item) === key));
-    },
-    make(body) {
-      const timeline = el('div', 'papers');
-      body.append(timeline);
-      let group = null;
-      return item => {
-        const key = topicOf(item);
-        if (!group || group.dataset.topic !== key) {
-          group = el('div', 'papers__year');
-          group.dataset.topic = key;
-          const label = el('div', 'papers__label');
-          const count = this.counts?.[key] || 1;
-          label.append(el('span', 'papers__topic', TOPICS[key].name), el('span', 'papers__note', TOPICS[key].note),
-            el('span', 'papers__count', `${count} ${count === 1 ? 'paper' : 'papers'}`));
-          group.append(label, el('div', 'papers__list'));
-          timeline.append(group);
-        }
-        const link = openLink(item, 'paper');
-        const authors = el('span', 'paper__authors');
-        if (item.source === 'pubmed') {
-          // A PubMed author list, with the team's own names in bold ("Sinkoe AL")
-          (item.summary || '').replace(/\.$/, '').split(', ').forEach((name, i) => {
-            if (i) authors.append(', ');
-            authors.append(/Sinkoe|Creager|Lowe/.test(name) ? el('strong', '', name) : name);
-          });
-        } else {
-          authors.textContent = item.summary || '';  // an invention or report: its description as written
-        }
-        const top = el('span', 'paper__top');
-        top.append(el('span', `paper__journal paper__journal--tint${Number(item.id) % 4}`, item.publisher), el('span', 'paper__year', year(item)));
-        link.append(top, el('span', 'paper__title', item.title), authors,
-          el('span', 'paper__more', item.content ? 'Read the abstract →' : item.source === 'pubmed' ? 'View on PubMed →' : 'Read more →'));
-        group.lastChild.append(link);
-      };
-    },
+    arrange: list => TOPIC_ORDER.flatMap(key => list.filter(item => topicOf(item) === key)),
   },
 ];
 
@@ -598,15 +498,6 @@ async function fillMedia(section) {
   let queue = [];     // [{ def, total, item }] in feed order, still to show
   let shown = 0;
   let current = null; // the section being filled: { key, add, count }
-
-  const ctx = {
-    search(text) {  // a hashtag: search for it from the top of the feed
-      search.value = text;
-      state.query = text.toLowerCase();
-      restart();
-      section.scrollIntoView({ behavior: 'smooth' });
-    },
-  };
 
   // A row of chips to choose one from ("All" first), with how many items each has
   function chips(box, choices, key) {
@@ -659,10 +550,10 @@ async function fillMedia(section) {
       only.addEventListener('click', () => { state.kind = def.kinds[0]; restart(); section.scrollIntoView({ behavior: 'smooth' }); });
       head.append(only);
     }
-    const body = el('div', 'media-section__body');
-    wrap.append(head, body);
+    const grid = el('ul', 'news-grid media-grid');
+    wrap.append(head, grid);
     feed.append(wrap);
-    current = { key: def.key, add: def.make(body, total, ctx), count: 0 };
+    current = { key: def.key, add: item => grid.append(mediaCard(item)) };
   }
 
   // Show the next batch: new sections start as the feed reaches them
@@ -670,8 +561,7 @@ async function fillMedia(section) {
     const batch = queue.slice(shown, shown + BATCH);
     batch.forEach(({ def, total, item }) => {
       if (current?.key !== def.key) startSection(def, total);
-      current.add(item, current.count);
-      current.count += 1;
+      current.add(item);
     });
     shown += batch.length;
     const done = shown >= queue.length;
@@ -683,13 +573,7 @@ async function fillMedia(section) {
     const found = items.filter(item => matches(item));
     queue = SECTIONS.flatMap(def => {
       let inSection = found.filter(item => def.kinds.includes(item.kind));
-      if (def.arrange) {
-        inSection = def.arrange(inSection);
-      } else {
-        // Lead with the newest item that has a real picture, so the big spot is never a plain tile
-        const lead = inSection.findIndex(hasPicture);
-        if (lead > 0) inSection.unshift(...inSection.splice(lead, 1));
-      }
+      if (def.arrange) inSection = def.arrange(inSection);
       return inSection.map(item => ({ def, total: inSection.length, item }));
     });
     groups.media = queue.map(entry => entry.item);  // the viewer's Previous / Next follow the feed

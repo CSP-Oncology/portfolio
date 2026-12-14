@@ -1,9 +1,12 @@
 # Summarized from https://www.oncologysesh.com/news (checked November 16, 2026).
 # headline is Sesh's own title; image is Sesh's picture for the story, saved in images/news/.
+# media_match: In the Media coverage of the same event without a picture of its own shows this story's picture
+# (a regular expression, matched against the item's title, outlet and summary; assets/js/sesh/news.js).
 # Dates follow the official site; month-only dates retain their original precision.
 - title: SDAC investment
   headline: "Sesh Wins 2026 SDSU San Diego Angel Conference, Secures $200,000 Investment"
   image: /images/news/sdac-angel-conference.png
+  media_match: "San Diego Angel Conference"
   date: June 4, 2026
   datetime: '2026-06-04'
   category: Funding
@@ -11,6 +14,7 @@
 - title: Golden Ticket recognition
   headline: "Sesh Wins Golden Ticket Award at SDIC Showcase"
   image: /images/news/connect-cool-companies.png
+  media_match: "SDIC Showcase|Golden Ticket"
   date: June 2026
   datetime: '2026-06'
   category: Award
@@ -39,6 +43,7 @@
 - title: SBIR support
   headline: "Sesh Receives SBIR Grant Funding"
   image: /images/news/sbir-grant.jpg
+  media_match: "NIH grant to Sesh"
   date: November 8, 2025
   datetime: '2025-11-08'
   category: Funding
@@ -46,6 +51,7 @@
 - title: AACR research
   headline: "Sesh AACR Abstract"
   image: /images/news/aacr-abstract.png
+  media_match: "Liquid biopsy for a predictive biomarker of resistance"
   date: March 22, 2024
   datetime: '2024-03-22'
   category: Research

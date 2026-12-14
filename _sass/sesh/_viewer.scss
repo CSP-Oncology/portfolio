@@ -3,7 +3,7 @@
 // .viewer > .viewer__bar, .viewer__media, .viewer__body (h2 + .viewer__text), .viewer__nav
 
 .viewer {
-  width: min(760px, calc(100% - 32px));
+  width: min(860px, calc(100% - 32px));
   max-height: calc(100vh - 48px);
   padding: 0;
   color: $ink;
@@ -11,9 +11,15 @@
   border: 1px solid $ink;
   border-radius: $radius;
   overflow: auto;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
 
-  &::backdrop { background: rgba(10, 14, 20, .6); }
+  // news.js pops the box itself out of the clicked card; the dimmed page fades in behind it
+  &::backdrop { background: rgba(10, 14, 20, .6); backdrop-filter: blur(3px); animation: viewer-dim .3s ease both; }
+
+  @media (prefers-reduced-motion: reduce) { &::backdrop { animation: none; } }
 }
+
+@keyframes viewer-dim { from { opacity: 0; } to { opacity: 1; } }
 
 .viewer__bar {
   position: sticky;
@@ -43,7 +49,7 @@
   img { display: block; max-width: 100%; max-height: 292px; object-fit: contain; }
 }
 
-// A player or a live page fills the box edge to edge (news.js media items, on narrow screens)
+// A player or a live page fills the box edge to edge (news.js media items)
 .viewer__media--frame {
   display: block;
   max-height: none;

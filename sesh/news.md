@@ -12,7 +12,7 @@ permalink: /sesh/news
   <div class="ocs__section-title rail-title"><span>01</span><h2 id="company-heading">From Sesh</h2>
     <div class="rail-nav"><button class="rail-nav__btn" type="button" data-rail="-1" aria-label="Previous stories">←</button><button class="rail-nav__btn" type="button" data-rail="1" aria-label="More stories">→</button></div>
   </div>
-  <!-- Cards, newest first; a card opens the story in the viewer below (like the cards on the OCS Capstone page).
+  <!-- Cards, newest first; a card pops the story open in the viewer below (like the cards on the OCS Capstone page).
        Filled from the backend by assets/js/sesh/news.js (synced with Sesh's News page); this saved copy shows until then. -->
   <ul class="news-rail" id="news-list">
     {% for item in site.data.sesh_news %}
@@ -23,6 +23,7 @@ permalink: /sesh/news
           <span class="news-tile__meta"><span class="news-tile__tag">{{ item.category }}</span><time datetime="{{ item.datetime }}">{{ item.date }}</time></span>
           <span class="news-tile__title">{{ item.headline | default: item.title }}</span>
           <span class="news-tile__excerpt">{{ item.summary }}</span>
+          <span class="media-card__foot">Read the story →</span>
         </span>
       </a>
     </li>
@@ -34,8 +35,9 @@ permalink: /sesh/news
 <!-- In the Media: videos, interviews, articles, podcasts, posts and research about Sesh and its team from around
      the web, found and refreshed by the backend (GET /api/media; flask: model/media.py) and filled by news.js,
      which falls back to the saved copy in _data/sesh_media.json.
-     Search, chips and the people dropdown stay at the top while scrolling; the coverage comes in sections, each led by a large card,
-     and more loads as you scroll. A card opens in the viewer below. Hidden only if JavaScript is off. -->
+     Search, chips and the people dropdown stay at the top while scrolling; the coverage comes in sections (Watch, Listen,
+     Interviews, In the press, Social, Research), each a grid of cards the same size as the From Sesh cards,
+     and more loads as you scroll. A card pops open in the viewer below. Hidden only if JavaScript is off. -->
 <section class="ocs__section ocs__container media-feed" id="in-the-media" aria-labelledby="media-heading" hidden>
   <div class="ocs__section-title"><span>02</span><h2 id="media-heading">In the Media</h2></div>
   <div class="media-toolbar">
@@ -53,7 +55,8 @@ permalink: /sesh/news
   <p class="media-end" id="media-end" hidden>You're all caught up</p>
 </section>
 
-<!-- Viewer: one story (or, on narrow screens, one media item) at a time, with Previous / Next (filled by news.js) -->
+<!-- Viewer: one story or media item at a time, popping out of the card that was clicked, with Previous / Next (filled by news.js).
+     Videos and podcasts play here, papers show their abstract, articles show a live preview when their site allows it. -->
 <dialog class="viewer" id="news-viewer" aria-labelledby="viewer-title">
   <div class="viewer__bar">
     <span class="viewer__position" id="viewer-position"></span>
