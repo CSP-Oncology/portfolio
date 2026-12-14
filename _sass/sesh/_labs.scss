@@ -2,7 +2,7 @@
 
 .science-workspace {
   display: grid;
-  grid-template-columns: minmax(170px, 210px) minmax(0, 1fr);
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
   gap: 28px;
   align-items: start;
   padding-top: 24px;
@@ -22,8 +22,8 @@
   position: sticky;
   top: 16px;
   display: grid;
-  gap: 4px;
-  padding: 14px;
+  gap: 8px;
+  padding: 16px;
   background: $white;
   border: 1px solid $line;
   border-radius: $radius;
@@ -34,23 +34,43 @@
   }
 
   a {
-    display: block;
-    padding: 9px 10px;
+    display: grid;
+    gap: 3px;
+    padding: 11px 12px;
     color: $ink;
     text-decoration: none;
+    border: 1px solid transparent;
     border-radius: $radius;
+    transition: background-color .15s, border-color .15s;
 
     &:hover,
     &:focus-visible {
       background: $mist;
-      outline-color: $teal;
+      border-color: $line;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $teal;
+      outline-offset: 2px;
     }
 
     &[aria-current="page"] {
       color: $on-accent;
       background: $teal;
+      border-color: $teal;
       font-weight: 600;
+
+      .science-sidebar__description { opacity: .85; }
     }
+  }
+
+  &__title { font-weight: 600; }
+
+  &__description {
+    color: $muted;
+    font-size: .82rem;
+    font-weight: 400;
+    line-height: 1.4;
   }
 
   @media (max-width: 760px) {
