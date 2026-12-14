@@ -71,7 +71,19 @@ function renderMessages(list, status) {
     head.append(el('strong', null, m.name));
     if (m.organization) head.append(el('span', 'small muted', m.organization));
     head.append(el('span', 'ocs__badge', m.topic_label), el('span', 'small muted', when(m.created_at)));
-    const reply = el('p', 'small muted', [m.email, m.phone].filter(Boolean).join(' · ') || 'No contact details left');
+    const reply = el('p', 'small muted');
+    const email = (m.email || '').trim();
+    if (email) {
+      const emailLink = el('a', null, email);
+      const name = (m.name || '').trim();
+      const subject = 'Re: Your message to OncologySESH';
+      const body = `Hi${name ? ' ' + name : ''},\r\n\r\n`;
+      emailLink.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      emailLink.setAttribute('aria-label', `Draft a reply to ${name || email} in your email app`);
+      reply.append(emailLink);
+    }
+    if (m.phone) reply.append(el('span', null, `${email ? ' · ' : ''}${m.phone}`));
+    if (!email && !m.phone) reply.textContent = 'No contact details left';
     const toggle = el('button', 'ocs__btn small ' + (m.handled ? 'accent' : 'accent fill'), m.handled ? 'Mark as new' : 'Mark handled');
     toggle.type = 'button';
     toggle.addEventListener('click', async () => {

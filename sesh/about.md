@@ -50,24 +50,24 @@ permalink: /sesh/about
   <div class="ocs__section-title"><span>05</span><h2 id="contact-heading">Contact Sesh</h2></div>
   <div class="ocs__grid ocs__grid--split">
     <div class="ocs__frame ocs__stack about-contact__info">
-      <h3>About Sesh</h3>
-      <p>Sesh is a San Diego precision-oncology company developing RELOAD, a liquid biopsy that helps oncologists choose the right immunotherapy.</p>
+      <h3>How can we help?</h3>
+      <p>Have a question or suggestion? We’d like to hear from you.</p>
       <dl class="ocs__facts about-contact__facts">
-        <dt>Based in</dt><dd>San Diego, California</dd>
-        <dt>Incubator</dt><dd>EvoNexus Portfolio Company</dd>
-        <dt>Recognition</dt><dd>CONNECT Cool Companies 2026</dd>
+        <dt>Questions</dt><dd>Ask about our content or website.</dd>
+        <dt>Feedback</dt><dd>Share suggestions or report an issue.</dd>
+        <dt>Collaboration</dt><dd>Explore educational or community projects.</dd>
       </dl>
-      <a class="ocs__btn" href="{{ '/sesh/news' | relative_url }}">News <span aria-hidden="true">→</span></a>
+      <p>Include relevant details and an email address where we can reach you.</p>
     </div>
-    <div class="ocs__frame">
+    <div class="ocs__frame about-contact__form">
       <h3>Send us a message</h3>
       <form class="ocs__form" id="contact-form">
         <div class="ocs__grid ocs__grid--col2">
-          <label class="ocs__field"><span class="ocs__label">Name</span><input class="ocs__input" name="name" required autocomplete="name"></label>
-          <label class="ocs__field"><span class="ocs__label">What's it about?</span><select class="ocs__input" name="topic" id="contact-topic"><option value="general">General inquiry</option></select></label>
+          <label class="ocs__field"><span class="ocs__label">Name (required)</span><input class="ocs__input" name="name" required autocomplete="name"></label>
+          <label class="ocs__field"><span class="ocs__label">Email (required)</span><input class="ocs__input" name="email" type="email" required autocomplete="email"></label>
         </div>
         <div class="ocs__grid ocs__grid--col2">
-          <label class="ocs__field"><span class="ocs__label">Email</span><input class="ocs__input" name="email" type="email" required autocomplete="email"></label>
+          <label class="ocs__field"><span class="ocs__label">What's it about?</span><select class="ocs__input" name="topic" id="contact-topic"><option value="general">General inquiry</option></select></label>
           <label class="ocs__field"><span class="ocs__label">Phone</span><input class="ocs__input" name="phone" type="tel" autocomplete="tel" placeholder="Optional"></label>
         </div>
         <label class="ocs__field"><span class="ocs__label">Message</span><textarea class="ocs__input" name="message" rows="3" required></textarea></label>
@@ -92,18 +92,29 @@ permalink: /sesh/about
     const form = document.getElementById('contact-form'), status = document.getElementById('contact-message');
     const say = (text, isError) => { status.textContent = text; status.classList.toggle('is-error', !!isError); };
 
+    const nameField = form.elements.namedItem('name');
+    const emailField = form.elements.namedItem('email');
+    [nameField, emailField].forEach(field => {
+        field.addEventListener('input', () => field.setCustomValidity(''));
+    });
+
     // Topics come from the backend; logged-in users get their details filled in
     api('/api/contact/topics').then(topics => form.topic.replaceChildren(...topics.map(t => new Option(t.label, t.value)))).catch(() => {});
-    api('/api/id').then(u => { form.name.value = u.name; form.email.value = u.email; form.phone.value = u.phone; }).catch(() => {});
+    api('/api/id').then(u => { nameField.value = u.name || ''; emailField.value = u.email || ''; form.phone.value = u.phone; }).catch(() => {});
 
     form.addEventListener('submit', async e => {
         e.preventDefault();
+        nameField.value = nameField.value.trim();
+        emailField.value = emailField.value.trim();
+        nameField.setCustomValidity(nameField.value ? '' : 'Please enter your name.');
+        emailField.setCustomValidity(emailField.value ? '' : 'Please enter your email address.');
+        if (!form.reportValidity()) return;
         const send = form.querySelector('button');
         send.disabled = true;
         say('Sending…');
         try {
             const result = await api('/api/contact', 'POST', {
-                name: form.name.value, email: form.email.value,
+                name: nameField.value, email: emailField.value,
                 phone: form.phone.value, topic: form.topic.value, message: form.message.value
             });
             form.message.value = '';
