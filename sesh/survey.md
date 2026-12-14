@@ -5,25 +5,36 @@ account_tab: survey
 intro: Tell us what you think of our prototype for our website and any feedback!
 permalink: /sesh/survey
 ---
-<section class="survey">
+<style>
+  .survey select { display: block; width: 100%; max-width: 24rem; margin-top: .5rem; padding: .6rem; font: inherit; }
+</style>
+<section class="wrap survey">
+<h1>Website Prototype Feedback</h1>
+<p class="survey__intro">Tell us what you think of our prototype for our website and any feedback!</p>
 <p class="survey__note"><span class="req">*</span> Indicates required question</p>
 <form id="survey">
-  <fieldset class="q">
-    <legend>How well do you think our website fits the goals of Sesh?<span class="req" aria-hidden="true"> *</span></legend>
-    <label class="opt"><input type="radio" name="fit_goals" value="Very Well" required> <span>Very Well</span></label>
-    <label class="opt"><input type="radio" name="fit_goals" value="Somewhat Well" required> <span>Somewhat Well</span></label>
-    <label class="opt"><input type="radio" name="fit_goals" value="Neutral" required> <span>Neutral</span></label>
-    <label class="opt"><input type="radio" name="fit_goals" value="Somewhat Poorly" required> <span>Somewhat Poorly</span></label>
-    <label class="opt"><input type="radio" name="fit_goals" value="Poorly" required> <span>Poorly</span></label>
-  </fieldset>
-  <fieldset class="q">
-    <legend>Do you think our website is easy and fun for people to use?<span class="req" aria-hidden="true"> *</span></legend>
-    <label class="opt"><input type="radio" name="easy_fun" value="Agree" required> <span>Agree</span></label>
-    <label class="opt"><input type="radio" name="easy_fun" value="Somewhat Agree" required> <span>Somewhat Agree</span></label>
-    <label class="opt"><input type="radio" name="easy_fun" value="Neutral" required> <span>Neutral</span></label>
-    <label class="opt"><input type="radio" name="easy_fun" value="Somewhat Disagree" required> <span>Somewhat Disagree</span></label>
-    <label class="opt"><input type="radio" name="easy_fun" value="Disagree" required> <span>Disagree</span></label>
-  </fieldset>
+  <div class="q">
+    <label class="q__label" for="fit_goals">How well do you think our website fits the goals of Sesh?<span class="req" aria-hidden="true"> *</span></label>
+    <select id="fit_goals" name="fit_goals" required>
+      <option value="" selected disabled>Choose one</option>
+      <option value="Very Well">Very Well</option>
+      <option value="Somewhat Well">Somewhat Well</option>
+      <option value="Neutral">Neutral</option>
+      <option value="Somewhat Poorly">Somewhat Poorly</option>
+      <option value="Poorly">Poorly</option>
+    </select>
+  </div>
+  <div class="q">
+    <label class="q__label" for="easy_fun">Do you think our website is easy and fun for people to use?<span class="req" aria-hidden="true"> *</span></label>
+    <select id="easy_fun" name="easy_fun" required>
+      <option value="" selected disabled>Choose one</option>
+      <option value="Agree">Agree</option>
+      <option value="Somewhat Agree">Somewhat Agree</option>
+      <option value="Neutral">Neutral</option>
+      <option value="Somewhat Disagree">Somewhat Disagree</option>
+      <option value="Disagree">Disagree</option>
+    </select>
+  </div>
   <fieldset class="q">
     <legend>Which feature do you think best fits Sesh? If you&#x27;re unsure, check more than one box.<span class="req" aria-hidden="true"> *</span></legend>
     <label class="opt"><input type="checkbox" name="enjoy" value="Games"> <span>Educational Games</span></label>
