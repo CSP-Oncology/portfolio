@@ -1,5 +1,68 @@
 // Science lab pages: body map and cancer cycle (sesh/science/)
 
+.science-workspace {
+  display: grid;
+  grid-template-columns: minmax(170px, 210px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding-top: 24px;
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.science-workspace__content {
+  min-width: 0;
+  padding-top: 0;
+}
+
+.science-sidebar {
+  position: sticky;
+  top: 16px;
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius;
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+  }
+
+  a {
+    display: block;
+    padding: 9px 10px;
+    color: $ink;
+    text-decoration: none;
+    border-radius: $radius;
+
+    &:hover,
+    &:focus-visible {
+      background: $mist;
+      outline-color: $teal;
+    }
+
+    &[aria-current="page"] {
+      color: $on-accent;
+      background: $teal;
+      font-weight: 600;
+    }
+  }
+
+  @media (max-width: 760px) {
+    position: static;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+
+    h2 { grid-column: 1 / -1; }
+    a { text-align: center; }
+  }
+}
+
 // One centered card for a lab
 .lab-card {
   max-width: 760px;
