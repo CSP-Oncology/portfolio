@@ -7,6 +7,28 @@ import { currentUser, el, say, when, setCount } from '{{ site.baseurl }}/assets/
 
 const user = await currentUser;
 
+// Choose a compose page from the signed-in administrator's registered email.
+function createReplyLink(message, adminEmail) {
+  const email = (message.email || '').trim();
+  const name = (message.name || '').trim();
+  const subject = 'Re: Your message to OncologySESH';
+  const body = `Hi${name ? ' ' + name : ''},\r\n\r\n`;
+  const account = (adminEmail || '').trim();
+  const domain = account.split('@').pop().toLowerCase();
+  if (['gmail.com', 'googlemail.com'].includes(domain)) {
+    const query = new URLSearchParams({ view: 'cm', fs: '1', authuser: account, to: email, su: subject, body });
+    return { href: `https://mail.google.com/mail/?${query}`, provider: 'Gmail' };
+  }
+  if (['hotmail.com', 'outlook.com', 'live.com', 'msn.com', 'hotmail.co.uk', 'outlook.co.uk', 'live.co.uk'].includes(domain)) {
+    const query = new URLSearchParams({ to: email, subject, body });
+    return { href: `https://outlook.live.com/mail/0/deeplink/compose?${query}`, provider: 'Outlook' };
+  }
+  return {
+    href: `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    provider: 'your email app'
+  };
+}
+
 // Contact messages: keep the current status filter when messages reload.
 let messageRecords = [];
 let selectedMessageStatus = 'Unhandled';
@@ -75,11 +97,14 @@ function renderMessages(list, status) {
     const email = (m.email || '').trim();
     if (email) {
       const emailLink = el('a', null, email);
-      const name = (m.name || '').trim();
-      const subject = 'Re: Your message to OncologySESH';
-      const body = `Hi${name ? ' ' + name : ''},\r\n\r\n`;
-      emailLink.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      emailLink.setAttribute('aria-label', `Draft a reply to ${name || email} in your email app`);
+      const replyLink = createReplyLink(m, user?.email);
+      emailLink.href = replyLink.href;
+      if (replyLink.href.startsWith('https:')) {
+        emailLink.target = '_blank';
+        emailLink.rel = 'noopener noreferrer';
+      }
+      emailLink.title = `Draft a reply in ${replyLink.provider}`;
+      emailLink.setAttribute('aria-label', `Draft a reply to ${m.name || email} in ${replyLink.provider}`);
       reply.append(emailLink);
     }
     if (m.phone) reply.append(el('span', null, `${email ? ' · ' : ''}${m.phone}`));
