@@ -8,49 +8,47 @@ parent: Science
 parent_url: /sesh/science
 permalink: /sesh/science/cancer-cycle
 ---
-<section class="ocs__section ocs__container">
-  <div class="cycle-lab">
-    <div class="ocs__frame">
-      <h2>Cell cycle</h2>
-      <canvas id="cycle-canvas" class="cycle-canvas" width="680" height="420" aria-label="Animated cell cycle diagram"></canvas>
-      <p class="cycle-key">Mutated genes damage the phases they regulate: red segments show damage in the cycle.</p>
-      <div class="lab-status">
-        <div><strong id="cycle-hits">0</strong>Mutated genes</div>
-        <div><strong id="cycle-mutation">0%</strong>Mutation load</div>
+<div class="science-workspace ocs__container">
+  {% include sesh/science-sidebar.html %}
+  <section class="ocs__section science-workspace__content">
+    <div class="cycle-lab">
+      <div class="ocs__frame">
+        <h2>Cell cycle</h2>
+        <canvas id="cycle-canvas" class="cycle-canvas" width="680" height="420" aria-label="Animated cell cycle diagram"></canvas>
+        <p class="cycle-key">Mutated genes damage the phases they regulate: red segments show damage in the cycle.</p>
+        <div class="lab-status">
+          <div><strong id="cycle-hits">0</strong>Mutated genes</div>
+          <div><strong id="cycle-mutation">0%</strong>Mutation load</div>
+        </div>
+      </div>
+      <div class="cycle-panel">
+        <div class="ocs__frame">
+          <h2 id="phase-title">G1 Phase</h2>
+          <p id="phase-info">The cell grows and decides whether to commit to division.</p>
+          <div class="phase-grid" id="phase-buttons"></div>
+        </div>
+        <div class="ocs__frame">
+          <h2>Gene control</h2>
+          <div id="gene-list"></div>
+        </div>
+        <div class="ocs__frame">
+          <h2>Checkpoint quiz</h2>
+          <label for="gate-difficulty">Difficulty
+            <select id="gate-difficulty" class="ocs__input">
+              <option value="easy">Easy (2 choices)</option>
+              <option value="medium">Medium (3 choices)</option>
+              <option value="hard">Hard (4 choices)</option>
+            </select>
+          </label>
+          <p id="gate-question"></p>
+          <div class="gate-options" id="gate-options"></div>
+          <p id="gate-feedback" class="ocs__status" role="status" aria-live="polite"></p>
+          <p>Score: <strong id="cycle-score">0</strong></p>
+        </div>
       </div>
     </div>
-    <div class="cycle-panel">
-      <div class="ocs__frame">
-        <h2 id="phase-title">G1 Phase</h2>
-        <p id="phase-info">The cell grows and decides whether to commit to division.</p>
-        <div class="phase-grid" id="phase-buttons"></div>
-      </div>
-      <div class="ocs__frame">
-        <h2>Gene control</h2>
-        <div id="gene-list"></div>
-      </div>
-      <div class="ocs__frame">
-        <h2>Checkpoint quiz</h2>
-        <label for="gate-difficulty">Difficulty
-          <select id="gate-difficulty" class="ocs__input">
-            <option value="easy">Easy (2 choices)</option>
-            <option value="medium">Medium (3 choices)</option>
-            <option value="hard">Hard (4 choices)</option>
-          </select>
-        </label>
-        <p id="gate-question"></p>
-        <div class="gate-options" id="gate-options"></div>
-        <p id="gate-feedback" class="ocs__status" role="status" aria-live="polite"></p>
-        <p>Score: <strong id="cycle-score">0</strong></p>
-      </div>
-    </div>
-  </div>
-  <div class="ocs__links">
-    <a class="ocs__btn accent" href="{{ '/sesh/science/body-map' | relative_url }}">← Back: Body map</a>
-    <a class="ocs__btn accent" href="{{ '/sesh/science/cell-game' | relative_url }}">Next: Cell game →</a>
-
-  </div>
-</section>
+  </section>
+</div>
 <script>
 const phases=[
  {id:'g1',name:'G1 Phase',info:'The cell grows and decides whether to commit to division.',questions:[
