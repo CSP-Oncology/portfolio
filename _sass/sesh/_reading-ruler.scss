@@ -1,5 +1,5 @@
 // Reading ruler (assets/js/sesh/main.js): the page dims above and below a clear band that follows the pointer.
-// The "Reading ruler" button in the footer turns it on. The band's edges come from --ruler-top / --ruler-bottom, set by the script. It ignores clicks.
+// The "Reading ruler" button in Settings > Accessibility turns it on. The band's edges come from --ruler-top / --ruler-bottom, set by the script. It ignores clicks.
 
 .reading-ruler {
   --ruler-shade: rgba(10, 14, 20, .5);

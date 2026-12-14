@@ -13,7 +13,7 @@ if (toggle && nav) {
   });
 }
 
-// Dyslexia-friendly text: the "Dyslexia font" button in the footer turns it on or off on every page and remembers the choice
+// Dyslexia-friendly text: the "Dyslexia font" button in Settings > Accessibility turns it on or off on every page and remembers the choice
 const root = document.documentElement;
 const dyslexiaButtons = document.querySelectorAll('[data-dyslexia-toggle]');
 function showDyslexia(on) {
@@ -32,7 +32,7 @@ dyslexiaButtons.forEach(button => button.addEventListener('click', () => {
 }));
 
 // Reading ruler: a clear band that follows the pointer (mouse or finger) and dims the lines above and below it,
-// so it's easier to keep your place. The "Reading ruler" button in the footer of every page turns it on or off;
+// so it's easier to keep your place. The "Reading ruler" button in Settings > Accessibility turns it on or off on every page;
 // the choice is saved. It never blocks clicks. Escape turns it off. (_sass/sesh/_reading-ruler.scss)
 const ruler = document.createElement('div');
 ruler.className = 'reading-ruler';

@@ -19,6 +19,7 @@ search_exclude: true
     <div class="ocs__tabs-list" id="tab-bar" role="tablist" aria-label="Settings">
         <button type="button" role="tab" id="tab-appearance" class="tab-btn ocs__tabs-btn" aria-selected="true" aria-controls="tab-content-appearance">Appearance</button>
         <button type="button" role="tab" id="tab-voice" class="tab-btn ocs__tabs-btn" aria-selected="false" aria-controls="tab-content-voice" tabindex="-1">Language &amp; voice</button>
+        <button type="button" role="tab" id="tab-accessibility" class="tab-btn ocs__tabs-btn" aria-selected="false" aria-controls="tab-content-accessibility" tabindex="-1">Accessibility</button>
     </div>
 </div>
 
@@ -222,7 +223,31 @@ search_exclude: true
         </div>
     </div>
 
-
+    <!-- ===== Accessibility ===== -->
+    <!-- Reading help for dyslexia. Both apply right away on every page and are saved in this browser,
+         logged in or not (assets/js/sesh/main.js; _sass/sesh/_dyslexia.scss, _reading-ruler.scss) -->
+    <div id="tab-content-accessibility" role="tabpanel" aria-labelledby="tab-accessibility" hidden class="tab-content ocs__tabs-panel ocs__dashboard-tab-content">
+        <div class="ocs__card">
+            <div class="ocs__card-header">
+                <h3 class="ocs__dashboard-card-title">Reading help</h3>
+            </div>
+            <div class="reading-setting">
+                <div>
+                    <p class="reading-setting__name" id="dyslexia-name">Dyslexia font</p>
+                    <p class="ocs__dashboard-fineprint">OpenDyslexic, with more space between letters, words and lines.</p>
+                </div>
+                <button class="ocs__btn medium reading-toggle" type="button" aria-pressed="false" aria-labelledby="dyslexia-name" data-dyslexia-toggle><span class="reading-toggle__icon" aria-hidden="true">Aa</span><span data-dyslexia-state>Off</span></button>
+            </div>
+            <div class="reading-setting">
+                <div>
+                    <p class="reading-setting__name" id="ruler-name">Reading ruler</p>
+                    <p class="ocs__dashboard-fineprint">A clear band follows your mouse or finger and dims the lines around it, so it's easier to keep your place. Esc turns it off.</p>
+                </div>
+                <button class="ocs__btn medium reading-toggle" type="button" aria-pressed="false" aria-labelledby="ruler-name" data-ruler-toggle><svg class="reading-toggle__icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="2" rx="1" opacity=".4"/><rect x="1" y="8" width="18" height="4" rx="1.5"/><rect x="2" y="15" width="16" height="2" rx="1" opacity=".4"/></svg><span data-ruler-state>Off</span></button>
+            </div>
+        </div>
+    </div>
+</div>
 </section>
 
 <script type="module">
@@ -235,7 +260,7 @@ import { initPreferencesLayout } from '{{ site.baseurl }}/assets/js/pages/dashbo
 initializePreferences(pythonURI, fetchOptions);
 initPreferencesLayout();
 
-// Appearance / Language & voice tabs (arrow keys move between them)
+// Appearance / Language & voice / Accessibility tabs (arrow keys move between them)
 const tabs = [...document.querySelectorAll('#tab-bar [role="tab"]')];
 function selectTab(tab, focus = false) {
     tabs.forEach(t => {
