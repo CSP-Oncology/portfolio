@@ -128,12 +128,21 @@ function renderMessages(list, status) {
   }));
 }
 
-// Survey responses: one card per response, each question with its answer
+// Survey responses: one card per response, each question with its answer and a sentiment label
 async function loadSurveys(list) {
   const { questions, responses } = await apiRequest('/api/survey');
   setCount('surveys', responses.length);
   if (!responses.length) { list.replaceChildren(el('p', 'muted', 'No survey responses yet.')); return; }
-  list.replaceChildren(...responses.map((r, i) => {
+
+  // Count the labels across every scored text answer
+  const totals = { positive: 0, neutral: 0, negative: 0 };
+  responses.forEach(r => Object.values(r.sentiment || {}).forEach(s => {
+    if (s.label in totals) totals[s.label]++;
+  }));
+  const summary = el('p', 'small muted',
+    `Text answers: ${totals.positive} positive · ${totals.neutral} neutral · ${totals.negative} negative`);
+
+  const cards = responses.map((r, i) => {
     const card = el('article', 'message');
     const head = el('div', 'message__head');
     head.append(el('strong', null, `Response ${responses.length - i}`),
@@ -142,11 +151,21 @@ async function loadSurveys(list) {
     questions.forEach(q => {
       const value = r.answers[q.key];
       if (!value || (Array.isArray(value) && !value.length)) return;
-      answers.append(el('dt', null, q.label), el('dd', null, Array.isArray(value) ? value.join(', ') : value));
+      const dd = el('dd', null, Array.isArray(value) ? value.join(', ') : value);
+      // Sentiment is only sent for scored text answers, so other questions skip this
+      const s = r.sentiment && r.sentiment[q.key];
+      if (s) {
+        const badge = el('span', `sentiment sentiment--${s.label}`, s.label);
+        badge.title = `Score: ${s.score}`;
+        dd.append(badge);
+      }
+      answers.append(el('dt', null, q.label), dd);
     });
     card.append(head, answers);
     return card;
-  }));
+  });
+
+  list.replaceChildren(summary, ...cards);
 }
 
 // Members: everyone registered, with a role menu (PUT /api/user/role). Your own role can't be lowered.
