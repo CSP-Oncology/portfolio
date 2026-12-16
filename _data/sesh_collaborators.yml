@@ -18,3 +18,15 @@
 - name: Frederick National Laboratory
   url: https://frederick.cancer.gov/
   logo: /images/collaborators/frederick-national-laboratory.svg
+- name: San Diego Angel Conference
+  url: https://sdac.sdsu.edu/
+  logo: /images/collaborators/san-diego-angel-conference.png
+- name: The Brink at USD
+  url: https://www.sandiego.edu/sbdc/
+  logo: /images/collaborators/the-brink-usd.png
+- name: BioLabs San Diego
+  url: https://biolabs.io/san-diego
+  logo: /images/collaborators/biolabs.png
+- name: Connect
+  url: https://connect.org/
+  logo: /images/collaborators/connect.png

@@ -28,7 +28,7 @@ $collab-card: #ffffff;
   margin: 0;
   padding: 0;
   list-style: none;
-  animation: collaborators-scroll 36s linear infinite;
+  animation: collaborators-scroll 60s linear infinite; // ~6s per card: raise it when adding collaborators
 }
 
 .collaborators__card {
