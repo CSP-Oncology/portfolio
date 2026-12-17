@@ -534,7 +534,11 @@ async function fillMedia(section) {
     if (filters.person && !(item.people || []).includes(filters.person)) return false;
     if (!filters.query) return true;
     const text = [item.title, item.summary, item.publisher, item.kind_label, ...(item.people || [])].join(' ').toLowerCase();
-    return filters.query.split(/\s+/).every(word => text.includes(word));
+    const words = filters.query.split(/\s+/);
+    for (const word of words) {           // Every typed word must appear
+      if (!text.includes(word)) return false;
+    }
+    return true;
   }
 
   // A section's heading, then its body in its own form
