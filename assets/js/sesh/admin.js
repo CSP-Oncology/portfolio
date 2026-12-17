@@ -128,21 +128,16 @@ function renderMessages(list, status) {
   }));
 }
 
-// Survey responses: one card per response, each question with its answer and a sentiment label
+// Survey responses: two tabs. "Responses" = one card per response (answers only).
+// "Sentiment" = a table with each text answer beside its sentiment label and score.
 async function loadSurveys(list) {
   const { questions, responses } = await apiRequest('/api/survey');
   setCount('surveys', responses.length);
   if (!responses.length) { list.replaceChildren(el('p', 'muted', 'No survey responses yet.')); return; }
 
-  // Count the labels across every scored text answer
-  const totals = { positive: 0, neutral: 0, negative: 0 };
-  responses.forEach(r => Object.values(r.sentiment || {}).forEach(s => {
-    if (s.label in totals) totals[s.label]++;
-  }));
-  const summary = el('p', 'small muted',
-    `Text answers: ${totals.positive} positive · ${totals.neutral} neutral · ${totals.negative} negative`);
-
-  const cards = responses.map((r, i) => {
+  // Tab 1: the original answers, unchanged
+  const cardsPanel = el('div');
+  responses.forEach((r, i) => {
     const card = el('article', 'message');
     const head = el('div', 'message__head');
     head.append(el('strong', null, `Response ${responses.length - i}`),
@@ -151,21 +146,62 @@ async function loadSurveys(list) {
     questions.forEach(q => {
       const value = r.answers[q.key];
       if (!value || (Array.isArray(value) && !value.length)) return;
-      const dd = el('dd', null, Array.isArray(value) ? value.join(', ') : value);
-      // Sentiment is only sent for scored text answers, so other questions skip this
-      const s = r.sentiment && r.sentiment[q.key];
-      if (s) {
-        const badge = el('span', `sentiment sentiment--${s.label}`, s.label);
-        badge.title = `Score: ${s.score}`;
-        dd.append(badge);
-      }
-      answers.append(el('dt', null, q.label), dd);
+      answers.append(el('dt', null, q.label), el('dd', null, Array.isArray(value) ? value.join(', ') : value));
     });
     card.append(head, answers);
-    return card;
+    cardsPanel.append(card);
   });
 
-  list.replaceChildren(summary, ...cards);
+  // Tab 2: one table row per scored text answer
+  const totals = { positive: 0, neutral: 0, negative: 0 };
+  const table = el('table', 'survey-sentiment');
+  const headRow = el('tr');
+  ['Response', 'Question', 'Answer', 'Sentiment', 'Score'].forEach(t => headRow.append(el('th', null, t)));
+  const thead = el('thead');
+  thead.append(headRow);
+  const tbody = el('tbody');
+  responses.forEach((r, i) => {
+    questions.forEach(q => {
+      const s = r.sentiment && r.sentiment[q.key];
+      const value = r.answers[q.key];
+      if (!s || typeof value !== 'string') return;
+      if (s.label in totals) totals[s.label]++;
+      const tr = el('tr');
+      tr.append(el('td', null, String(responses.length - i)), el('td', null, q.label), el('td', null, value));
+      const labelCell = el('td');
+      labelCell.append(el('span', `sentiment sentiment--${s.label}`, s.label));
+      tr.append(labelCell, el('td', null, String(s.score)));
+      tbody.append(tr);
+    });
+  });
+  table.append(thead, tbody);
+  const wrap = el('div', 'survey-sentiment-wrap');
+  wrap.append(table);
+  const sentimentPanel = el('div');
+  sentimentPanel.hidden = true;
+  sentimentPanel.append(
+    el('p', 'small muted', `Text answers: ${totals.positive} positive · ${totals.neutral} neutral · ${totals.negative} negative`),
+    tbody.children.length ? wrap : el('p', 'muted', 'No sentiment data received from the server yet.')
+  );
+
+  // Tab buttons
+  const tabs = el('div', 'survey-tabs');
+  tabs.setAttribute('role', 'tablist');
+  const panels = [['Responses', cardsPanel], ['Sentiment', sentimentPanel]];
+  const buttons = panels.map(([name, panel], idx) => {
+    const b = el('button', 'ocs__btn small', name);
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', String(idx === 0));
+    b.addEventListener('click', () => {
+      panels.forEach(([, p], j) => { p.hidden = j !== idx; });
+      buttons.forEach((x, j) => x.setAttribute('aria-selected', String(j === idx)));
+    });
+    return b;
+  });
+  tabs.append(...buttons);
+
+  list.replaceChildren(tabs, cardsPanel, sentimentPanel);
 }
 
 // Members: everyone registered, with a role menu (PUT /api/user/role). Your own role can't be lowered.
