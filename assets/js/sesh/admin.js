@@ -152,37 +152,105 @@ async function loadSurveys(list) {
     cardsPanel.append(card);
   });
 
-  // Tab 2: one table row per scored text answer
-  const totals = { positive: 0, neutral: 0, negative: 0 };
-  const table = el('table', 'survey-sentiment');
-  const headRow = el('tr');
-  ['Response', 'Question', 'Answer', 'Sentiment', 'Score'].forEach(t => headRow.append(el('th', null, t)));
-  const thead = el('thead');
-  thead.append(headRow);
-  const tbody = el('tbody');
+  // Tab 2: stats, chart, and a filterable table of scored text answers
+  const rows = [];
   responses.forEach((r, i) => {
     questions.forEach(q => {
       const s = r.sentiment && r.sentiment[q.key];
       const value = r.answers[q.key];
       if (!s || typeof value !== 'string') return;
-      if (s.label in totals) totals[s.label]++;
-      const tr = el('tr');
-      tr.append(el('td', null, String(responses.length - i)), el('td', null, q.label), el('td', null, value));
-      const labelCell = el('td');
-      labelCell.append(el('span', `sentiment sentiment--${s.label}`, s.label));
-      tr.append(labelCell, el('td', null, String(s.score)));
-      tbody.append(tr);
+      rows.push({ num: responses.length - i, key: q.key, question: q.label, value, s });
     });
   });
-  table.append(thead, tbody);
-  const wrap = el('div', 'survey-sentiment-wrap');
-  wrap.append(table);
   const sentimentPanel = el('div');
   sentimentPanel.hidden = true;
-  sentimentPanel.append(
-    el('p', 'small muted', `Text answers: ${totals.positive} positive · ${totals.neutral} neutral · ${totals.negative} negative`),
-    tbody.children.length ? wrap : el('p', 'muted', 'No sentiment data received from the server yet.')
-  );
+
+  if (!rows.length) {
+    sentimentPanel.append(el('p', 'muted', 'No sentiment data received from the server yet.'));
+  } else {
+    const n = rows.length;
+    const totals = { positive: 0, neutral: 0, negative: 0 };
+    rows.forEach(row => { if (row.s.label in totals) totals[row.s.label]++; });
+    const average = rows.reduce((sum, row) => sum + row.s.score, 0) / n;
+
+    // Donut chart (CSS only); the legend gives the exact numbers in text
+    const p1 = 100 * totals.positive / n;
+    const p2 = p1 + 100 * totals.neutral / n;
+    const donut = el('div', 'sentiment-donut');
+    donut.style.background = `conic-gradient(#1a7f37 0 ${p1}%, #8a8a8a ${p1}% ${p2}%, #b42318 ${p2}% 100%)`;
+    donut.setAttribute('role', 'img');
+    donut.setAttribute('aria-label', `${totals.positive} positive, ${totals.neutral} neutral, ${totals.negative} negative text answers`);
+    const legend = el('ul', 'sentiment-legend');
+    [['positive', '#1a7f37'], ['neutral', '#8a8a8a'], ['negative', '#b42318']].forEach(([name, color]) => {
+      const li = el('li');
+      const swatch = el('span', 'sentiment-swatch');
+      swatch.style.background = color;
+      li.append(swatch, `${name[0].toUpperCase() + name.slice(1)}: ${totals[name]} (${Math.round(100 * totals[name] / n)}%)`);
+      legend.append(li);
+    });
+    const overview = el('div', 'sentiment-overview');
+    const side = el('div');
+    side.append(legend,
+      el('p', 'small muted', `${n} text answers scored · average score ${average.toFixed(2)} (-1 very negative, +1 very positive)`));
+    overview.append(donut, side);
+
+    // Per-question breakdown
+    const perQuestion = el('ul', 'sentiment-questions');
+    questions.forEach(q => {
+      const qRows = rows.filter(row => row.key === q.key);
+      if (!qRows.length) return;
+      const avg = qRows.reduce((sum, row) => sum + row.s.score, 0) / qRows.length;
+      const count = label => qRows.filter(row => row.s.label === label).length;
+      perQuestion.append(el('li', null,
+        `${q.label}: average ${avg.toFixed(2)} · ${count('positive')} positive, ${count('neutral')} neutral, ${count('negative')} negative`));
+    });
+
+    // Filter + table
+    const filterLabel = el('label', 'small', 'Show: ');
+    filterLabel.htmlFor = 'sentiment-filter';
+    const filter = el('select');
+    filter.id = 'sentiment-filter';
+    ['All', 'Positive', 'Neutral', 'Negative'].forEach(name => {
+      const option = el('option', null, name);
+      option.value = name.toLowerCase();
+      filter.append(option);
+    });
+    filterLabel.append(filter);
+
+    const table = el('table', 'survey-sentiment');
+    const headRow = el('tr');
+    ['Response', 'Question', 'Answer', 'Sentiment', 'Score'].forEach(t => headRow.append(el('th', null, t)));
+    const thead = el('thead');
+    thead.append(headRow);
+    const tbody = el('tbody');
+    table.append(thead, tbody);
+    const wrap = el('div', 'survey-sentiment-wrap');
+    wrap.append(table);
+
+    function renderRows() {
+      const shown = rows.filter(row => filter.value === 'all' || row.s.label === filter.value);
+      if (!shown.length) {
+        const tr = el('tr');
+        const td = el('td', 'muted', 'No answers with this label.');
+        td.colSpan = 5;
+        tr.append(td);
+        tbody.replaceChildren(tr);
+        return;
+      }
+      tbody.replaceChildren(...shown.map(row => {
+        const tr = el('tr');
+        tr.append(el('td', null, String(row.num)), el('td', null, row.question), el('td', null, row.value));
+        const labelCell = el('td');
+        labelCell.append(el('span', `sentiment sentiment--${row.s.label}`, row.s.label));
+        tr.append(labelCell, el('td', null, String(row.s.score)));
+        return tr;
+      }));
+    }
+    filter.addEventListener('change', renderRows);
+    renderRows();
+
+    sentimentPanel.append(overview, perQuestion, filterLabel, wrap);
+  }
 
   // Tab buttons
   const tabs = el('div', 'survey-tabs');
