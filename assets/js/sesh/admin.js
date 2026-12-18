@@ -129,7 +129,37 @@ function renderMessages(list, status) {
 }
 
 // Survey responses: two tabs. "Responses" = one card per response (answers only).
-// "Sentiment" = a table with each text answer beside its sentiment label and score.
+// "Sentiment" = stat cards, a donut chart, a mood bar per question, and a filterable table
+// of each text answer beside its sentiment label and score. Sentiment comes from the backend (VADER).
+// All colours and layout live in _sass/sesh/_survey-sentiment.scss.
+const MOODS = ['positive', 'neutral', 'negative'];
+const MOOD_NAME = { positive: 'Positive', neutral: 'Neutral', negative: 'Negative' };
+const pct = (part, whole) => whole ? Math.round(100 * part / whole) : 0;
+// Same thresholds as the backend: above 0.05 is positive, below -0.05 is negative
+const moodOf = score => score >= 0.05 ? 'positive' : score <= -0.05 ? 'negative' : 'neutral';
+
+function statCard(label, value, note, mood) {
+  const card = el('div', 'sentiment-stat' + (mood ? ` sentiment-stat--${mood}` : ''));
+  card.append(el('span', 'sentiment-stat__label', label), el('strong', 'sentiment-stat__value', value),
+    el('span', 'sentiment-stat__note', note));
+  return card;
+}
+
+// One bar split into green / grey / red parts, sized by count
+function moodBar(counts) {
+  const bar = el('span', 'sentiment-bar');
+  bar.setAttribute('role', 'img');
+  bar.setAttribute('aria-label', MOODS.map(m => `${counts[m]} ${m}`).join(', '));
+  MOODS.forEach(m => {
+    if (!counts[m]) return;
+    const part = el('span', `sentiment-bar__part sentiment-bar__part--${m}`, String(counts[m]));
+    part.style.flexGrow = counts[m];
+    part.title = `${counts[m]} ${m}`;
+    bar.append(part);
+  });
+  return bar;
+}
+
 async function loadSurveys(list) {
   const { questions, responses } = await apiRequest('/api/survey');
   setCount('surveys', responses.length);
@@ -152,7 +182,7 @@ async function loadSurveys(list) {
     cardsPanel.append(card);
   });
 
-  // Tab 2: stats, chart, and a filterable table of scored text answers
+  // Tab 2: stats, charts, and a filterable table of scored text answers
   const rows = [];
   responses.forEach((r, i) => {
     questions.forEach(q => {
@@ -162,7 +192,7 @@ async function loadSurveys(list) {
       rows.push({ num: responses.length - i, key: q.key, question: q.label, value, s });
     });
   });
-  const sentimentPanel = el('div');
+  const sentimentPanel = el('div', 'sentiment-panel');
   sentimentPanel.hidden = true;
 
   if (!rows.length) {
@@ -172,63 +202,84 @@ async function loadSurveys(list) {
     const totals = { positive: 0, neutral: 0, negative: 0 };
     rows.forEach(row => { if (row.s.label in totals) totals[row.s.label]++; });
     const average = rows.reduce((sum, row) => sum + row.s.score, 0) / n;
+    const overall = moodOf(average);
 
-    // Donut chart (CSS only); the legend gives the exact numbers in text
-    const p1 = 100 * totals.positive / n;
-    const p2 = p1 + 100 * totals.neutral / n;
+    // Stat cards
+    const stats = el('div', 'sentiment-stats');
+    stats.append(
+      statCard('Answers read', String(n), `from ${responses.length} responses`),
+      statCard('Overall mood', MOOD_NAME[overall], `average score ${average.toFixed(2)}`, overall),
+      statCard('Positive', `${pct(totals.positive, n)}%`, `${totals.positive} answers`, 'positive'),
+      statCard('Negative', `${pct(totals.negative, n)}%`, `${totals.negative} answers`, 'negative'));
+
+    // Donut chart: the split points are passed to Sass as custom properties; the legend gives exact numbers
+    const p1 = pct(totals.positive, n);
+    const p2 = p1 + pct(totals.neutral, n);
     const donut = el('div', 'sentiment-donut');
-    donut.style.background = `conic-gradient(#1a7f37 0 ${p1}%, #8a8a8a ${p1}% ${p2}%, #b42318 ${p2}% 100%)`;
+    donut.style.setProperty('--p1', `${p1}%`);
+    donut.style.setProperty('--p2', `${p2}%`);
     donut.setAttribute('role', 'img');
     donut.setAttribute('aria-label', `${totals.positive} positive, ${totals.neutral} neutral, ${totals.negative} negative text answers`);
+    const centre = el('span', 'sentiment-donut__centre');
+    centre.append(el('strong', null, `${p1}%`), el('span', null, 'positive'));
+    donut.append(centre);
     const legend = el('ul', 'sentiment-legend');
-    [['positive', '#1a7f37'], ['neutral', '#8a8a8a'], ['negative', '#b42318']].forEach(([name, color]) => {
+    MOODS.forEach(name => {
       const li = el('li');
-      const swatch = el('span', 'sentiment-swatch');
-      swatch.style.background = color;
-      li.append(swatch, `${name[0].toUpperCase() + name.slice(1)}: ${totals[name]} (${Math.round(100 * totals[name] / n)}%)`);
+      li.append(el('span', `sentiment-swatch sentiment-swatch--${name}`), MOOD_NAME[name],
+        el('strong', null, `${totals[name]} · ${pct(totals[name], n)}%`));
       legend.append(li);
     });
-    const overview = el('div', 'sentiment-overview');
-    const side = el('div');
-    side.append(legend,
-      el('p', 'small muted', `${n} text answers scored · average score ${average.toFixed(2)} (-1 very negative, +1 very positive)`));
-    overview.append(donut, side);
+    const overview = el('section', 'sentiment-card sentiment-overview');
+    overview.append(el('h3', 'sentiment-card__title', 'How people feel'), donut, legend);
 
-    // Per-question breakdown
+    // Per-question breakdown: one coloured bar each
     const perQuestion = el('ul', 'sentiment-questions');
     questions.forEach(q => {
       const qRows = rows.filter(row => row.key === q.key);
       if (!qRows.length) return;
       const avg = qRows.reduce((sum, row) => sum + row.s.score, 0) / qRows.length;
-      const count = label => qRows.filter(row => row.s.label === label).length;
-      perQuestion.append(el('li', null,
-        `${q.label}: average ${avg.toFixed(2)} · ${count('positive')} positive, ${count('neutral')} neutral, ${count('negative')} negative`));
+      const counts = { positive: 0, neutral: 0, negative: 0 };
+      qRows.forEach(row => { if (row.s.label in counts) counts[row.s.label]++; });
+      const li = el('li');
+      const label = el('span', 'sentiment-questions__label');
+      label.append(el('span', null, q.label), el('span', 'small muted', `avg ${avg.toFixed(2)}`));
+      li.append(label, moodBar(counts));
+      perQuestion.append(li);
+    });
+    const byQuestion = el('section', 'sentiment-card');
+    byQuestion.append(el('h3', 'sentiment-card__title', 'Mood by question'), perQuestion);
+
+    const charts = el('div', 'sentiment-charts');
+    charts.append(overview, byQuestion);
+
+    // Filter (chips) + table
+    let filter = 'all';
+    const filterBar = el('div', 'media-filters sentiment-filter');
+    filterBar.setAttribute('role', 'group');
+    filterBar.setAttribute('aria-label', 'Show answers by sentiment');
+    ['all', ...MOODS].forEach(name => {
+      const b = el('button', 'media-filter', name === 'all' ? 'All ' : `${MOOD_NAME[name]} `);
+      b.type = 'button';
+      b.dataset.mood = name;
+      b.append(el('span', 'media-filter__count', String(name === 'all' ? n : totals[name])));
+      b.addEventListener('click', () => { filter = name; renderRows(); });
+      filterBar.append(b);
     });
 
-    // Filter + table
-    const filterLabel = el('label', 'small', 'Show: ');
-    filterLabel.htmlFor = 'sentiment-filter';
-    const filter = el('select');
-    filter.id = 'sentiment-filter';
-    ['All', 'Positive', 'Neutral', 'Negative'].forEach(name => {
-      const option = el('option', null, name);
-      option.value = name.toLowerCase();
-      filter.append(option);
-    });
-    filterLabel.append(filter);
-
-    const table = el('table', 'survey-sentiment');
+    const table = el('table', 'data-table survey-sentiment');
     const headRow = el('tr');
-    ['Response', 'Question', 'Answer', 'Sentiment', 'Score'].forEach(t => headRow.append(el('th', null, t)));
+    ['#', 'Question', 'Answer', 'Sentiment', 'Score'].forEach(t => headRow.append(el('th', null, t)));
     const thead = el('thead');
     thead.append(headRow);
     const tbody = el('tbody');
     table.append(thead, tbody);
-    const wrap = el('div', 'survey-sentiment-wrap');
+    const wrap = el('div', 'table-scroll survey-sentiment-wrap');
     wrap.append(table);
 
     function renderRows() {
-      const shown = rows.filter(row => filter.value === 'all' || row.s.label === filter.value);
+      filterBar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mood === filter)));
+      const shown = rows.filter(row => filter === 'all' || row.s.label === filter);
       if (!shown.length) {
         const tr = el('tr');
         const td = el('td', 'muted', 'No answers with this label.');
@@ -239,17 +290,21 @@ async function loadSurveys(list) {
       }
       tbody.replaceChildren(...shown.map(row => {
         const tr = el('tr');
-        tr.append(el('td', null, String(row.num)), el('td', null, row.question), el('td', null, row.value));
+        tr.append(el('td', 'muted', String(row.num)), el('td', 'survey-sentiment__question', row.question),
+          el('td', 'survey-sentiment__answer', row.value));
         const labelCell = el('td');
-        labelCell.append(el('span', `sentiment sentiment--${row.s.label}`, row.s.label));
-        tr.append(labelCell, el('td', null, String(row.s.score)));
+        labelCell.append(el('span', `sentiment sentiment--${row.s.label}`, MOOD_NAME[row.s.label]));
+        const scoreCell = el('td', `survey-sentiment__score sentiment-text--${row.s.label}`,
+          (row.s.score > 0 ? '+' : '') + row.s.score.toFixed(2));
+        tr.append(labelCell, scoreCell);
         return tr;
       }));
     }
-    filter.addEventListener('change', renderRows);
     renderRows();
 
-    sentimentPanel.append(overview, perQuestion, filterLabel, wrap);
+    const tableHead = el('div', 'sentiment-table-head');
+    tableHead.append(el('h3', 'sentiment-card__title', 'Every written answer'), filterBar);
+    sentimentPanel.append(stats, charts, tableHead, wrap);
   }
 
   // Tab buttons
@@ -257,7 +312,7 @@ async function loadSurveys(list) {
   tabs.setAttribute('role', 'tablist');
   const panels = [['Responses', cardsPanel], ['Sentiment', sentimentPanel]];
   const buttons = panels.map(([name, panel], idx) => {
-    const b = el('button', 'ocs__btn small', name);
+    const b = el('button', 'survey-tab', name);
     b.type = 'button';
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', String(idx === 0));

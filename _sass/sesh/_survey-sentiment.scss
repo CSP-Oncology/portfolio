@@ -1,0 +1,221 @@
+// Admin survey page (/admin/surveys): the Responses / Sentiment tabs and the sentiment dashboard
+// built by loadSurveys() in assets/js/sesh/admin.js. Colours follow the theme tokens, so every
+// Settings theme (and dark mode) keeps working.
+
+$mood-positive: $green;
+$mood-neutral: color-mix(in srgb, #{$muted} 70%, #{$bg});
+$mood-negative: $red;
+
+$moods: (
+  "positive": ($mood-positive, var(--green-soft)),
+  "neutral": ($mood-neutral, $mist),
+  "negative": ($mood-negative, var(--red-soft))
+);
+
+// Tabs: an underlined pair of buttons above the panels
+.survey-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid $line;
+}
+
+.survey-tab {
+  @include label;
+  padding: 10px 16px;
+  margin-bottom: -1px;
+  color: $muted;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+
+  &:hover { color: $ink; }
+  &:focus-visible { outline: 2px solid $teal; outline-offset: 2px; }
+  &[aria-selected="true"] { color: $ink; border-bottom-color: $teal; }
+}
+
+.sentiment-panel { display: grid; gap: 20px; }
+
+// Stat cards: four across, two on tablets, one on phones
+.sentiment-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+
+  @include md { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include sm { grid-template-columns: 1fr; }
+}
+
+.sentiment-stat {
+  @include panel(16px 18px);
+  display: grid;
+  gap: 4px;
+  border-top: 4px solid $line;
+
+  &__label { @include label; color: $muted; }
+  &__value { @include display-font; font-size: 2rem; }
+  &__note { font-size: .85rem; color: $muted; }
+
+  @each $name, $colors in $moods {
+    &--#{$name} {
+      border-top-color: nth($colors, 1);
+      .sentiment-stat__value { color: nth($colors, 1); }
+    }
+  }
+}
+
+// Two chart cards side by side: donut on the left, mood by question on the right
+.sentiment-charts {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr);
+  gap: 12px;
+
+  @include md { grid-template-columns: 1fr; }
+}
+
+.sentiment-card {
+  @include panel(20px);
+
+  &__title { @include label; color: $muted; margin: 0 0 16px; font-size: .8rem; }
+}
+
+.sentiment-overview {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+// Donut: --p1 and --p2 (set by admin.js) are where positive ends and neutral ends
+.sentiment-donut {
+  --p1: 0%;
+  --p2: 0%;
+  position: relative;
+  width: 170px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    $mood-positive 0 var(--p1),
+    $mood-neutral var(--p1) var(--p2),
+    $mood-negative var(--p2) 100%
+  );
+
+  &__centre {
+    position: absolute;
+    inset: 24px;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    border-radius: 50%;
+    background: $white;
+
+    strong { @include display-font; font-size: 2rem; color: $mood-positive; }
+    span { @include label; color: $muted; }
+  }
+}
+
+.sentiment-legend {
+  list-style: none;
+  width: 100%;
+  margin: 18px 0 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid $line;
+    &:last-child { border-bottom: 0; }
+  }
+  strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+}
+
+.sentiment-swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+
+  @each $name, $colors in $moods {
+    &--#{$name} { background: nth($colors, 1); }
+  }
+}
+
+// Mood by question: label above a stacked bar
+.sentiment-questions {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+
+  &__label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+    font-size: .92rem;
+  }
+}
+
+.sentiment-bar {
+  display: flex;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: $mist;
+
+  &__part {
+    flex: 1 1 0;
+    display: grid;
+    place-items: center;
+    min-width: 26px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  @each $name, $colors in $moods {
+    &__part--#{$name} { background: nth($colors, 1); }
+  }
+  &__part--neutral { color: $ink; }
+}
+
+// Table heading with the filter chips beside it
+.sentiment-table-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  .sentiment-card__title { margin: 0; }
+}
+
+.survey-sentiment {
+  td { vertical-align: top; }
+  .survey-sentiment__question { color: $muted; font-size: .85rem; }
+  .survey-sentiment__answer { white-space: normal; min-width: 260px; max-width: 520px; }
+  .survey-sentiment__score { font-family: $font-mono; font-weight: 600; }
+}
+
+// Sentiment label pill
+.sentiment {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+
+  @each $name, $colors in $moods {
+    &--#{$name} { color: nth($colors, 1); background: nth($colors, 2); }
+  }
+  &--neutral { color: $muted; }
+}
+
+@each $name, $colors in $moods {
+  .sentiment-text--#{$name} { color: nth($colors, 1); }
+}
+.sentiment-text--neutral { color: $muted; }
